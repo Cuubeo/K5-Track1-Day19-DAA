@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prototype Nhóm DAA</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,6 +103,62 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--l);white-space:nowrap}
 .sug .in{background:#fff;border-radius:10px;padding:10px 12px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw}
 .foot{color:var(--mut);font-size:13px;text-align:center;margin-top:18px}
+.scr{color-scheme:light}
+.scr td,.scr li{color:var(--k)}
+.scr input,.scr select{color:var(--k);background:#fff}
+.v1wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start;width:100%}
+.msgs{position:relative}
+.v1t th{padding:7px 6px}
+.v1t td{white-space:normal;vertical-align:top;padding:8px 6px}
+.v1t tr.row{cursor:pointer}
+.v1t tr.row:hover td,.v1t tr.op td{background:#f3f6ff}
+.v1t tr.dn td{color:#9aa1ad;text-decoration:line-through}
+.v1t tr.dn .chip{text-decoration:none}
+.who{display:flex;align-items:center;gap:6px}
+.mini{width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+.mini .ic{width:13px;height:13px}
+.mini.off{opacity:.28}
+.det td{background:#f8fafc}
+.src{border-left:3px solid #a5b4fc;background:#fff;border-radius:4px;padding:5px 9px;margin:4px 0 8px;font-style:italic;color:#1f2937;font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.acts label{display:flex;gap:4px;align-items:center;font-size:12.5px;color:#475569}
+.sm{font:inherit;font-size:12.5px;font-weight:600;border:1px solid #cbd5e1;background:#fff;color:#1f2937;border-radius:8px;padding:4px 10px;min-height:32px}
+.sm.p{background:var(--b);border-color:var(--b);color:#fff}
+.mt{font-size:12.5px;color:#64748b}
+.tip{font-size:12px;color:var(--m);margin-top:4px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lk{border:0;background:none;color:var(--b);font-weight:600;font-size:13px;padding:4px;white-space:nowrap}
+.fullbox{background:#f8fafc;border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.conf{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12.5px;color:var(--m);margin-top:10px}
+.btns button{white-space:nowrap}
+.edl{display:flex;flex-direction:column;gap:8px}
+.edb{border:1px solid var(--l);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.edr{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+.edb input,.edb select{width:100%;font:inherit;font-size:15px;border:1px solid #94a3b8;border-radius:6px;padding:6px}
+.x{border:0;background:none;color:#b91c1c;font-size:20px;line-height:1;padding:4px 6px}
+.err{color:#b91c1c;font-size:12.5px}
+.bn{color:#4f46e5;font-weight:600;font-size:13px;margin-bottom:4px}
+.tmm{font-size:11.5px;color:var(--m)}
+.sugg{background:#fff;border:1px solid #c7d2fe;border-radius:14px;padding:10px 12px}
+.sugg .acts{margin-top:8px}
+.sugg .tm{display:block;text-align:right;font-size:11.5px;color:var(--m)}
+.day{align-self:center;font-size:12px;font-weight:600;color:#475569;background:#dde3ee;border-radius:8px;padding:3px 10px}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9aa1ad;margin:4px 2px;animation:bl 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.typing span{animation:none}}
+.pin{display:flex;gap:8px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--l);background:#fff;padding:7px 14px;text-align:left;font-size:12.5px;color:var(--k);line-height:1.35}
+.inp{position:relative}
+.ment{position:absolute;left:12px;right:12px;bottom:100%;margin-bottom:6px;background:#fff;border:1px solid var(--l);border-radius:12px;box-shadow:0 6px 20px #0002;overflow:hidden}
+.ment button{display:flex;gap:8px;align-items:center;width:100%;border:0;background:#fff;padding:9px 12px;text-align:left;color:var(--k);min-height:40px}
+.ment button:hover{background:#eef2ff}
+.fac{--b:#2563eb;width:min(300px,100%);background:var(--tab);border:1px solid var(--tabl);border-radius:14px;padding:14px;color:var(--ink);font-size:14px}
+.fac p{margin:4px 0 10px;color:var(--mut);font-size:13px}
+.clk{margin-bottom:10px}
+.fac details{margin-top:12px}
+.fac summary{cursor:pointer;font-weight:600}
+.fac ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
 @media(max-width:860px){.grid3{grid-template-columns:1fr}}
 @media(max-width:760px){.v2{grid-template-columns:1fr}.panel{margin:0 10px 10px}.call{padding:0 10px 10px}}
 @media(max-width:640px){.v3{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--l)}.side b{width:100%;padding-bottom:4px}.lid{border-width:8px}.base{display:none}}
@@ -139,28 +196,155 @@ const toast=t=>{toastEl.textContent=t;toastEl.hidden=false;clearTimeout(tt);tt=s
 let timers=[];const later=(f,ms)=>timers.push(setTimeout(f,ms));
 
 /* ---------- V1 ---------- */
-let s1;
-const init1=()=>({edit:false,ok:false,tasks:[['Minh','Làm giao diện đăng nhập','Thứ Năm'],['Lan','Kết nối API','Thứ Sáu'],['Huy','Viết slide demo','Chủ nhật']],
- msgs:[{w:'Minh',t:'Cảm ơn mọi người đã họp hôm nay! Giờ mình thống nhất lại các việc nhé.',tm:'20:05'},{w:'Huy',t:'Đúng rồi, có biên bản để mọi người theo dõi cho rõ.',tm:'20:06'},{card:1,tm:'20:10'},{w:'Lan',t:'Ok, mình nhận phần API.',tm:'20:12'}]});
-const v1=document.getElementById('v1');
-function card(){const rows=s1.tasks.map((r,i)=>`<tr>${r.map((c,j)=>`<td>${s1.edit?`<input id="t${i}${j}" value="${esc(c)}">`:esc(c)}</td>`).join('')}</tr>`).join('');
- return `<div class="card"><div class="ch">Biên bản họp – 20:00 Thứ Ba</div><div class="cb">
+I.pin='<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>';
+I.list='<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>';
+I.bot='<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01"/>';
+const BOT='Trợ lý họp',MEM=['An','Minh','Lan','Huy'];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const dn=h=>h==null?'chưa có hạn':DAYS[h];
+const nm=p=>p==='An'?'Bạn':p;
+const mini=(p,off)=>`<span class="mini${off?' off':''}" style="background:${COL[p]}" title="${p}">${p[0]}</span>`;
+const STOP=['lam','viet','phan','cho','cua','cac','viec','nhe','nha'];
+const kws=s=>norm(s).split(/\s+/).filter(w=>w.length>=3&&!STOP.includes(w));
+const DKEY=[['chu nhat',6],['cn',6],['thu hai',0],['thu ba',1],['thu tu',2],['thu nam',3],['thu sau',4],['thu bay',5],['t2',0],['t3',1],['t4',2],['t5',3],['t6',4],['t7',5]];
+const parseDay=n=>{for(const [k,v] of DKEY)if(new RegExp('(^|[^a-z0-9])'+k+'([^a-z0-9]|$)').test(n))return v;return null};
+const botAv=`<div class="av" style="background:#6366f1">${ic('bot')}</div>`;
+let s1,q=[],busy=false;
+const init1=()=>({day:1,h:20,m:24,open:null,full:false,edit:false,draft:null,err:'',typing:null,rot:0,flags:{},nid:5,
+ conf:{An:false,Minh:false,Lan:true,Huy:false},
+ tasks:[
+  {id:1,p:'Minh',v:'Làm giao diện đăng nhập',h:3,done:false,kw:['giao dien','dang nhap','login','front'],src:'Minh: “Phần giao diện đăng nhập để mình, Thứ Năm có bản đầu.”',at:'18:40'},
+  {id:2,p:'Lan',v:'Kết nối API',h:4,done:false,kw:['api','ket noi','backend'],src:'Lan: “Ok để mình làm phần API, chắc Thứ Sáu xong.”',at:'42:10'},
+  {id:3,p:'Huy',v:'Viết slide demo',h:6,done:false,kw:['slide','thuyet trinh'],src:'Minh: “Huy lo slide demo nhé, Chủ nhật demo rồi.” Huy: “Ok.”',at:'1:05:30'},
+  {id:4,p:'',v:'Kiểm thử',h:null,done:false,kw:['kiem thu','test'],src:'Huy: “Còn kiểm thử thì sao?” Minh: “Để tính sau.”',at:'1:38:05'}],
+ msgs:[{k:'day',t:'Thứ Ba'},{k:'t',w:'Minh',t:'Cảm ơn mọi người đã họp hôm nay! Giờ mình thống nhất lại các việc nhé.',tm:'20:05'},{k:'t',w:'Huy',t:'Đúng rồi, có biên bản để mọi người theo dõi cho rõ.',tm:'20:06'},{k:'card',tm:'20:10'},{k:'t',w:'Lan',t:'Ok, mình nhận phần API.',tm:'20:12'}]});
+const v1=document.getElementById('v1'),$1=id=>document.getElementById(id);
+const clock=()=>`${s1.h}:${String(s1.m).padStart(2,'0')}`;
+const tick=()=>{const s=clock();if(++s1.m>59){s1.m=0;s1.h++}return s};
+const enqueue=(f,d)=>{q.push([f,d]);pump();rAll(false)};
+function pump(){if(busy||!q.length)return;busy=true;const [f,d]=q.shift();later(()=>{busy=false;f();pump()},d)}
+function push(m){if(!m.tm&&m.k!=='day'&&m.k!=='note')m.tm=tick();s1.msgs.push(m);rAll(true)}
+const note=t=>push({k:'note',t});
+function say(w,t,after){enqueue(()=>{s1.typing=w;rAll(true)},700);enqueue(()=>{s1.typing=null;const v=typeof t==='function'?t():t;push(w===BOT?{k:'bot',t:v}:{k:'t',w,t:v});if(after)after()},1300)}
+const botSay=(t,after)=>say(BOT,t,after);
+function botSug(lines,opts){enqueue(()=>{s1.typing=BOT;rAll(true)},700);enqueue(()=>{s1.typing=null;push({k:'sug',t:lines,opts,state:null})},1200)}
+const task=id=>s1.tasks.find(x=>x.id===id);
+function findTask(n){let best=null,sc=0;for(const t of s1.tasks){const k=(t.kw||kws(t.v)).filter(x=>n.includes(x)).length;if(k>sc){sc=k;best=t}}return best}
+function apply(a){
+ if(a.act==='add'){s1.tasks.push({id:s1.nid++,p:a.p,v:a.name,h:null,done:false,kw:kws(a.name),src:'Thêm từ tin nhắn trong nhóm chat',at:''});return note(`Đã thêm “${a.name}” cho bạn vào biên bản`)}
+ const t=task(a.task);if(!t)return;
+ if(a.act==='deadline'){const o=t.h;t.h=a.val;note(`Hạn “${t.v}”: ${dn(o)} → ${dn(a.val)}`)}
+ if(a.act==='assign'){t.p=a.val;note(a.val?`“${t.v}” giao cho ${a.val==='An'?'bạn':a.val}`:`“${t.v}” chưa có người nhận`)}
+ if(a.act==='done'){t.done=true;note(`“${t.v}” đã xong`)}}
+function setConf(w){if(s1.conf[w])return;s1.conf[w]=true;note(`${nm(w)} đã xác nhận biên bản`);
+ if(MEM.every(p=>s1.conf[p])&&!s1.flags.all){s1.flags.all=1;botSay(['Cả nhóm đã xác nhận biên bản.','Mình sẽ nhắc từng người trước hạn 1 ngày ngay trong nhóm này.'])}}
+function afterConfirm(){
+ if(s1.flags.minh){['Minh','Huy'].forEach(p=>{if(!s1.conf[p])say(p,'Mình xác nhận bản mới nhé.',()=>setConf(p))});return}
+ s1.flags.minh=1;const t=task(1);
+ if(t&&t.p==='Minh'&&!t.done&&t.h===3){say('Minh','Cho mình lùi phần giao diện đăng nhập sang Thứ Sáu nhé, Thứ Năm mình kẹt bài môn khác.');
+  botSug(['Minh xin đổi hạn “Làm giao diện đăng nhập”: Thứ Năm → Thứ Sáu.'],[{l:'Đồng ý',act:'deadline',task:1,val:4,then:()=>say('Minh','Cảm ơn nha, mình xác nhận biên bản.',()=>setConf('Minh'))},{l:'Giữ nguyên',then:()=>say('Minh','Ok, để mình cố cho kịp Thứ Năm. Mình xác nhận nhé.',()=>setConf('Minh'))}])}
+ else if(!s1.conf.Minh)say('Minh','Mình xác nhận nhé.',()=>setConf('Minh'));
+ const k=task(4);if(!s1.conf.Huy)say('Huy',k&&!k.p&&!k.done?'Mình xác nhận. Mà kiểm thử thì ai lo vậy mọi người?':'Mình xác nhận nhé.',()=>setConf('Huy'))}
+function card(){const n=MEM.filter(p=>s1.conf[p]).length;let body;
+ const full=s1.full?`<div class="fullbox"><div class="mt">Thời lượng 1 giờ 42 phút, 4 người tham gia</div><h4>Tóm tắt</h4><ul><li>So 3 ý tưởng, chốt làm app chia việc nhóm.</li><li>Demo cho mentor vào Chủ nhật.</li><li>Phần kiểm thử được nhắc tới nhưng chưa ai nhận.</li></ul></div>`:'';
+ if(s1.edit)body=`<div class="edl">${s1.draft.map((d,i)=>`<div class="edb"><input id="e-v-${i}" data-di="${i}" data-f="v" value="${esc(d.v)}" placeholder="Tên việc" aria-label="Tên việc"><div class="edr"><select id="e-p-${i}" data-di="${i}" data-f="p" aria-label="Người nhận">${['',...MEM].map(p=>`<option value="${p}"${p===d.p?' selected':''}>${p?(p==='An'?'Bạn (An)':p):'— Chưa có người'}</option>`).join('')}</select><select id="e-h-${i}" data-di="${i}" data-f="h" aria-label="Hạn"><option value="">— Chưa có hạn</option>${DAYS.map((x,j)=>`<option value="${j}"${j===d.h?' selected':''}>${x}</option>`).join('')}</select><button class="x" data-a="del" data-i="${i}" aria-label="Xóa việc">×</button></div></div>`).join('')}<button class="sm" data-a="add">+ Thêm việc</button>${s1.err?`<div class="err">${s1.err}</div>`:''}</div>`;
+ else body=`<div class="scroll"><table class="v1t"><tr><th>Người</th><th>Việc</th><th>Hạn</th></tr>${s1.tasks.map(t=>`<tr class="row${t.done?' dn':''}${s1.open===t.id?' op':''}" data-a="row" data-id="${t.id}"><td><div class="who">${t.p?mini(t.p):'<span class="mini" style="background:#cbd5e1">?</span>'}<span>${t.p?nm(t.p):'—'}</span></div></td><td>${esc(t.v)}${t.done?' <span class="chip g">Xong</span>':!t.p?'<br><span class="chip r">Chưa có người nhận</span>':''}</td><td>${t.h==null?'—':DAYS[t.h]}</td></tr>${s1.open===t.id?detail(t):''}`).join('')}</table></div><div class="tip">Bấm vào một việc để xem câu nói gốc, đổi người hoặc đổi hạn.</div>`;
+ return `<div class="card"><div class="ch"><span>Biên bản họp – 20:00 Thứ Ba</span><button class="lk" data-a="full">${s1.full?'Thu gọn':'Xem đầy đủ'}</button></div><div class="cb">${full}
  <h4>${ic('check','color:#2563eb')} Quyết định</h4><ul><li>Chọn đề tài: app chia việc nhóm</li><li>Demo vào Chủ nhật</li></ul>
- <h4>Việc cần làm</h4><div class="scroll"><table><tr><th>Người</th><th>Việc</th><th>Hạn</th></tr>${rows}</table></div>
- <div class="btns"><button class="ghost" data-a="edit" ${s1.ok?'disabled':''}>${s1.edit?ic('check')+' Lưu':ic('pen')+' Sửa biên bản'}</button>
- <button class="pri" data-a="ok" ${s1.ok||s1.edit?'disabled':''}>${ic('check')} ${s1.ok?'Đã xác nhận':'Xác nhận'}</button></div>
- ${s1.ok?'<div class="ok">Bạn đã xác nhận biên bản này</div>':''}</div></div>`}
-function r1(){const m=s1.msgs.map(x=>x.note?`<div class="note">${esc(x.note)}</div>`:x.card?`<div class="m" style="max-width:100%"><div class="av" style="background:#6366f1">${ic('bell')}</div><div style="flex:1"><div style="color:#4f46e5;font-weight:600;font-size:13px;margin-bottom:4px">Trợ lý họp</div>${card()}<span style="font-size:11.5px;color:#6b7280">${x.tm}</span></div></div>`
- :`<div class="m${x.me?' me':''}">${x.me?'':`<div class="av" style="background:${COL[x.w]}">${x.w[0]}</div>`}<div class="bub">${x.me?'':`<div class="nm" style="color:${COL[x.w]}">${x.w}</div>`}${esc(x.t)}<span class="tm">${x.tm}</span></div></div>`).join('');
- v1.innerHTML=`<div class="phone scr"><div class="sb"><span>20:24</span><span>●●● ▮</span></div>
- <div class="ph">${ic('back')}<div class="av" style="background:#c7d2fe;color:#3730a3">N</div><div style="flex:1"><b>Nhóm DAA</b><small>4 thành viên</small></div>${ic('cam')} ${ic('more')}</div>
- <div class="msgs" id="msgs">${m}</div>
- <form class="inp" id="f1">${ic('plus','color:#6b7280')}<input id="v1in" placeholder="Nhắn tin..." autocomplete="off"><button class="pri" style="border-radius:999px;padding:8px 12px" aria-label="Gửi">${ic('send')}</button></form></div>`;
- const box=document.getElementById('msgs');box.scrollTop=box.scrollHeight}
-v1.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
- if(a==='edit'){if(s1.edit){s1.tasks=s1.tasks.map((r,i)=>r.map((c,j)=>document.getElementById('t'+i+j).value.trim()||c));toast('Đã lưu thay đổi biên bản')}s1.edit=!s1.edit;r1()}
- if(a==='ok'){s1.ok=true;s1.msgs.push({note:'Bạn đã xác nhận biên bản · '+now()});r1()}});
-v1.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('v1in').value.trim();if(!v)return;s1.msgs.push({w:'An',me:1,t:v,tm:now()});r1();document.getElementById('v1in').focus()});
+ <h4>${ic('list','color:#2563eb')} Việc cần làm</h4>${body}
+ <div class="conf">${MEM.map(p=>mini(p,!s1.conf[p])).join('')}<span>${n}/4 đã xác nhận</span></div>
+ <div class="btns">${s1.edit?`<button class="ghost" data-a="cancel">Hủy</button><button class="pri" data-a="save">${ic('check')} Lưu thay đổi</button>`:`<button class="ghost" data-a="edit">${ic('pen')} Sửa biên bản</button><button class="pri" data-a="ok" ${s1.conf.An?'disabled':''}>${ic('check')} ${s1.conf.An?'Đã xác nhận':'Xác nhận'}</button>`}</div></div></div>`}
+function detail(t){const sel=(f,opts,lab)=>`<label>${lab}<select class="sm" id="d-${f}-${t.id}" data-f="${f}" data-id="${t.id}">${opts}</select></label>`;
+ return `<tr class="det"><td colspan="3"><div class="mt">Câu nói trong cuộc họp${t.at?', phút '+t.at:''}</div><div class="src">${esc(t.src)}</div><div class="acts">${!t.done&&t.p!=='An'?`<button class="sm p" data-a="take" data-id="${t.id}">Mình nhận</button>`:''}${!t.done&&t.p?`<button class="sm" data-a="done" data-id="${t.id}">Đánh dấu xong</button>`:''}${sel('p',['',...MEM].map(p=>`<option value="${p}"${p===t.p?' selected':''}>${p?nm(p):'— Chưa có'}</option>`).join(''),'Người')}${sel('h','<option value="">—</option>'+DAYS.map((x,j)=>`<option value="${j}"${j===t.h?' selected':''}>${x}</option>`).join(''),'Hạn')}</div></td></tr>`}
+function msg(x,i){
+ if(x.k==='day')return `<div class="day">${x.t}</div>`;
+ if(x.k==='note')return `<div class="note">${esc(x.t)}</div>`;
+ if(x.k==='card')return `<div class="m" style="max-width:100%" id="v1card">${botAv}<div style="flex:1"><div class="bn">${BOT}</div>${card()}<span class="tmm">${x.tm}</span></div></div>`;
+ if(x.k==='bot'||x.k==='sug'){const L=[].concat(x.t).map(l=>`<div>${esc(l)}</div>`).join('');
+  const body=x.k==='bot'?`<div class="bub">${L}<span class="tm">${x.tm}</span></div>`:`<div class="sugg">${L}${x.state==null?`<div class="acts">${x.opts.map((o,j)=>`<button class="sm${j?'':' p'}" data-a="opt" data-m="${i}" data-o="${j}">${esc(o.l)}</button>`).join('')}</div>`:`<div class="mt" style="margin-top:6px">Đã chọn: ${esc(x.opts[x.state].l)}</div>`}<span class="tm">${x.tm}</span></div>`;
+  return `<div class="m" style="width:92%">${botAv}<div style="flex:1"><div class="bn">${BOT}</div>${body}</div></div>`}
+ const me=x.w==='An';
+ return `<div class="m${me?' me':''}">${me?'':`<div class="av" style="background:${COL[x.w]}">${x.w[0]}</div>`}<div class="bub">${me?'':`<div class="nm" style="color:${COL[x.w]}">${x.w}</div>`}${esc(x.t)}<span class="tm">${x.tm}</span></div></div>`}
+const typingHtml=w=>`<div class="m">${w===BOT?botAv:`<div class="av" style="background:${COL[w]}">${w[0]}</div>`}<div class="bub typing" aria-label="${w} đang nhập"><span></span><span></span><span></span></div></div>`;
+function rMsgs(stick){const box=$1('msgs');if(!box)return;const prev=box.scrollTop;
+ box.innerHTML=s1.msgs.map(msg).join('')+(s1.typing?typingHtml(s1.typing):'');box.scrollTop=stick?box.scrollHeight:prev}
+function rAll(stick){if(!$1('msgs'))return;rMsgs(stick);
+ const n=MEM.filter(p=>s1.conf[p]).length,un=s1.tasks.filter(t=>!t.p&&!t.done).length;
+ $1('pin').innerHTML=`${ic('pin','color:#2563eb')}<span><b>Đã ghim: Biên bản họp 20:00 Thứ Ba</b><br>${n}/4 đã xác nhận${un?`, ${un} việc chưa có người nhận`:''}</span>`;
+ $1('sub').textContent=s1.typing?`${s1.typing} đang nhập…`:'4 thành viên';$1('sbt').textContent=clock();
+ $1('fac').innerHTML=`<b>Bảng cho người điều phối</b><p>Người thử chỉ dùng điện thoại. Bạn dùng phần này để tua thời gian và xem nhắc việc.</p><div class="clk">Đang ở: <b>${DAYS[s1.day]}, ${clock()}</b></div><button class="ghost" data-a="next" ${s1.day>=6||busy||q.length?'disabled':''}>${s1.day>=6?'Đã tới ngày demo':busy||q.length?'Đang chạy tin nhắn…':'Tua tới '+DAYS[s1.day+1]+' ▸'}</button><details><summary>Gợi ý để người thử khám phá</summary><ul><li>Gõ @ trong ô nhắn tin để gọi tên</li><li>Gõ “mình nhận phần kiểm thử”</li><li>Gõ “@Trợ lý họp ai làm gì?”</li><li>Gõ “đổi hạn API sang thứ bảy”</li><li>Bấm vào một dòng việc để xem câu nói gốc</li><li>Bấm Xác nhận rồi tua thời gian để xem nhắc việc</li></ul></details>`}
+function shell1(){v1.innerHTML=`<div class="v1wrap"><div class="phone scr"><div class="sb"><span id="sbt">20:24</span><span>●●● ▮</span></div>
+ <div class="ph">${ic('back')}<div class="av" style="background:#c7d2fe;color:#3730a3">D</div><div style="flex:1"><b>Nhóm DAA</b><small id="sub">4 thành viên</small></div>${ic('cam')} ${ic('more')}</div>
+ <button class="pin" id="pin" data-a="pin"></button><div class="msgs" id="msgs"></div>
+ <form class="inp" id="f1"><div class="ment" id="ment" hidden></div>${ic('plus','color:#6b7280')}<input id="v1in" placeholder="Nhắn tin..." autocomplete="off"><button class="pri" style="border-radius:999px;padding:8px 12px" aria-label="Gửi">${ic('send')}</button></form></div><aside class="fac" id="fac"></aside></div>`;rAll(true)}
+function save1(){const d=s1.draft;if(d.some(x=>!x.v.trim())){s1.err='Mỗi việc cần có tên.';return rAll(false)}
+ d.forEach(x=>x.v=x.v.trim());const old=s1.tasks,L=[];
+ d.forEach(x=>{const o=old.find(y=>x.id&&y.id===x.id);if(!o){L.push(`• Thêm “${x.v}” (${x.p?nm(x.p):'chưa có người'}, ${dn(x.h)})`);return}
+  if(o.v!==x.v){L.push(`• Đổi tên “${o.v}” → “${x.v}”`);x.kw=kws(x.v)}if(o.p!==x.p)L.push(`• “${x.v}”: ${o.p?nm(o.p):'chưa có người'} → ${x.p?nm(x.p):'chưa có người'}`);if(o.h!==x.h)L.push(`• “${x.v}”: hạn ${dn(o.h)} → ${dn(x.h)}`)});
+ old.forEach(o=>{if(!d.some(x=>x.id===o.id))L.push(`• Xóa “${o.v}”`)});
+ s1.edit=false;s1.draft=null;s1.err='';if(!L.length){toast('Không có thay đổi');return rAll(false)}
+ s1.tasks=d.map(x=>x.id?x:{...x,id:s1.nid++,kw:kws(x.v),src:'Bạn thêm khi sửa biên bản',at:''});MEM.forEach(p=>s1.conf[p]=false);s1.flags.all=0;
+ push({k:'bot',t:['Bạn vừa sửa biên bản:',...L,'Mọi người xác nhận lại giúp nhé.']});
+ say('Lan','Mình xem bản sửa rồi, ok nha.',()=>setConf('Lan'));say('Minh','Mình cũng ok.',()=>setConf('Minh'))}
+function handle1(text){const lo=text.toLowerCase(),n=norm(text),t=findTask(n),day=parseDay(n);
+ const claim=lo.match(/(^|\s)(mình|tôi|em|tớ)\s+(sẽ\s+)?(nhận|làm|lo)(\s|$)/),fin=/(xong|hoàn thành)/.test(lo);
+ const reply=(w,r)=>w?()=>say(w,r):null;
+ if(claim&&!fin){if(t){if(t.p==='An')return botSay(`“${t.v}” đã là việc của bạn rồi.`);if(t.done)return botSay(`“${t.v}” đã xong rồi.`);
+   return botSug([`Bạn muốn nhận “${t.v}”?`,t.p?`Hiện ${t.p} đang phụ trách việc này.`:'Việc này chưa có người nhận.'],[{l:'Nhận việc',act:'assign',task:t.id,val:'An',then:reply(t.p,'Ok, vậy mình chuyển sang việc khác nhé.')},{l:'Không'}])}
+  let name=text.slice(claim.index+claim[0].length).replace(/^(phần|việc|cái|vụ)\s+/i,'').replace(/[.!?,]+$/,'').trim();
+  if(!name)return botSay('Bạn muốn nhận việc nào? Ví dụ: “mình nhận phần kiểm thử”.');
+  name=name[0].toUpperCase()+name.slice(1);
+  return botSug([`Chưa có “${name}” trong biên bản.`,'Thêm việc này cho bạn?'],[{l:'Thêm vào biên bản',act:'add',name,p:'An'},{l:'Không'}])}
+ if(t&&day!=null&&/(đổi|dời|lùi|gia hạn|hạn|chuyển)/.test(lo)){if(t.h===day)return botSay(`“${t.v}” đang có hạn ${DAYS[day]} rồi.`);
+  return botSug([`Đổi hạn “${t.v}”: ${dn(t.h)} → ${DAYS[day]}?`],[{l:'Đổi hạn',act:'deadline',task:t.id,val:day,then:reply(t.p&&t.p!=='An'?t.p:'','Ok mình nắm rồi.')},{l:'Không'}])}
+ if(t&&fin&&!t.done)return botSug([`Đánh dấu “${t.v}” là đã xong?`],[{l:'Đã xong',act:'done',task:t.id},{l:'Chưa'}]);
+ if(n.includes('tro ly')){if(/nhắc/.test(lo))return botSay('Mình sẽ nhắc từng người trước hạn 1 ngày, ngay trong nhóm này.');
+  if(/(^|\s)(ai|danh sach|viec|lam gi|tien do)(\s|$|\?)/.test(n))return botSay(()=>[...s1.tasks.map(x=>`• ${x.p?nm(x.p):'Chưa có người'} – ${x.v} – ${x.done?'đã xong':dn(x.h)}`),...(s1.tasks.some(x=>!x.p&&!x.done)?['Còn việc chưa có người nhận. Bạn bấm vào việc đó trong biên bản để giao nhé.']:[])]);
+  return botSay(['Mình có thể giúp: xem ai làm gì, đổi hạn, nhận việc, đánh dấu xong.','Ví dụ: “@Trợ lý họp ai làm gì?”'])}
+ const who=['Minh','Lan','Huy'].find(p=>n.includes('@'+norm(p)));
+ if(who){const mt=s1.tasks.find(x=>x.p===who&&!x.done);
+  return say(who,/(tien do|xong chua|sao roi|the nao)/.test(n)&&mt?`“${mt.v}” mình đang làm, chắc kịp ${dn(mt.h)}.`:text.includes('?')?'Mình đây, có gì vậy bạn?':'Ok nhận nha.')}
+ const R1=text.includes('?')?[['Minh','Để mình xem lại rồi báo bạn nha.']]:[['Huy','Ok bạn.'],['Lan','Nhất trí nha.'],['Minh','Mình thấy được đó.']];
+ const [w,r]=R1[s1.rot++%R1.length];say(w,r)}
+function nextDay(){if(s1.day>=6||busy||q.length)return;s1.day++;s1.h=20;s1.m=0;push({k:'day',t:DAYS[s1.day]+', 20:00'});
+ const d=s1.day,T=s1.tasks.filter(t=>!t.done);let any=0;
+ T.filter(t=>t.h!=null&&t.h<d).forEach(t=>{any=1;
+  if(t.p&&t.p!=='An'){botSay(`Quá hạn: ${t.p} – “${t.v}” (hạn ${DAYS[t.h]}).`);say(t.p,'Xin lỗi mọi người, mình vừa làm xong phần này.',()=>apply({act:'done',task:t.id}))}
+  else if(t.p==='An')botSug([`@Bạn: “${t.v}” đã quá hạn (${DAYS[t.h]}).`],[{l:'Đã xong',act:'done',task:t.id},{l:'Dời hạn sang hôm nay',act:'deadline',task:t.id,val:d}]);
+  else botSug([`“${t.v}” đã quá hạn mà chưa có người nhận.`],[{l:'Mình nhận',act:'assign',task:t.id,val:'An'},{l:'Để sau'}])});
+ T.filter(t=>t.h===d).forEach(t=>{any=1;
+  if(!t.p)botSug([`“${t.v}” đến hạn hôm nay nhưng chưa có người nhận.`],[{l:'Mình nhận',act:'assign',task:t.id,val:'An'},{l:'Để sau'}]);
+  else if(t.p==='An')botSug([`@Bạn: hôm nay đến hạn “${t.v}”.`],[{l:'Đã xong',act:'done',task:t.id},...(d<6?[{l:'Cần thêm 1 ngày',act:'deadline',task:t.id,val:d+1}]:[])]);
+  else if(t.id===2&&!s1.flags.lan&&d<6){s1.flags.lan=1;say('Lan','Phần API bị lỗi xác thực, cho mình thêm 1 ngày được không?');
+   botSug([`Lan xin đổi hạn “${t.v}”: ${DAYS[d]} → ${DAYS[d+1]}.`],[{l:'Đồng ý',act:'deadline',task:2,val:d+1,then:()=>say('Lan','Cảm ơn bạn nha!')},{l:'Giữ nguyên',then:()=>say('Lan','Ok, tối nay mình cố làm cho xong.')}])}
+  else say(t.p,`“${t.v}” xong rồi nha mọi người.`,()=>apply({act:'done',task:t.id}))});
+ const soon=T.filter(t=>t.p&&t.h===d+1);if(soon.length){any=1;botSay([`Nhắc trước hạn ngày mai (${DAYS[d+1]}):`,...soon.map(t=>`• ${t.p==='An'?'@Bạn':'@'+t.p} – ${t.v}`)])}
+ if(d===6){any=1;botSay(()=>{const left=s1.tasks.filter(t=>!t.done);return [`Tổng kết trước buổi demo: ${s1.tasks.length-left.length}/${s1.tasks.length} việc đã xong.`,...left.map(t=>`• Chưa xong: ${t.v} (${t.p?nm(t.p):'chưa có người nhận'})`)]})}
+ if(!any)botSay('Hôm nay không có việc nào đến hạn.');rAll(true)}
+function mention(v){const m=v.match(/@([^\s@]*)$/),box=$1('ment');if(!m){box.hidden=true;return}
+ const qn=norm(m[1]),c=[BOT,'Minh','Lan','Huy'].filter(x=>norm(x).includes(qn));if(!c.length){box.hidden=true;return}
+ box.innerHTML=c.map(x=>`<button type="button" data-a="ment" data-n="${x}">${x===BOT?`<span class="mini" style="background:#6366f1">${ic('bot')}</span>`:mini(x)} ${x}</button>`).join('');box.hidden=false}
+v1.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=+el.dataset.id;
+ if(a==='row'){s1.open=s1.open===id?null:id;return rAll(false)}
+ if(a==='full'){s1.full=!s1.full;return rAll(false)}
+ if(a==='pin'){const c=$1('v1card'),box=$1('msgs');if(c)box.scrollTo({top:c.offsetTop-8,behavior:'smooth'});return}
+ if(a==='edit'){s1.edit=true;s1.err='';s1.open=null;s1.draft=s1.tasks.map(t=>({...t}));return rAll(false)}
+ if(a==='cancel'){s1.edit=false;s1.draft=null;return rAll(false)}
+ if(a==='add'){s1.draft.push({id:0,p:'',v:'',h:null,done:false});rAll(false);const f=$1('e-v-'+(s1.draft.length-1));if(f)f.focus();return}
+ if(a==='del'){s1.draft.splice(+el.dataset.i,1);return rAll(false)}
+ if(a==='save')return save1();
+ if(a==='ok'){setConf('An');afterConfirm();return}
+ if(a==='take')return apply({act:'assign',task:id,val:'An'});
+ if(a==='done')return apply({act:'done',task:id});
+ if(a==='opt'){const m=s1.msgs[+el.dataset.m];if(m.state!=null)return;const o=m.opts[+el.dataset.o];m.state=+el.dataset.o;if(o.act)apply(o);else rAll(false);if(o.then)o.then();return}
+ if(a==='next')return nextDay();
+ if(a==='ment'){const inp=$1('v1in');inp.value=inp.value.replace(/@[^\s@]*$/,'@'+el.dataset.n+' ');$1('ment').hidden=true;inp.focus()}});
+v1.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.di!=null){s1.draft[+t.dataset.di][t.dataset.f]=t.dataset.f==='h'?(t.value===''?null:+t.value):t.value;return}
+ if(t.dataset.f&&t.dataset.id){const id=+t.dataset.id;apply(t.dataset.f==='p'?{act:'assign',task:id,val:t.value}:{act:'deadline',task:id,val:t.value===''?null:+t.value})}});
+v1.addEventListener('input',e=>{const t=e.target;if(t.dataset.di!=null&&t.dataset.f==='v'){s1.draft[+t.dataset.di].v=t.value;return}if(t.id==='v1in')mention(t.value)});
+v1.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.id==='v1in')$1('ment').hidden=true});
+v1.addEventListener('submit',e=>{e.preventDefault();const inp=$1('v1in'),v=inp.value.trim();if(!v)return;inp.value='';$1('ment').hidden=true;push({k:'t',w:'An',t:v});handle1(v);inp.focus()});
 
 /* ---------- V2 ---------- */
 let s2;
@@ -214,7 +398,7 @@ v3.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),n=e.target.
  if(a==='rem'){s3.rem=now();toast('Đã nhắc Lan')}if(a==='skip')s3.skip=true;if(a==='undo'){s3.rem='';s3.skip=false}r3()});
 
 /* ---------- tabs ---------- */
-const R={v1:()=>{s1=init1();r1()},v2:()=>{s2=init2();r2()},v3:()=>{s3=init3();r3()}};
+const R={v1:()=>{q=[];busy=false;s1=init1();shell1()},v2:()=>{s2=init2();r2()},v3:()=>{s3=init3();r3()}};
 let cur='v1';
 function show(v){if(!R[v])v='v1';cur=v;document.querySelectorAll('.stage').forEach(s=>s.hidden=s.id!==v);document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){location.hash=b.dataset.v}});
