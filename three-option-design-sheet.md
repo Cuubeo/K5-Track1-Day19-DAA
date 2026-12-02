@@ -38,10 +38,10 @@ Xem [README mục 2](README.md#2-hypothesis-problem).
 
 | Tiêu chí | Option A — Chốt ngay trong họp | Option B — AI soạn biên bản, leader duyệt | Option C — AI tự giao, thành viên tự xác nhận |
 |---|---|---|---|
-| Solution Mechanism | Trong họp, AI liệt kê đầu việc phát sinh vào panel bên cạnh và đánh dấu việc thiếu người/hạn; nhóm phải tự chốt trước khi kết thúc họp | Sau họp, AI soạn biên bản + danh sách việc (có đề xuất người/hạn) vào nhóm chat; leader sửa và xác nhận thì danh sách mới chính thức | Sau họp, AI tự gán người và hạn, gửi từng thành viên thẻ Nhận / Từ chối, tự nhắc trước hạn; leader chỉ xử lý ngoại lệ |
+| Solution Mechanism | Trong họp, AI liệt kê đầu việc phát sinh vào panel bên cạnh và đánh dấu việc thiếu người/hạn; nhóm phải tự chốt trước khi kết thúc họp | Sau họp, AI soạn biên bản và danh sách việc trong trang quản lý theo ngày giờ. Leader sửa và duyệt để danh sách thành chính thức | Sau họp, AI tự gán người và hạn, gửi từng thành viên thẻ Nhận / Từ chối, tự nhắc trước hạn; leader chỉ xử lý ngoại lệ |
 | User Action | Leader và nhóm tự chọn người, hạn cho từng việc ngay trong họp | Leader rà, sửa từng dòng, bấm Xác nhận | Leader xem bảng ngoại lệ (từ chối, chưa phản hồi, AI không chắc) và gán lại |
 | AI Action | Ghi nhận đầu việc + phát hiện việc còn thiếu; không đề xuất người/hạn | Trích xuất việc, đề xuất người/hạn, đánh dấu chỗ không chắc | Trích xuất, gán, gửi, theo dõi trạng thái, nhắc việc |
-| Trigger | Trong họp, AI tự cập nhật panel; khi leader bấm kết thúc họp thì kiểm tra | Họp kết thúc → AI gửi bản nháp vào chat | Họp kết thúc → AI tự chạy |
+| Trigger | Trong họp, AI tự cập nhật panel; khi leader bấm kết thúc họp thì kiểm tra | Kết thúc họp → mở bản nháp trong trang quản lý | Họp kết thúc → AI tự chạy |
 | Primary Trade-off | Chốt chắc chắn, không phải làm lại sau họp, đổi lại họp kéo dài thêm và cả nhóm phải dừng để chốt | Nhanh, leader vẫn kiểm soát, đổi lại leader vẫn phải "check lại" (giống workaround của P2) | Leader nhàn nhất, đổi lại mất quyền duyệt trước; AI gán sai sẽ tới thẳng thành viên |
 
 ### Distance Check
@@ -82,9 +82,9 @@ Xem [README mục 2](README.md#2-hypothesis-problem).
 - Do not explain: …
 
 ### Option B
-- We expect the tester to: …
-- Watch for: …
-- Do not explain: …
+- **Kỳ vọng:** P2 đóng vai leader Anh, rà lại bản nháp sau họp, sửa những phân công mình thấy cần rồi xác nhận danh sách.
+- **Quan sát:** P2 làm gì đầu tiên? Với việc kết nối API, P2 xử lý hạn Thứ Sáu như thế nào? Ghi lại việc P2 mở hoặc bỏ qua câu gốc, sửa, tự viết, hoàn tác hay xác nhận ngay.
+- **Khi giao nhiệm vụ:** Chỉ nêu kết quả cần đạt. Để P2 tự tìm các nút và tự phát hiện chỗ AI đoán. Nếu P2 hỏi, ghi lại câu hỏi và sự hỗ trợ đã đưa.
 
 ### Option C
 - We expect the tester to: …

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý biên bản · Nhóm DAA</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="option-b/meeting.css">
+</head>
+<body><main class="wrap">
+<nav class="tabs" aria-label="Phương án"><a href="option-a.html">Phương án A</a><a href="option-b.html" aria-current="page">Phương án B</a><a href="option-c.html">Phương án C</a><button class="reset" id="reset">Làm lại từ đầu</button></nav>
+<header class="b-head"><div><h1>Kho biên bản</h1><p>Leader rà bản nháp của AI, sửa rồi duyệt</p></div>
+<a href="option-b.html">Về phòng họp</a></header>
+<div class="b-grid b-archive"><aside class="archive-list"><h2>Các cuộc họp</h2><p>Mới nhất ở trên</p><div id="records"></div></aside>
+<article id="stage" aria-label="Chi tiết biên bản"></article></div></main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="fixture.js"></script><script src="common.js"></script><script src="option-b/records.js"></script>
+<script>
+const v1=document.getElementById('stage'), list=document.getElementById('records');
+const emptyTask=()=>({v:'',p:'',h:''});
+const states=new Map();
+const ids=Object.keys(meetings).filter(id=>id!==currentId || readRecord(id)).sort().reverse();
+let selected=new URLSearchParams(location.search).get('id');
+if(!ids.includes(selected))selected=ids[0];
+let s1;
+function stateFor(id){
+  if(!states.has(id))states.set(id,{...(readRecord(id)||initialRecord(id)),edit:false,history:[]});
+  return states.get(id);
+}
+function persist(){
+  const {tasks,decisions,manual,ok}=s1;
+  writeRecord(selected,{tasks,decisions,manual,ok});
+}
+function render(){
+  s1=stateFor(selected);
+  list.innerHTML=ids.map(id=>{const [d,m]=meetings[id].date.split('/'),done=stateFor(id).ok;
+    return `<button class="record ${done?'is-done':''}" data-id="${id}" aria-current="${id===selected}"><span class="date"><b>${d}</b><span>Th${+m}</span></span><strong>${meetings[id].title}</strong><small>${meetings[id].hours}, ${stateFor(id).tasks.length} việc</small><span class="pill">${done?'Đã duyệt':'Chờ duyệt'}</span></button>`}).join('');
+  v1.innerHTML=card();
+}
+list.onclick=e=>{
+  const button=e.target.closest('[data-id]');
+  if(button){selected=button.dataset.id;history.replaceState(null,'','?id='+selected);render();v1.firstElementChild.classList.add('enter')}
+};
+const fields = {v:'Việc', p:'Người', h:'Hạn'};
+function remember(){
+  const {tasks, decisions, manual, edit} = s1;
+  s1.history.push({tasks:tasks.map(task=>({...task})), decisions, manual, edit});
+}
+function taskRow(task, index){
+  const mark=(key,sug)=>!s1.ok && sug && task[key]===sug ? `<mark class="guess" title="AI đoán, cần xác nhận">${esc(task[key])}</mark>` : esc(task[key]);
+  const values = s1.edit
+    ? Object.entries(fields).map(([key,label])=>`<label>${label}<input data-row="${index}" data-field="${key}" value="${esc(task[key])}" required></label>`).join('')
+    : `<b>${esc(task.v)}</b><span>${mark('p',task.sugP)}</span><span>${mark('h',task.sugH)}</span>`;
+  const quote = task.quote;
+  return `<div class="task-row">${values}
+    ${quote && !s1.edit ? `<details><summary>Câu gốc</summary><p>${esc(quote.who)} nói lúc ${esc(quote.at)}: “${esc(quote.t)}”</p></details>` : ''}
+    ${s1.edit ? `<button type="button" class="ghost" data-a="delete" data-row="${index}">Xoá dòng</button>` : ''}</div>`;
+}
+function card(){
+  const leader = esc(FIXTURE.leader);
+  const status = s1.ok ? `Leader ${leader} đã duyệt biên bản này.` : s1.manual
+    ? `Bản nháp do leader ${leader} tự viết.`
+    : `AI soạn bản nháp. Người và hạn là đề xuất, cần leader ${leader} xác nhận.`;
+  const decisions = s1.edit ? `<textarea id="decisions" aria-label="Quyết định, mỗi dòng một ý">${esc(s1.decisions)}</textarea>`
+    : `<ul>${s1.decisions.split('\n').filter(Boolean).map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`;
+  const hasGuess = !s1.ok && !s1.edit && s1.tasks.some(t=>(t.sugP&&t.p===t.sugP)||(t.sugH&&t.h===t.sugH));
+  return `<div class="paper"><h2>${esc(meetings[selected].title)}</h2>
+    <p class="state ${s1.ok?'done':''}">${status}</p>
+    <dl class="facts"><dt>Thời gian</dt><dd>${meetings[selected].date}, ${meetings[selected].hours}</dd>
+    <dt>Tham dự</dt><dd>${meetings[selected].people.join(', ')}</dd><dt>Chủ trì</dt><dd>${leader}</dd></dl>
+    <h3>Nội dung cuộc họp</h3><p>${selected===currentId?'Nhóm bàn về đề tài, lịch demo, phần đăng nhập, API, kiểm thử, slide và lỗi tải ảnh.':'Nhóm xác định mục tiêu khảo sát và phân công chuẩn bị câu hỏi.'}</p><h3>Quyết định</h3>${decisions}
+    <h3>Việc cần làm</h3>${hasGuess?'<p class="legend">Chữ gạch chân vàng là phần AI đoán. Mở “Câu gốc” để đối chiếu trước khi duyệt.</p>':''}
+    ${s1.edit?'':'<div class="ledger-head"><span>Việc</span><span>Người</span><span>Hạn</span></div>'}${s1.tasks.map(taskRow).join('')}
+    ${s1.ok ? '<button class="ghost" data-a="reopen">Mở lại để sửa</button>' : `<div class="btns">
+      ${s1.edit ? '<button class="ghost" data-a="add">Thêm việc</button>' : ''}
+      <button class="ghost" data-a="edit">${s1.edit?'Lưu bản nháp':'Sửa biên bản'}</button>
+      <button class="pri" data-a="ok" ${s1.edit || !s1.tasks.length?'disabled':''}>Duyệt biên bản</button>
+      ${s1.manual?'':'<button class="ghost" data-a="manual">Bỏ nháp, tự viết</button>'}
+      <button class="ghost" data-a="undo" ${s1.history.length?'':'disabled'}>Hoàn tác</button></div>`}
+    </div>`;
+}
+
+v1.addEventListener('input',e=>{
+  if(e.target.id==='decisions') s1.decisions=e.target.value;
+  if(e.target.dataset.field) s1.tasks[Number(e.target.dataset.row)][e.target.dataset.field]=e.target.value;
+});
+v1.addEventListener('click',e=>{
+  const button=e.target.closest('[data-a]');
+  if(!button || (s1.ok && button.dataset.a!=='reopen')) return;
+  switch(button.dataset.a){
+    case 'reopen':
+      s1.ok=false;persist();remember();s1.edit=true;break;
+    case 'edit':
+      if(s1.edit){
+        if(!s1.tasks.length){toast('Thêm ít nhất một việc trước khi lưu');return}
+        for(const input of v1.querySelectorAll('.task-row input')){
+          if(!input.value.trim()){input.focus();toast('Điền đủ người, việc và hạn trước khi lưu');return}
+        }
+        toast('Đã lưu biên bản nháp');
+      }else remember();
+      s1.edit=!s1.edit;
+      break;
+    case 'manual':
+      remember();s1.manual=true;s1.edit=true;s1.tasks=[emptyTask()];s1.decisions='';break;
+    case 'add':
+      remember();s1.tasks.push(emptyTask());break;
+    case 'delete':
+      remember();s1.tasks.splice(Number(button.dataset.row),1);break;
+    case 'undo':
+      if(!s1.history.length)return;
+      Object.assign(s1,s1.history.pop());break;
+    case 'ok':
+      if(s1.edit || !s1.tasks.length)return;
+      s1.ok=true;s1.history=[];break;
+  }
+  if(!s1.edit)persist();
+  render();
+  if(button.dataset.a==='manual') document.getElementById('decisions').focus();
+  if(button.dataset.a==='add') Array.from(v1.querySelectorAll('[data-field="v"]')).at(-1)?.focus();
+});
+
+document.querySelector('#reset').onclick=()=>{resetRecords();location.href='option-b.html'};
+render();
+</script></body></html>

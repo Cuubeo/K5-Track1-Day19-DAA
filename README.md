@@ -50,7 +50,7 @@ Chi tiết: [three-option-design-sheet.md](three-option-design-sheet.md) · Link
 | Option | Cơ chế | Mức tự trị | Phụ trách | Link |
 |---|---|---|---|---|
 | A — Chốt ngay trong họp | Trong họp, AI liệt kê đầu việc phát sinh và đánh dấu việc thiếu người/hạn; nhóm tự chốt trước khi kết thúc | Thấp | Phan Bá An | … |
-| B — AI soạn biên bản, leader duyệt | Sau họp, AI gửi bản nháp biên bản + việc (có đề xuất người/hạn) vào nhóm chat; leader sửa và xác nhận | Trung bình | Bùi Anh Dũng | … |
+| B — AI soạn biên bản, leader duyệt | AI ghi lời thoại trong phòng họp mô phỏng. Sau họp, leader mở kho biên bản theo ngày giờ để sửa và duyệt phân công | Trung bình | Bùi Anh Dũng | … |
 | C — AI tự giao, thành viên tự xác nhận | Sau họp, AI gán và gửi từng người Nhận/Từ chối, tự nhắc trước hạn; leader chỉ xử lý ngoại lệ | Cao | Bùi Phước Anh | … |
 
 Cả 3 dùng chung cuộc họp mẫu "Nhóm Hackathon" với 5 đầu việc (`prototypes/fixture-transcript.md`).
@@ -65,7 +65,7 @@ Cả 3 dùng chung cuộc họp mẫu "Nhóm Hackathon" với 5 đầu việc (`
 - Hỗ trợ đồng đội: …
 
 ### Bùi Anh Dũng — 2A202603687
-- Option phụ trách: B
+- Option phụ trách: B · [Màn hình prototype](prototypes/option-b.html) · [Checklist công việc và tài liệu yêu cầu](prototypes/option-b/README.md)
 - Đóng góp vào Human–AI Decision Table: …
 - Hỗ trợ đồng đội: …
 

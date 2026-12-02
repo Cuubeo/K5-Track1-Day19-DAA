@@ -10,7 +10,7 @@ Mở `index.html` để chọn phương án. Mỗi trang có nút **Làm lại t
 | `fixture-transcript.md` | Transcript cuộc họp mẫu + đáp án cho người điều phối | Cả nhóm |
 | `index.html` | Trang chọn phương án | — |
 | `option-a.html` | **A — Chốt ngay trong họp** (dựng từ V2 của An) | Phan Bá An |
-| `option-b.html` | **B — AI soạn biên bản, leader duyệt** (dựng từ V1 của An) | Bùi Anh Dũng |
+| `option-b.html` | **B — Phòng họp mô phỏng**, mở [trang quản lý biên bản](option-b-minutes.html) để leader rà và duyệt | Bùi Anh Dũng |
 | `option-c.html` | **C — AI tự giao, thành viên tự xác nhận** (hiện vẫn là V3 của An, cần dựng lại) | Bùi Phước Anh |
 | `prototype-3-version.html` | Bản gốc 3 version của An (giữ để tham khảo) | Phan Bá An |
 
