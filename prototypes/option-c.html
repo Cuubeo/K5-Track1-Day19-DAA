@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phương án C – Prototype Nhóm DAA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<!-- Phương án C · phụ trách: Bùi Phước Anh
+TODO (Phước Anh):
+   - Dựng lại thành Phương án C: AI tự giao việc đã rõ (status 'chot'), gửi thẻ Nhận/Từ chối cho từng người
+   - Don't Act với việc 'chua_nhan' và 'mo_ho' → đưa vào bảng ngoại lệ của leader
+   - Bảng trạng thái: Nhận / Từ chối / Chưa phản hồi / AI không chắc; mỗi việc có câu gốc
+   - Giữ phần nhắc việc + Hoàn tác (đã có); thêm Thu hồi / Gán lại
+-->
+<div class="wrap">
+  <h1>Prototype Nhóm DAA</h1>
+  <p class="sub">Bấm thử trực tiếp trên màn hình; mọi tên và việc đều là dữ liệu mẫu.</p>
+  <nav class="tabs"><a href="option-a.html">Phương án A</a><a href="option-b.html">Phương án B</a><a href="option-c.html" aria-current="page">Phương án C</a><button class="reset" id="reset">Làm lại từ đầu</button></nav>
+  <section id="stage" class="stage"></section>
+  <p class="foot">Prototype thử nghiệm, chưa kết nối dữ liệu thật.</p>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="fixture.js"></script>
+<script src="common.js"></script>
+<script>
+/* ---------- Phương án C: AI tự giao, thành viên tự xác nhận (đang là V3 của An, cần dựng lại) ---------- */
+let s3;
+const init3=()=>({t:freshTasks().map(t=>({v:t.v,p:t.p||t.sugP||'',h:t.h||t.sugH||'',d:t.id===1,api:t.id===2,wait:t.id===4})),nav:0,rem:'',skip:false});
+const v3=document.getElementById('stage');
+function r3(){const api=s3.t.find(x=>x.api),done=s3.t.filter(x=>x.d).length,late=api.d?0:1;
+ const chip=x=>x.d?`<span class="chip g">Xong</span>`:x.api?`<span class="chip a">${s3.rem?'Đã nhắc lúc '+s3.rem:'Chưa cập nhật 2 ngày'}</span><span class="flag">${ic('flag')} Đang chặn: Huy</span>`:x.wait&&!api.d?`<span class="chip n">${ic('clock')} Đang chờ API</span>`:`<span class="chip bl">Đang làm</span>`;
+ const rows=s3.t.map((x,i)=>`<tr><td><button class="cir${x.d?' dn':''}" data-d="${i}" aria-label="Đánh dấu xong">${x.d?ic('check','width:13px;height:13px'):''}</button></td><td style="font-weight:${x.d?400:600}">${x.v}</td><td>${x.p}</td><td>${x.h}</td><td>${chip(x)}</td></tr>`).join('');
+ const sug=api.d?'<div class="in" style="color:#6b7280">Không còn gợi ý nào hôm nay.</div>':s3.skip?'<div class="in" style="color:#6b7280">Đã bỏ qua gợi ý. <button class="ghost" data-a="undo" style="min-height:32px;padding:3px 10px;margin-top:6px">Hoàn tác</button></div>'
+ :s3.rem?`<div class="in"><b>Đã nhắc Lan</b> lúc ${s3.rem}. Lan sẽ nhận thông báo về việc “Kết nối API”.</div><button class="ghost" data-a="undo">Hoàn tác</button>`
+ :`<div class="in"><span style="color:#b91c1c">${ic('flag')}</span> <b>Lan</b> – Kết nối API – hạn ${esc(api.h)}, đang chặn việc của Huy</div><div class="btns" style="margin:0"><button class="pri" data-a="rem">${ic('bell')} Nhắc</button><button class="ghost" data-a="skip">Bỏ qua</button></div>`;
+ v3.innerHTML=`<div class="lap scr"><div class="lid"><div class="tb" style="border-bottom:1px solid #e3e7ef"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i></div>
+ <div class="v3"><nav class="side"><b>${TEAM}</b>${['Việc của nhóm','Tiến độ','Thành viên','Cài đặt'].map((n,i)=>`<button data-nav="${i}" class="${i===s3.nav?'on':''}">${n}</button>`).join('')}</nav>
+ <div class="main"><h3>Theo dõi việc – ${TEAM}</h3>
+ <div class="stats"><div class="stat g">${ic('check')} ${done}/${s3.t.length} việc đã xong</div><div class="stat ${late?'a':'n'}">${ic('clock')} ${late?'1 việc sắp trễ':'Không có việc sắp trễ'}</div></div>
+ <div class="grid3"><div class="tbox scroll"><table><tr><th></th><th>Việc</th><th>Người</th><th>Hạn</th><th>Trạng thái</th></tr>${rows}</table></div>
+ <aside class="sug"><b style="font-size:15.5px">${ic('bell')} Gợi ý nhắc hôm nay</b>${sug}</aside></div></div></div></div><div class="base"></div></div>`}
+v3.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),n=e.target.closest('[data-nav]');
+ if(d){const x=s3.t[+d.dataset.d];x.d=!x.d;toast(`${x.v}: ${x.d?'đã xong':'chưa xong'}`);return r3()}
+ if(n){if(+n.dataset.nav)toast('Màn này chưa có trong prototype');return}
+ const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+ if(a==='rem'){s3.rem=now();toast('Đã nhắc Lan')}if(a==='skip')s3.skip=true;if(a==='undo'){s3.rem='';s3.skip=false}r3()});
+setupPage(()=>{s3=init3();r3()});
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phương án A – Prototype Nhóm DAA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<!-- Phương án A · phụ trách: Phan Bá An
+TODO (An):
+   - Thêm dòng Expectation trên panel: "AI chỉ ghi lại việc được nhắc trong họp, không tự giao việc"
+   - Bấm vào tên việc → hiện câu gốc (FIXTURE.tasks[i].quote)
+   - KHÔNG hiện đề xuất người/hạn của AI (đúng Decision Table)
+-->
+<div class="wrap">
+  <h1>Prototype Nhóm DAA</h1>
+  <p class="sub">Bấm thử trực tiếp trên màn hình; mọi tên và việc đều là dữ liệu mẫu.</p>
+  <nav class="tabs"><a href="option-a.html" aria-current="page">Phương án A</a><a href="option-b.html">Phương án B</a><a href="option-c.html">Phương án C</a><button class="reset" id="reset">Làm lại từ đầu</button></nav>
+  <section id="stage" class="stage"></section>
+  <p class="foot">Prototype thử nghiệm, chưa kết nối dữ liệu thật.</p>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="fixture.js"></script>
+<script src="common.js"></script>
+<script>
+/* ---------- Phương án A: chốt ngay trong họp (dựng từ V2 của An) ---------- */
+let s2;
+const init2=()=>({rows:freshTasks().map(t=>({v:t.v,p:t.p,h:t.h,ed:t.status==='chot'?'':t.p?'h':'ph',sug:t.sugH,sugP:t.sugP})),say:{},mic:true,cam:true,sent:false,ended:false,ask:false});
+const v2=document.getElementById('stage');
+const st2=r=>r.p&&r.h?['g','Đã chốt']:!r.p?['r','Chưa có người nhận']:['a','Thiếu hạn'];
+const sel=(i,k,list,val)=>`<select id="s${k}${i}" data-i="${i}" data-k="${k}"><option value="">— Chọn</option>${list.map(o=>`<option${o===val?' selected':''}>${o}</option>`).join('')}</select>`;
+function r2(){const left=s2.rows.filter(r=>!(r.p&&r.h)).length;
+ const tiles=PEOPLE.map(p=>`<div class="tile">${s2.say[p]?`<div class="say">${esc(s2.say[p])}</div>`:''}<div class="av" style="background:${COL[p]}">${p[0]}</div><span>${p}${p==='Anh'?' (bạn)':''}</span></div>`).join('');
+ const rows=s2.rows.map((r,i)=>{const [c,t]=st2(r);return `<tr><td>${r.v}</td><td>${r.ed?.includes('p')?sel(i,'p',PEOPLE,r.p):r.p}</td><td>${r.ed?.includes('h')?sel(i,'h',DAYS,r.h):r.h}</td><td><span class="chip ${c}">${t}</span></td><td>${c==='g'||s2.sent?'':`<button class="hoi" data-hoi="${i}" ${r.busy?'disabled':''}>${r.busy?'Đang hỏi…':'Hỏi nhóm'}</button>`}</td></tr>`}).join('');
+ const body=s2.sent?`<div class="ban g">Đã gửi ${s2.rows.length} việc vào nhóm chat “Nhóm DAA”</div><ul style="margin:0;padding-left:20px">${s2.rows.map(r=>`<li>${r.p} – ${r.v} – ${r.h}</li>`).join('')}</ul><p class="hint" style="margin:0">Mỗi người sẽ thấy phần việc của mình trong nhóm chat.</p>`
+ :`<div class="ban ${left?'r':'g'}">${left?`Còn ${left} việc chưa chốt`:'Tất cả việc đã có người nhận và hạn'}</div>
+ <div class="scroll" style="border:1px solid #e3e7ef;border-radius:10px"><table><tr><th>Việc</th><th>Người nhận</th><th>Hạn</th><th>Trạng thái</th><th></th></tr>${rows}</table></div>
+ <button class="pri send" data-a="send" ${left?'disabled':''}>${ic('send')} Gửi danh sách vào nhóm chat</button><div class="hint">${left?'Chốt đủ người và hạn để gửi.':'Sẵn sàng gửi cho cả nhóm.'}</div>`;
+ v2.innerHTML=`<div class="lap scr"><div class="lid"><div style="background:#1d2230;color:#e5e7eb" class="tb"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>&nbsp; Cuộc họp Nhóm DAA</div>
+ <div class="v2"><div class="call">${s2.ended?`<div class="ended"><div><b style="font-size:18px;color:#fff">Cuộc họp đã kết thúc</b><br>${s2.sent?'Danh sách việc đã được gửi.':`Kết thúc khi còn ${left} việc chưa chốt.`}</div></div>`:`<div class="tiles">${tiles}</div>
+ <div class="ctl"><button data-a="mic" class="${s2.mic?'':'off'}" aria-label="Micro">${ic('mic')}</button><button data-a="cam" class="${s2.cam?'':'off'}" aria-label="Camera">${ic('cam')}</button><button aria-label="Chia sẻ màn hình">${ic('scr')}</button><button aria-label="Thêm">${ic('more')}</button><button class="end" data-a="end" aria-label="Kết thúc">${ic('end')}</button></div>`}</div>
+ <div class="panel"><h3>Chốt việc trước khi kết thúc</h3>${body}
+ ${s2.ask?`<div class="ov"><div><b style="font-size:17px">Còn ${left} việc chưa chốt người nhận hoặc hạn.</b><span style="color:#6b7280">Kết thúc bây giờ thì các việc này chưa được gửi cho nhóm.</span><button class="pri" data-a="back">Quay lại chốt</button><button class="ghost" data-a="force">Vẫn kết thúc</button></div></div>`:''}</div></div></div><div class="base"></div></div>`}
+v2.addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT')return;s2.rows[t.dataset.i][t.dataset.k]=t.value;r2()});
+v2.addEventListener('click',e=>{const h=e.target.closest('[data-hoi]');if(h){const i=+h.dataset.hoi,r=s2.rows[i];r.busy=true;r2();toast(`Đã hỏi cả nhóm về “${r.v}”`);
+  later(()=>{r.busy=false;if(!r.p){const w=r.sugP||'Huy';s2.say[w]='Để mình nhận '+r.v.toLowerCase();r.p=w}else if(!r.h){s2.say[r.p]=r.sug+' nhé';r.h=r.sug}r2();later(()=>{s2.say={};r2()},2600)},1400);return}
+ const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+ if(a==='mic'||a==='cam'){s2[a]=!s2[a];toast(a==='mic'?(s2.mic?'Đã bật micro':'Đã tắt micro'):(s2.cam?'Đã bật camera':'Đã tắt camera'))}
+ if(a==='send'){s2.sent=true;toast('Đã gửi danh sách vào nhóm chat')}
+ if(a==='end'){if(s2.sent||!s2.rows.some(r=>!(r.p&&r.h)))s2.ended=true;else s2.ask=true}
+ if(a==='back')s2.ask=false;
+ if(a==='force'){s2.ask=false;s2.ended=true}
+ r2()});
+setupPage(()=>{s2=init2();r2()});
+</script>
+</body>
+</html>
