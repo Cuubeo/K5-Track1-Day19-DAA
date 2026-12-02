@@ -55,11 +55,6 @@ Chi tiết: [three-option-design-sheet.md](three-option-design-sheet.md) · Link
 
 Cả 3 dùng chung cuộc họp mẫu "Nhóm Hackathon" với 5 đầu việc (`prototypes/fixture-transcript.md`).
 
----|---|---|---|
-| A — Leader tự chốt, AI gợi ý khi được hỏi | Leader điền mẫu "ai–gì–hạn" từ transcript; bấm "gợi ý" ở dòng nào thì AI mới điền dòng đó | Phan Bá An | … |
-| B — AI soạn nháp, leader sửa | AI đọc transcript tạo nháp danh sách việc, việc chưa chốt bị đánh dấu "cần quyết"; leader sửa rồi mới gửi | Bùi Anh Dũng | … |
-| C — AI tự giao, thành viên tự xác nhận | AI gán người và hạn, gửi từng người bấm Nhận / Từ chối; việc bị từ chối hoặc AI không chắc đẩy lại leader | Bùi Phước Anh | … |
-
 ---
 
 ## 4. Đóng góp của từng thành viên
