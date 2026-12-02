@@ -1,43 +1,355 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phương án C – Prototype Nhóm DAA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
-<style>
-/* chỉ dùng cho Phương án C */
-.c-main{padding:18px;display:flex;flex-direction:column;gap:14px;min-height:470px}
-.c-main h3{margin:0;font-size:21px}
-.exp{background:#eef2ff;border-left:4px solid #2563eb;border-radius:8px;padding:10px 14px;font-size:13.5px;color:#1e293b}
-.c-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
-.c-row-off td{color:#9ca3af;text-decoration:line-through}
-.qbtn{background:none;border:0;color:var(--b);font-size:12.5px;font-weight:600;padding:2px 0}
-.quote td{background:#f8fafc;white-space:normal;font-size:13px;color:#334155}
-.mini{background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:3px 9px;font-size:12.5px;font-weight:600;color:#374151}
-.mini.b{border-color:var(--b);color:var(--b)}
-.exc{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.exc h4{margin:0;font-size:15px;color:#9a3412}
-.ecard{background:#fff;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
-.ecard .why{color:#9a3412;font-size:12.5px}
-.ecard .hint{color:#6b7280;font-size:12.5px;text-align:left;margin:0}
-.ecard select{font:inherit;font-size:13.5px;border:1px solid #94a3b8;border-radius:6px;padding:3px 4px;background:#fff;color:#111827}
-.ecard .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.sw{display:flex;gap:6px;align-items:center;font-size:13.5px}
-.steps{display:flex;flex-direction:column;gap:10px;margin:8px 0 16px;text-align:left}
-.steps div{display:flex;gap:8px;align-items:center;color:#cbd5e1}
-.steps div.on{color:#fff}
-.modal{position:absolute;inset:0;background:#0f172acc;display:grid;place-items:center;padding:16px;z-index:2}
-.mcard{background:#fff;border-radius:16px;width:min(340px,100%);overflow:hidden}
-.mcard .ch{font-size:14px}
-@media(max-width:860px){.c-grid{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phương án C – Prototype Nhóm DAA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    /* chỉ dùng cho Phương án C */
+    .c-main {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 470px
+    }
+
+    .c-main h3 {
+      margin: 0;
+      font-size: 21px
+    }
+
+    .exp {
+      background: #eef2ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #1e293b
+    }
+
+    .c-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 14px;
+      align-items: start
+    }
+
+    .c-row-off td {
+      color: #9ca3af;
+      text-decoration: line-through
+    }
+
+    .qbtn {
+      background: none;
+      border: 0;
+      color: var(--b);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 2px 0
+    }
+
+    .quote td {
+      background: #f8fafc;
+      white-space: normal;
+      font-size: 13px;
+      color: #334155
+    }
+
+    .mini {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #374151
+    }
+
+    .mini.b {
+      border-color: var(--b);
+      color: var(--b)
+    }
+
+    .exc {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .exc h4 {
+      margin: 0;
+      font-size: 15px;
+      color: #9a3412
+    }
+
+    .ecard {
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px
+    }
+
+    .ecard .why {
+      color: #9a3412;
+      font-size: 12.5px
+    }
+
+    .ecard .hint {
+      color: #6b7280;
+      font-size: 12.5px;
+      text-align: left;
+      margin: 0
+    }
+
+    .ecard select {
+      font: inherit;
+      font-size: 13.5px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 3px 4px;
+      background: #fff;
+      color: #111827
+    }
+
+    .ecard .row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .sw {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 13.5px
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 8px 0 16px;
+      text-align: left
+    }
+
+    .steps div {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: #cbd5e1
+    }
+
+    .steps div.on {
+      color: #fff
+    }
+
+    .modal {
+      position: absolute;
+      inset: 0;
+      background: #0f172acc;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 2
+    }
+
+    .mcard {
+      background: #fff;
+      border-radius: 16px;
+      width: min(340px, 100%);
+      overflow: hidden
+    }
+
+    .mcard .ch {
+      font-size: 14px
+    }
+
+    .c-tabs {
+      display: flex;
+      gap: 6px;
+      align-items: center
+    }
+
+    .c-tab {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .c-tab.on {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff
+    }
+
+    .c-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px
+    }
+
+    .chat-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 400px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+      overflow: hidden
+    }
+
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .msg {
+      max-width: 82%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 13.5px
+    }
+
+    .msg.me {
+      align-self: flex-end;
+      align-items: flex-end
+    }
+
+    .msg.bot,
+    .msg.mem {
+      align-self: flex-start;
+      align-items: flex-start
+    }
+
+    .msg .who {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
+      padding: 0 4px
+    }
+
+    .msg.bot .who {
+      color: #4f46e5
+    }
+
+    .msg .bub {
+      padding: 8px 12px;
+      border-radius: 12px;
+      line-height: 1.45;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      color: #1e293b
+    }
+
+    .msg.me .bub {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff
+    }
+
+    .msg.bot .bub {
+      background: #eef2ff;
+      border-color: #c7d2fe
+    }
+
+    .msg .time {
+      font-size: 10.5px;
+      color: #94a3b8;
+      padding: 0 4px
+    }
+
+    .chat-quick {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 12px 0;
+      background: #fff;
+      border-top: 1px solid #e2e8f0
+    }
+
+    .qchip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      color: #334155;
+      cursor: pointer
+    }
+
+    .qchip:hover {
+      background: #e2e8f0
+    }
+
+    .chat-in {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #fff
+    }
+
+    .chat-in input {
+      flex: 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font: inherit;
+      font-size: 13.5px;
+      outline: none
+    }
+
+    .chat-in input:focus {
+      border-color: #2563eb
+    }
+
+    @media(max-width:860px) {
+      .c-grid {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
 </head>
+
 <body>
-<!-- Phương án C · phụ trách: Bùi Phước Anh (bản dựng có Claude hỗ trợ)
+  <!-- Phương án C · phụ trách: Bùi Phước Anh (bản dựng có Claude hỗ trợ)
    Cơ chế: họp xong → AI tự giao việc đã nói rõ, gửi từng người bấm Nhận/Từ chối, tự nhắc trước hạn.
    Act: việc 1, 4 (đã chốt trong họp). Ask thành viên: việc 2 (AI đoán hạn).
    Don't Act: việc 3 (chưa ai nhận), việc 5 (mơ hồ) → chuyển leader ở mục "Cần bạn quyết".
@@ -46,144 +358,248 @@
      - Giao việc 5 cho Minh → Minh từ chối (để test đường phục hồi).
    3 màn: (1) họp vừa kết thúc → (2) bảng việc của leader → (3) đã gửi tóm tắt vào nhóm chat.
 -->
-<div class="wrap">
-  <h1>Prototype Nhóm DAA</h1>
-  <p class="sub">Bấm thử trực tiếp trên màn hình; mọi tên và việc đều là dữ liệu mẫu.</p>
-  <nav class="tabs"><a href="option-a.html">Phương án A</a><a href="option-b.html">Phương án B</a><a href="option-c.html" aria-current="page">Phương án C</a><button class="reset" id="reset">Làm lại từ đầu</button></nav>
-  <section id="stage" class="stage"></section>
-  <p class="foot">Prototype thử nghiệm, chưa kết nối dữ liệu thật.</p>
-</div>
-<div class="toast" id="toast" hidden></div>
-<script src="fixture.js"></script>
-<script src="common.js"></script>
-<script>
-/* ---------- Phương án C: AI tự giao, thành viên tự xác nhận ---------- */
-const stage=document.getElementById('stage');
-let s,hist,tok=0;
-const WHY={chua_nhan:'Trong họp không ai nhận việc này.',mo_ho:'Được nhắc tới nhưng chưa ai trả lời rõ.'};
+  <div class="wrap">
+    <h1>Prototype Nhóm DAA</h1>
+    <p class="sub">Bấm thử trực tiếp trên màn hình; mọi tên và việc đều là dữ liệu mẫu.</p>
+    <nav class="tabs"><a href="option-a.html">Phương án A</a><a href="option-b.html">Phương án B</a><a
+        href="option-c.html" aria-current="page">Phương án C</a><button class="reset" id="reset">Làm lại từ đầu</button>
+    </nav>
+    <section id="stage" class="stage"></section>
+    <p class="foot">Prototype thử nghiệm, chưa kết nối dữ liệu thật.</p>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  <script src="fixture.js"></script>
+  <script src="common.js"></script>
+  <script>
+    /* ---------- Phương án C: AI tự giao, thành viên tự xác nhận ---------- */
+    const stage = document.getElementById('stage');
+    let s, hist, tok = 0;
+    const WHY = { chua_nhan: 'Trong họp không ai nhận việc này.', mo_ho: 'Được nhắc tới nhưng chưa ai trả lời rõ.' };
 
-function init(){
-  hist=[];
-  s={screen:1,auto:true,open:{},preview:null,summary:false,
-     t:freshTasks().map(t=>{
-       const clear=t.status==='chot', guessH=t.status==='thieu_han';
-       return {...t,
-         who:clear||guessH?t.p:'', when:clear?t.h:guessH?t.sugH:'',
-         guessH, state:clear||guessH?'sent':'exc', note:'', reminded:false, tk:0};
-     })};
-  render();
-}
-const snap=()=>hist.push(JSON.stringify(s));
-function undo(){if(!hist.length)return;s=JSON.parse(hist.pop());s.t.filter(x=>x.state==='sent').forEach(x=>send(x,1500));toast('Đã hoàn tác');render()}
+    function init() {
+      hist = [];
+      s = {
+        screen: 1, tab: 'board', auto: true, open: {}, preview: null, summary: false, unread: 0,
+        msgs: [
+          { role: 'bot', who: 'Trợ lý họp', text: `Cuộc họp “${FIXTURE.meeting}” vừa kết thúc. Mình đã gửi 3 việc đã rõ vào nhóm để mọi người bấm Nhận/Từ chối nhé!`, time: nowStr() }
+        ],
+        t: freshTasks().map(t => {
+          const clear = t.status === 'chot', guessH = t.status === 'thieu_han';
+          return {
+            ...t,
+            who: clear || guessH ? t.p : '', when: clear ? t.h : guessH ? t.sugH : '',
+            guessH, state: clear || guessH ? 'sent' : 'exc', note: '', reminded: false, tk: 0
+          };
+        })
+      };
+      render();
+    }
+    function nowStr() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') }
+    function addMsg(role, who, text) {
+      s.msgs.push({ role, who, text, time: nowStr() });
+      if (s.tab !== 'chat') s.unread = (s.unread || 0) + 1;
+    }
+    const snap = () => hist.push(JSON.stringify(s));
+    function undo() { if (!hist.length) return; s = JSON.parse(hist.pop()); s.t.filter(x => x.state === 'sent').forEach(x => send(x, 1500)); toast('Đã hoàn tác'); render() }
 
-/* giả lập thành viên phản hồi */
-function send(x,ms){
-  x.state='sent';x.tk=++tok;const my=x.tk;
-  if(x.who===FIXTURE.leader){x.state='ok';return}
-  if(x.who==='Lan'&&x.id===2&&!x.reminded)return;            // Lan chưa phản hồi
-  later(()=>{if(x.tk!==my)return;
-    if(x.id===5&&x.who==='Minh'){x.state='exc';x.note='Minh từ chối: "Mình còn phần đăng nhập, chưa nhận thêm được."';x.who='';x.when='';toast('Minh đã từ chối "'+x.v+'"')}
-    else if(x.id===2){x.state='ok';x.when='Thứ Bảy';x.guessH=false;x.note='Lan nhận, xin dời hạn từ Thứ Sáu sang Thứ Bảy.';toast('Lan đã nhận, xin dời hạn')}
-    else{x.state='ok';toast(x.who+' đã nhận "'+x.v+'"')}
-    render()},ms);
-}
+    /* giả lập thành viên phản hồi */
+    function send(x, ms) {
+      x.state = 'sent'; x.tk = ++tok; const my = x.tk;
+      if (x.who === FIXTURE.leader) { x.state = 'ok'; return }
+      if (x.who === 'Lan' && x.id === 2 && !x.reminded) return;            // Lan chưa phản hồi
+      later(() => {
+        if (x.tk !== my) return;
+        if (x.id === 5 && x.who === 'Minh') {
+          x.state = 'exc'; x.note = 'Minh từ chối: "Mình còn phần đăng nhập, chưa nhận thêm được."'; x.who = ''; x.when = '';
+          addMsg('mem', 'Minh', `Mình xin từ chối việc “${x.v}” nhé, mình còn phần đăng nhập chưa xong.`);
+          toast('Minh đã từ chối "' + x.v + '"');
+        } else if (x.id === 2) {
+          x.state = 'ok'; x.when = 'Thứ Bảy'; x.guessH = false; x.note = 'Lan nhận, xin dời hạn từ Thứ Sáu sang Thứ Bảy.';
+          addMsg('mem', 'Lan', `Mình nhận việc “${x.v}” nha, nhưng xin dời hạn từ Thứ Sáu sang Thứ Bảy được không?`);
+          toast('Lan đã nhận, xin dời hạn');
+        } else {
+          x.state = 'ok';
+          addMsg('mem', x.who, `Mình đã bấm Nhận việc “${x.v}” (hạn ${x.when}) rồi nhé!`);
+          toast(x.who + ' đã nhận "' + x.v + '"');
+        }
+        render()
+      }, ms);
+    }
 
-function chip(x){
-  if(x.state==='ok')return `<span class="chip g">${ic('check')} ${esc(x.who)} đã nhận</span>`;
-  if(x.state==='sent')return `<span class="chip bl">Chờ ${esc(x.who)} xác nhận</span>`+(x.reminded&&x.id===2?'':x.id===2?`<span class="flag">Chưa phản hồi</span>`:'');
-  if(x.state==='off')return `<span class="chip n">Đã bỏ</span>`;
-  return `<span class="chip a">Cần bạn quyết</span>`;
-}
-function actions(x){
-  if(x.state==='off')return '';
-  if(x.state==='exc')return '<span class="hint" style="color:#9a3412;font-size:12.5px">→ xem bên phải</span>';
-  let b=`<button class="mini" data-a="pv" data-i="${x.id}">Xem tin gửi</button> <button class="mini" data-a="recall" data-i="${x.id}">Thu hồi</button>`;
-  if(x.state==='sent'&&x.id===2&&!x.reminded)b=`<button class="mini b" data-a="nudge" data-i="${x.id}">${ic('bell')} Nhắc</button> `+b;
-  return b;
-}
-function table(){
-  return s.t.map(x=>{
-    const hv=x.when?esc(x.when)+(x.guessH?' <span class="chip a" title="AI tự đoán hạn">AI đoán</span>':''):'—';
-    const row=`<tr class="${x.state==='off'?'c-row-off':''}"><td style="font-weight:600">${esc(x.v)}<br><button class="qbtn" data-a="q" data-i="${x.id}">${s.open[x.id]?'Ẩn câu gốc':'Câu gốc'}</button></td><td>${x.who?esc(x.who):'—'}</td><td>${hv}</td><td>${chip(x)}</td><td>${actions(x)}</td></tr>`;
-    const q=s.open[x.id]?`<tr class="quote"><td colspan="5">“${esc(x.quote.t)}” — ${esc(x.quote.who)}, ${x.quote.at}${x.note?`<br><b>${esc(x.note)}</b>`:''}</td></tr>`:'';
-    return row+q}).join('');
-}
-function exceptions(){
-  const ex=s.t.filter(x=>x.state==='exc');
-  if(!ex.length)return `<div class="exc" style="background:#f0fdf4;border-color:#bbf7d0"><h4 style="color:#15803d">${ic('check')} Không còn việc cần bạn quyết</h4></div>`;
-  return `<div class="exc"><h4>${ic('flag')} Cần bạn quyết (${ex.length})</h4>${ex.map(x=>`
+    /* giả lập phản hồi khi người dùng nhắn tin trong nhóm chat */
+    function replyToUser(text) {
+      const q = text.toLowerCase();
+      const pending = s.t.filter(x => x.state === 'sent').map(x => x.who);
+      const exc = s.t.filter(x => x.state === 'exc');
+      later(() => {
+        if (q.includes('lan')) {
+          const lanTask = s.t.find(x => x.id === 2);
+          if (lanTask && lanTask.state === 'sent' && !lanTask.reminded) {
+            lanTask.reminded = true;
+            addMsg('mem', 'Lan', 'Ơi mình đây! Để mình check lại rồi bấm Nhận ngay nhé.');
+            send(lanTask, 1200);
+          } else {
+            addMsg('mem', 'Lan', 'Mình nắm được rồi nha, cảm ơn bạn!');
+          }
+        } else if (q.includes('minh')) {
+          addMsg('mem', 'Minh', 'Mình đang làm phần đăng nhập rồi, xong mình báo lại nhóm ngay nhé.');
+        } else if (q.includes('huy')) {
+          addMsg('mem', 'Huy', 'Ok bạn, phần của mình vẫn đúng tiến độ!');
+        } else if (q.includes('nhắc') || q.includes('hạn') || q.includes('deadline')) {
+          addMsg('bot', 'Trợ lý họp', pending.length ? `Hiện còn ${pending.join(', ')} chưa xác nhận. ${s.auto ? 'Mình sẽ tự nhắc 1 ngày trước hạn.' : ''}` : 'Mọi người đã xác nhận hết các việc đã giao rồi!');
+        } else if (q.includes('tóm tắt') || q.includes('việc')) {
+          addMsg('bot', 'Trợ lý họp', exc.length ? `Hiện còn ${exc.length} việc ở mục “Cần bạn quyết”. Bạn qua tab Bảng việc để giao tiếp nhé!` : 'Tất cả việc đã có người nhận, bạn có thể gửi tóm tắt chốt nhóm.');
+        } else if (q.includes('cảm ơn') || q.includes('ok') || q.includes('chốt')) {
+          addMsg('mem', 'Huy', 'Ok chốt vậy nhé mọi người 👍');
+        } else {
+          addMsg('bot', 'Trợ lý họp', 'Mình đã ghi nhận tin nhắn của bạn vào nhật ký nhóm!');
+        }
+        render();
+      }, 700);
+    }
+
+    function chip(x) {
+      if (x.state === 'ok') return `<span class="chip g">${ic('check')} ${esc(x.who)} đã nhận</span>`;
+      if (x.state === 'sent') return `<span class="chip bl">Chờ ${esc(x.who)} xác nhận</span>` + (x.reminded && x.id === 2 ? '' : x.id === 2 ? `<span class="flag">Chưa phản hồi</span>` : '');
+      if (x.state === 'off') return `<span class="chip n">Đã bỏ</span>`;
+      return `<span class="chip a">Cần bạn quyết</span>`;
+    }
+    function actions(x) {
+      if (x.state === 'off') return '';
+      if (x.state === 'exc') return '<span class="hint" style="color:#9a3412;font-size:12.5px">→ xem bên phải</span>';
+      let b = `<button class="mini" data-a="pv" data-i="${x.id}">Xem tin gửi</button> <button class="mini" data-a="recall" data-i="${x.id}">Thu hồi</button>`;
+      if (x.state === 'sent' && x.id === 2 && !x.reminded) b = `<button class="mini b" data-a="nudge" data-i="${x.id}">${ic('bell')} Nhắc</button> ` + b;
+      return b;
+    }
+    function table() {
+      return s.t.map(x => {
+        const hv = x.when ? esc(x.when) + (x.guessH ? ' <span class="chip a" title="AI tự đoán hạn">AI đoán</span>' : '') : '—';
+        const row = `<tr class="${x.state === 'off' ? 'c-row-off' : ''}"><td style="font-weight:600">${esc(x.v)}<br><button class="qbtn" data-a="q" data-i="${x.id}">${s.open[x.id] ? 'Ẩn câu gốc' : 'Câu gốc'}</button></td><td>${x.who ? esc(x.who) : '—'}</td><td>${hv}</td><td>${chip(x)}</td><td>${actions(x)}</td></tr>`;
+        const q = s.open[x.id] ? `<tr class="quote"><td colspan="5">“${esc(x.quote.t)}” — ${esc(x.quote.who)}, ${x.quote.at}${x.note ? `<br><b>${esc(x.note)}</b>` : ''}</td></tr>` : '';
+        return row + q
+      }).join('');
+    }
+    function exceptions() {
+      const ex = s.t.filter(x => x.state === 'exc');
+      if (!ex.length) return `<div class="exc" style="background:#f0fdf4;border-color:#bbf7d0"><h4 style="color:#15803d">${ic('check')} Không còn việc cần bạn quyết</h4></div>`;
+      return `<div class="exc"><h4>${ic('flag')} Cần bạn quyết (${ex.length})</h4>${ex.map(x => `
    <div class="ecard"><b>${esc(x.v)}</b>
-    <div class="why">${x.note?esc(x.note):'AI không tự giao: '+WHY[x.status]}</div>
+    <div class="why">${x.note ? esc(x.note) : 'AI không tự giao: ' + WHY[x.status]}</div>
     <div class="hint">“${esc(x.quote.t)}” — ${esc(x.quote.who)}, ${x.quote.at}</div>
-    ${x.sugP?`<div class="hint">AI đoán: ${esc(x.sugP)}, ${esc(x.sugH)} · độ tin thấp</div>`:''}
-    <div class="row"><select id="p${x.id}" aria-label="Người nhận"><option value="">Người nhận…</option>${PEOPLE.map(p=>`<option>${p}</option>`).join('')}</select>
-    <select id="h${x.id}" aria-label="Hạn"><option value="">Hạn…</option>${DAYS.map(d=>`<option>${d}</option>`).join('')}</select></div>
+    ${x.sugP ? `<div class="hint">AI đoán: ${esc(x.sugP)}, ${esc(x.sugH)} · độ tin thấp</div>` : ''}
+    <div class="row"><select id="p${x.id}" aria-label="Người nhận"><option value="">Người nhận…</option>${PEOPLE.map(p => `<option>${p}</option>`).join('')}</select>
+    <select id="h${x.id}" aria-label="Hạn"><option value="">Hạn…</option>${DAYS.map(d => `<option>${d}</option>`).join('')}</select></div>
     <div class="row"><button class="pri" style="min-height:34px;padding:5px 12px" data-a="assign" data-i="${x.id}">${ic('send')} Giao</button><button class="ghost" style="min-height:34px;padding:4px 10px" data-a="drop" data-i="${x.id}">Bỏ việc này</button></div>
    </div>`).join('')}</div>`;
-}
-function preview(){
-  const x=s.t.find(t=>t.id===s.preview);if(!x)return '';
-  return `<div class="modal" data-a="close"><div class="mcard">
+    }
+    function preview() {
+      const x = s.t.find(t => t.id === s.preview); if (!x) return '';
+      return `<div class="modal" data-a="close"><div class="mcard">
    <div class="ch">Tin ${esc(x.who)} nhận được trong nhóm chat</div>
    <div class="cb"><div style="color:#4f46e5;font-weight:600;font-size:13px">Trợ lý họp</div>
-   <p style="margin:6px 0">Bạn được giao: <b>${esc(x.v)}</b><br>Hạn: <b>${esc(x.when)}</b>${x.guessH?' <span class="chip a">AI đoán</span>':''}</p>
+   <p style="margin:6px 0">Bạn được giao: <b>${esc(x.v)}</b><br>Hạn: <b>${esc(x.when)}</b>${x.guessH ? ' <span class="chip a">AI đoán</span>' : ''}</p>
    <p class="hint" style="text-align:left;margin:0 0 8px">Từ cuộc họp: “${esc(x.quote.t)}” — ${esc(x.quote.who)}, ${x.quote.at}</p>
    <div class="btns" style="margin-top:6px"><button class="pri" disabled>Nhận</button><button class="ghost" disabled>Từ chối</button></div>
    <p class="hint" style="margin:8px 0 0">(Bản xem trước — chỉ ${esc(x.who)} bấm được)</p>
    <button class="ghost" data-a="close" style="width:100%;margin-top:10px">Đóng</button></div></div></div>`;
-}
+    }
 
-function render(){
-  if(s.screen===1){
-    const step=s.step||0;
-    stage.innerHTML=`<div class="lap scr"><div class="lid"><div class="tb" style="background:#1d2230;color:#e5e7eb"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>&nbsp; ${esc(FIXTURE.meeting)} · ${TEAM}</div>
+    function chatView() {
+      const msgs = s.msgs.map(m => `<div class="msg ${m.role}"><span class="who">${esc(m.who)}</span><div class="bub">${esc(m.text)}</div><span class="time">${m.time}</span></div>`).join('');
+      return `<div class="chat-wrap">
+    <div class="chat-log" id="chatLog">${msgs}</div>
+    <div class="chat-quick">
+      <button class="qchip" data-a="qmsg" data-m="@Lan bạn nhận việc chưa?">@Lan bạn nhận việc chưa?</button>
+      <button class="qchip" data-a="qmsg" data-m="Nhắc hạn mọi người giúp mình">Nhắc hạn mọi người</button>
+      <button class="qchip" data-a="qmsg" data-m="Cảm ơn mọi người, chốt nhé!">Cảm ơn mọi người, chốt nhé!</button>
+    </div>
+    <form class="chat-in" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Nhắn tin vào nhóm chat..." autocomplete="off">
+      <button class="pri" type="submit" style="min-height:36px;padding:6px 14px">${ic('send')} Gửi</button>
+    </form>
+  </div>`;
+    }
+
+    function render() {
+      if (s.screen === 1) {
+        const step = s.step || 0;
+        stage.innerHTML = `<div class="lap scr"><div class="lid"><div class="tb" style="background:#1d2230;color:#e5e7eb"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>&nbsp; ${esc(FIXTURE.meeting)} · ${TEAM}</div>
      <div style="background:#1d2230;min-height:470px;display:grid;place-items:center;padding:20px"><div style="max-width:420px;color:#e5e7eb">
       <b style="font-size:20px;color:#fff">Cuộc họp đã kết thúc</b>
       <p style="color:#cbd5e1;margin:6px 0 0">Trợ lý họp đang xử lý bản ghi.</p>
-      <div class="steps">${['Đã chép lời cuộc họp','Tìm thấy 5 việc trong cuộc họp','Đã gửi 3 việc cho từng người xác nhận','2 việc chưa rõ ai làm — chờ bạn quyết'].map((t,i)=>`<div class="${i<step?'on':''}">${i<step?ic('check','color:#4ade80'):ic('clock')} ${t}</div>`).join('')}</div>
-      <button class="pri" data-a="open" ${step<4?'disabled':''}>Mở bảng việc</button></div></div></div><div class="base"></div></div>`;
-    if(step<4)later(()=>{s.step=step+1;render()},600);
-    return;
-  }
-  const ex=s.t.filter(x=>x.state==='exc').length, live=s.t.filter(x=>x.state!=='off'), ok=live.filter(x=>x.state==='ok').length, allDone=!ex&&ok===live.length;
-  const body=s.screen===3?`
-    <div class="ban g">Đã gửi tóm tắt vào nhóm chat “${TEAM}”</div>
-    <ul style="margin:0;padding-left:20px">${live.map(x=>`<li>${esc(x.who)} – ${esc(x.v)} – ${esc(x.when)}</li>`).join('')}</ul>
-    <p class="hint" style="text-align:left;margin:0">${s.auto?'Trợ lý sẽ nhắc từng người 1 ngày trước hạn.':'Nhắc tự động đang tắt.'}</p>
-    <div><button class="ghost" data-a="back">Quay lại bảng việc</button></div>`
-  :`<div class="exp">Trợ lý đã <b>tự gửi</b> các việc được nói rõ trong họp cho từng người xác nhận. Việc chưa rõ ai làm, trợ lý <b>không tự giao</b> — bạn quyết ở mục bên phải.</div>
-    <div class="bar"><div class="stats" style="flex:1"><div class="stat g">${ic('check')} ${ok}/${live.length} việc đã có người nhận</div><div class="stat ${ex?'a':'n'}">${ic('flag')} ${ex} việc cần bạn quyết</div></div></div>
+      <div class="steps">${['Đã chép lời cuộc họp', 'Tìm thấy 5 việc trong cuộc họp', 'Đã gửi 3 việc cho từng người xác nhận', '2 việc chưa rõ ai làm — chờ bạn quyết'].map((t, i) => `<div class="${i < step ? 'on' : ''}">${i < step ? ic('check', 'color:#4ade80') : ic('clock')} ${t}</div>`).join('')}</div>
+      <button class="pri" data-a="open" ${step < 4 ? 'disabled' : ''}>Mở bảng việc</button></div></div></div><div class="base"></div></div>`;
+        if (step < 4) later(() => { s.step = step + 1; render() }, 600);
+        return;
+      }
+      const ex = s.t.filter(x => x.state === 'exc').length, live = s.t.filter(x => x.state !== 'off'), ok = live.filter(x => x.state === 'ok').length, allDone = !ex && ok === live.length;
+      const tabs = `<div class="c-tabs">
+    <button class="c-tab ${s.tab === 'board' ? 'on' : ''}" data-a="tab" data-tab="board">Bảng việc</button>
+    <button class="c-tab ${s.tab === 'chat' ? 'on' : ''}" data-a="tab" data-tab="chat">Nhóm chat ${s.unread ? `<span class="c-badge">${s.unread}</span>` : ''}</button>
+  </div>`;
+      const boardBody = `<div class="exp">Trợ lý đã <b>tự gửi</b> các việc được nói rõ trong họp cho từng người xác nhận. Việc chưa rõ ai làm, trợ lý <b>không tự giao</b> — bạn quyết ở mục bên phải.</div>
+    <div class="bar"><div class="stats" style="flex:1"><div class="stat g">${ic('check')} ${ok}/${live.length} việc đã có người nhận</div><div class="stat ${ex ? 'a' : 'n'}">${ic('flag')} ${ex} việc cần bạn quyết</div></div></div>
     <div class="c-grid"><div class="tbox scroll"><table><tr><th>Việc</th><th>Người</th><th>Hạn</th><th>Trạng thái</th><th></th></tr>${table()}</table></div>${exceptions()}</div>
-    <div class="bar"><label class="sw"><input type="checkbox" data-a="auto" ${s.auto?'checked':''}> Tự nhắc từng người 1 ngày trước hạn</label>
-     <div class="row" style="display:flex;gap:8px"><button class="ghost" data-a="undo" ${hist.length?'':'disabled'}>Hoàn tác</button>
-     <button class="pri" data-a="summary" ${allDone?'':'disabled'}>${ic('send')} Gửi tóm tắt vào nhóm chat</button></div></div>
-    ${allDone?'':'<p class="hint" style="text-align:right;margin:-8px 0 0">Gửi được khi mọi việc đã có người nhận.</p>'}`;
-  stage.innerHTML=`<div class="lap scr"><div class="lid"><div class="tb" style="border-bottom:1px solid #e3e7ef"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>&nbsp; Bảng việc · ${TEAM}</div>
-   <div class="c-main" style="position:relative"><h3>Việc sau cuộc họp – ${esc(FIXTURE.meeting)}</h3>${body}${preview()}</div></div><div class="base"></div></div>`;
-}
+    <div class="bar"><label class="sw"><input type="checkbox" data-a="auto" ${s.auto ? 'checked' : ''}> Tự nhắc từng người 1 ngày trước hạn</label>
+     <div class="row" style="display:flex;gap:8px"><button class="ghost" data-a="undo" ${hist.length ? '' : 'disabled'}>Hoàn tác</button>
+     <button class="pri" data-a="summary" ${allDone ? '' : 'disabled'}>${ic('send')} Gửi tóm tắt vào nhóm chat</button></div></div>
+    ${allDone ? '' : '<p class="hint" style="text-align:right;margin:-8px 0 0">Gửi được khi mọi việc đã có người nhận.</p>'}`;
+      const body = s.screen === 3 ? `
+    <div class="ban g">Đã gửi tóm tắt vào nhóm chat “${TEAM}”</div>
+    <ul style="margin:0;padding-left:20px">${live.map(x => `<li>${esc(x.who)} – ${esc(x.v)} – ${esc(x.when)}</li>`).join('')}</ul>
+    <p class="hint" style="text-align:left;margin:0">${s.auto ? 'Trợ lý sẽ nhắc từng người 1 ngày trước hạn.' : 'Nhắc tự động đang tắt.'}</p>
+    <div style="display:flex;gap:8px"><button class="ghost" data-a="back">Quay lại bảng việc</button><button class="pri" data-a="gochat">Mở nhóm chat</button></div>`
+        : (s.tab === 'chat' ? chatView() : boardBody);
+      stage.innerHTML = `<div class="lap scr"><div class="lid"><div class="tb" style="border-bottom:1px solid #e3e7ef"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>&nbsp; Bảng việc · ${TEAM}</div>
+   <div class="c-main" style="position:relative"><div class="bar"><h3>Việc sau cuộc họp – ${esc(FIXTURE.meeting)}</h3>${s.screen === 2 ? tabs : ''}</div>${body}${preview()}</div></div><div class="base"></div></div>`;
+      const log = document.getElementById('chatLog'); if (log) log.scrollTop = log.scrollHeight;
+    }
 
-stage.addEventListener('click',e=>{
-  const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,x=s.t.find(t=>t.id===+el.dataset.i);
-  if(a==='auto')return;
-  if(a==='open'){s.screen=2;s.t.filter(t=>t.state==='sent').forEach((t,i)=>send(t,1500+i*1200));return render()}
-  if(a==='q'){s.open[x.id]=!s.open[x.id];return render()}
-  if(a==='pv'){s.preview=x.id;return render()}
-  if(a==='close'){if(el.classList.contains('modal')&&e.target!==el)return;s.preview=null;return render()}
-  if(a==='undo')return undo();
-  if(a==='summary'){s.screen=3;toast('Đã gửi tóm tắt vào nhóm chat');return render()}
-  if(a==='back'){s.screen=2;return render()}
-  snap();
-  if(a==='nudge'){x.reminded=true;toast('Đã nhắc '+x.who);send(x,1800)}
-  if(a==='recall'){x.tk=-1;x.note='Đã thu hồi việc giao cho '+x.who+'.';x.state='exc';x.who='';x.when='';x.guessH=false;toast('Đã thu hồi, người nhận được báo huỷ')}
-  if(a==='drop'){x.state='off';toast('Đã bỏ "'+x.v+'"')}
-  if(a==='assign'){const p=document.getElementById('p'+x.id).value,h=document.getElementById('h'+x.id).value;
-    if(!p||!h){hist.pop();return toast('Chọn người nhận và hạn trước khi giao')}
-    x.who=p;x.when=h;x.note='';x.guessH=false;send(x,1600);toast(p===FIXTURE.leader?'Bạn đã tự nhận việc này':'Đã gửi cho '+p+' xác nhận')}
-  render();
-});
-stage.addEventListener('change',e=>{if(e.target.dataset.a==='auto'){snap();s.auto=e.target.checked;toast(s.auto?'Đã bật nhắc tự động':'Đã tắt nhắc tự động');render()}});
+    stage.addEventListener('click', e => {
+      const el = e.target.closest('[data-a]'); if (!el) return; const a = el.dataset.a, x = s.t.find(t => t.id === +el.dataset.i);
+      if (a === 'auto') return;
+      if (a === 'tab') { s.tab = el.dataset.tab; if (s.tab === 'chat') s.unread = 0; return render() }
+      if (a === 'gochat') { s.screen = 2; s.tab = 'chat'; s.unread = 0; return render() }
+      if (a === 'qmsg') { const m = el.dataset.m; addMsg('me', FIXTURE.leader + ' (Bạn)', m); replyToUser(m); return render() }
+      if (a === 'open') { s.screen = 2; s.t.filter(t => t.state === 'sent').forEach((t, i) => send(t, 1500 + i * 1200)); return render() }
+      if (a === 'q') { s.open[x.id] = !s.open[x.id]; return render() }
+      if (a === 'pv') { s.preview = x.id; return render() }
+      if (a === 'close') { if (el.classList.contains('modal') && e.target !== el) return; s.preview = null; return render() }
+      if (a === 'undo') return undo();
+      if (a === 'summary') {
+        const live = s.t.filter(t => t.state !== 'off');
+        addMsg('bot', 'Trợ lý họp', '📋 Tóm tắt việc đã chốt:\n' + live.map(t => `• ${t.who} – ${t.v} (${t.when})`).join('\n'));
+        s.screen = 3; toast('Đã gửi tóm tắt vào nhóm chat'); return render();
+      }
+      if (a === 'back') { s.screen = 2; return render() }
+      snap();
+      if (a === 'nudge') { x.reminded = true; addMsg('bot', 'Trợ lý họp', `@${x.who} ơi, bạn xác nhận giúp mình việc “${x.v}” (hạn ${x.when}) nhé!`); toast('Đã nhắc ' + x.who); send(x, 1800) }
+      if (a === 'recall') { x.tk = -1; addMsg('bot', 'Trợ lý họp', `Đã thu hồi việc “${x.v}” trước đó giao cho ${x.who}.`); x.note = 'Đã thu hồi việc giao cho ' + x.who + '.'; x.state = 'exc'; x.who = ''; x.when = ''; x.guessH = false; toast('Đã thu hồi, người nhận được báo huỷ') }
+      if (a === 'drop') { x.state = 'off'; toast('Đã bỏ "' + x.v + '"') }
+      if (a === 'assign') {
+        const p = document.getElementById('p' + x.id).value, h = document.getElementById('h' + x.id).value;
+        if (!p || !h) { hist.pop(); return toast('Chọn người nhận và hạn trước khi giao') }
+        x.who = p; x.when = h; x.note = ''; x.guessH = false;
+        if (p !== FIXTURE.leader) addMsg('bot', 'Trợ lý họp', `@${p} được giao việc mới: “${x.v}” (hạn ${h}). Bạn bấm Nhận hoặc Từ chối nhé!`);
+        send(x, 1600); toast(p === FIXTURE.leader ? 'Bạn đã tự nhận việc này' : 'Đã gửi cho ' + p + ' xác nhận')
+      }
+      render();
+    });
+    stage.addEventListener('submit', e => {
+      if (e.target.id !== 'chatForm') return;
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const text = inp ? inp.value.trim() : '';
+      if (!text) return;
+      addMsg('me', FIXTURE.leader + ' (Bạn)', text);
+      replyToUser(text);
+      render();
+    });
+    stage.addEventListener('change', e => { if (e.target.dataset.a === 'auto') { snap(); s.auto = e.target.checked; toast(s.auto ? 'Đã bật nhắc tự động' : 'Đã tắt nhắc tự động'); render() } });
 
-setupPage(()=>{tok++;init()});
-</script>
+    setupPage(() => { tok++; init() });
+  </script>
 </body>
+
 </html>
+0
