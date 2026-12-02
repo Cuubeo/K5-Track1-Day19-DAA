@@ -1,0 +1,219 @@
+<title>Prototype Nhóm Hackathon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: test prototypes shown to interviewees
+   IDEA three shipped-looking product screens, one per version, clickable
+   PICTURE the device itself (phone for V1, laptop for V2 and V3) filling the first screen
+   COLOUR page grey-blue, screens white, one blue #2563eb, status greens/ambers/reds
+   TYPE Be Vietnam Pro throughout (good Vietnamese diacritics)
+   LAYOUT modest title + tabs, device below centred; laptop panes stack under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#e9edf4,#13161c);--ink:light-dark(#111827,#e6e8ec);--mut:light-dark(#5b6472,#9aa3b2);--tab:light-dark(#fff,#1f232b);--tabl:light-dark(#d5dbe5,#2e333d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.tabs button{font:inherit;font-weight:600;padding:9px 16px;border-radius:12px;border:1px solid var(--tabl);background:var(--tab);color:var(--ink);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:#2563eb;border-color:#2563eb;color:#fff}
+.tabs .reset{margin-left:auto;font-weight:500;color:var(--mut)}
+.stage{display:flex;justify-content:center}
+/* screens use a fixed light palette */
+.scr{--s:#f4f6fb;--c:#fff;--l:#e3e7ef;--m:#6b7280;--k:#111827;--b:#2563eb;color:var(--k);font-size:14px}
+button{font:inherit;cursor:pointer}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.g{background:#dcfce7;color:#15803d}.a{background:#ffedd5;color:#c2410c}.r{background:#fee2e2;color:#b91c1c}.n{background:#eef0f4;color:#374151}.bl{background:#dbeafe;color:#1d4ed8}
+.pri{background:var(--b);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:600;min-height:40px}
+.ghost{background:#fff;color:var(--b);border:1px solid var(--b);border-radius:10px;padding:8px 14px;font-weight:600;min-height:40px}
+.pri:disabled{background:#d6dbe4;color:#8a93a3;cursor:default}
+.ic{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-weight:600;text-align:left;font-size:13px;color:#374151;background:#f6f8fb}
+th,td{padding:8px 10px;border-bottom:1px solid var(--l);white-space:nowrap}
+.av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+/* phone */
+.phone{width:min(390px,100%);height:min(780px,86vh);min-height:600px;border:11px solid #1c2230;border-radius:46px;background:var(--s);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px #0003}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 4px;font-weight:600}
+.ph{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;border-bottom:1px solid var(--l);background:#fff}
+.ph b{display:block;font-size:16px}.ph small{color:var(--m)}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px}
+.m{display:flex;gap:8px;align-items:flex-start;max-width:92%}
+.bub{background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 1px 2px #0001}
+.bub .nm{font-weight:600;font-size:13px}.bub .tm{display:block;text-align:right;font-size:11.5px;color:var(--m)}
+.m.me{align-self:flex-end}.m.me .bub{background:var(--b);color:#fff}.m.me .tm{color:#dbe6ff}
+.note{align-self:center;font-size:12.5px;color:var(--m);background:#e6eaf2;border-radius:999px;padding:3px 12px}
+.card{background:#fff;border:1px solid var(--l);border-radius:16px;overflow:hidden;width:100%}
+.ch{background:#eef2ff;padding:10px 14px;font-weight:700;font-size:16px}
+.cb{padding:10px 12px}.cb h4{margin:6px 0;font-size:14.5px}.cb ul{margin:0 0 8px;padding-left:20px}
+.cb td input{font:inherit;width:100%;min-width:70px;border:1px solid #b9c4d8;border-radius:6px;padding:3px 6px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ok{color:#15803d;font-weight:600;font-size:13px;margin-top:8px}
+.inp{display:flex;gap:8px;align-items:center;padding:10px 12px 18px;background:#fff;border-top:1px solid var(--l)}
+.inp input{flex:1;font:inherit;font-size:16px;border:1px solid var(--l);border-radius:999px;padding:8px 14px;background:var(--s)}
+/* laptop */
+.lap{width:100%;max-width:1100px}
+.lid{border:12px solid #1c2230;border-bottom-width:16px;border-radius:18px 18px 6px 6px;background:#fff;overflow:hidden}
+.base{height:14px;margin:0 -2.5%;background:linear-gradient(#cfd4dc,#9aa1ad);border-radius:0 0 14px 14px}
+.tb{display:flex;align-items:center;gap:6px;padding:9px 14px;font-size:13px;font-weight:500}
+.dot{width:11px;height:11px;border-radius:50%}
+.v2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:#1d2230;min-height:470px}
+.call{padding:0 14px 14px;display:flex;flex-direction:column;color:#e5e7eb}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.tile{background:#2b3142;border-radius:12px;display:grid;place-items:center;align-content:center;gap:6px;padding:14px 6px;position:relative;min-height:120px}
+.tile .av{width:56px;height:56px;font-size:24px}
+.say{position:absolute;top:8px;left:8px;right:8px;background:#fff;color:#111827;font-size:12.5px;border-radius:10px;padding:4px 8px;text-align:center}
+.ctl{display:flex;justify-content:center;gap:10px;padding-top:12px}
+.ctl button{width:42px;height:42px;border-radius:50%;border:0;background:#373e51;color:#fff;display:grid;place-items:center}
+.ctl button.off{background:#fff;color:#111827}.ctl .end{background:#e5484d}
+.ended{flex:1;display:grid;place-items:center;text-align:center;color:#cbd5e1}
+.panel{background:#fff;margin:0 12px 12px 0;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;position:relative}
+.panel h3{margin:0;font-size:19px}
+.ban{align-self:flex-start;border-radius:8px;padding:5px 12px;font-weight:600}
+.panel select{font:inherit;font-size:14px;border:1px dashed #94a3b8;border-radius:6px;padding:2px 4px;background:#fff;color:#111827}
+.hoi{background:#fff;border:1px solid var(--b);color:var(--b);border-radius:7px;padding:3px 9px;font-size:12.5px;font-weight:600}
+.hoi:disabled{opacity:.6}
+.send{align-self:center;width:min(100%,330px)}
+.hint{text-align:center;color:var(--m);font-size:12.5px;margin-top:-6px}
+.ov{position:absolute;inset:0;background:#fffffff2;border-radius:12px;display:grid;place-items:center;text-align:center;padding:20px}
+.ov div{display:flex;flex-direction:column;gap:10px;align-items:center}
+.v3{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:440px}
+.side{background:#f6f8fc;border-right:1px solid var(--l);padding:16px 10px;display:flex;flex-direction:column;gap:4px}
+.side b{padding:0 8px 12px}
+.side button{text-align:left;border:0;background:none;padding:9px 10px;border-radius:9px;color:#374151;min-height:40px}
+.side button.on{background:#e0e9ff;color:#1d4ed8;font-weight:600}
+.main{padding:18px;display:flex;flex-direction:column;gap:14px}
+.main h3{margin:0;font-size:21px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px}
+.stat{border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:start}
+.tbox{border:1px solid var(--l);border-radius:12px;overflow:hidden}
+.cir{width:22px;height:22px;border-radius:50%;border:2px solid #b8c0cc;background:#fff;padding:0;display:grid;place-items:center;color:#fff}
+.cir.dn{background:#16a34a;border-color:#16a34a}
+.flag{display:block;color:#b91c1c;font-size:12.5px;font-weight:600;margin-top:3px}
+.sug{background:#eef2ff;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sug .in{background:#fff;border-radius:10px;padding:10px 12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw}
+.foot{color:var(--mut);font-size:13px;text-align:center;margin-top:18px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+@media(max-width:760px){.v2{grid-template-columns:1fr}.panel{margin:0 10px 10px}.call{padding:0 10px 10px}}
+@media(max-width:640px){.v3{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--l)}.side b{width:100%;padding-bottom:4px}.lid{border-width:8px}.base{display:none}}
+</style>
+
+<div class="wrap">
+  <h1>Prototype Nhóm Hackathon</h1>
+  <p class="sub">Ba phương án cho Case 6. Bấm thử trực tiếp trên màn hình; mọi tên và việc đều là dữ liệu mẫu.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-v="v1">V1 · Nhóm chat</button>
+    <button role="tab" data-v="v2">V2 · Trong cuộc họp</button>
+    <button role="tab" data-v="v3">V3 · Theo dõi việc</button>
+    <button class="reset" id="reset">Làm lại từ đầu</button>
+  </div>
+  <section id="v1" class="stage" hidden></section>
+  <section id="v2" class="stage" hidden></section>
+  <section id="v3" class="stage" hidden></section>
+  <p class="foot">Prototype thử nghiệm, chưa kết nối dữ liệu thật.</p>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const I={check:'<polyline points="4 12 10 18 20 6"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',cam:'<rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/>',scr:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',end:'<path d="M3 15c5-5 13-5 18 0l-2 3-4-2v-2a10 10 0 0 0-6 0v2l-4 2z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',back:'<polyline points="15 5 8 12 15 19"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const ic=(n,st='')=>`<svg class="ic" viewBox="0 0 24 24" style="${st}">${I[n]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>new Date().toTimeString().slice(0,5);
+const COL={Minh:'#3b82f6',Lan:'#22c55e',Huy:'#8b5cf6',Anh:'#f59e0b',An:'#2563eb'};
+const DAYS=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'];
+const PEOPLE=['Minh','Lan','Huy','Anh'];
+const toastEl=document.getElementById('toast');let tt;
+const toast=t=>{toastEl.textContent=t;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,2600)};
+let timers=[];const later=(f,ms)=>timers.push(setTimeout(f,ms));
+
+/* ---------- V1 ---------- */
+let s1;
+const init1=()=>({edit:false,ok:false,tasks:[['Minh','Làm giao diện đăng nhập','Thứ Năm'],['Lan','Kết nối API','Thứ Sáu'],['Huy','Viết slide demo','Chủ nhật']],
+ msgs:[{w:'Minh',t:'Cảm ơn mọi người đã họp hôm nay! Giờ mình thống nhất lại các việc nhé.',tm:'20:05'},{w:'Huy',t:'Đúng rồi, có biên bản để mọi người theo dõi cho rõ.',tm:'20:06'},{card:1,tm:'20:10'},{w:'Lan',t:'Ok, mình nhận phần API.',tm:'20:12'}]});
+const v1=document.getElementById('v1');
+function card(){const rows=s1.tasks.map((r,i)=>`<tr>${r.map((c,j)=>`<td>${s1.edit?`<input id="t${i}${j}" value="${esc(c)}">`:esc(c)}</td>`).join('')}</tr>`).join('');
+ return `<div class="card"><div class="ch">Biên bản họp – 20:00 Thứ Ba</div><div class="cb">
+ <h4>${ic('check','color:#2563eb')} Quyết định</h4><ul><li>Chọn đề tài: app chia việc nhóm</li><li>Demo vào Chủ nhật</li></ul>
+ <h4>Việc cần làm</h4><div class="scroll"><table><tr><th>Người</th><th>Việc</th><th>Hạn</th></tr>${rows}</table></div>
+ <div class="btns"><button class="ghost" data-a="edit" ${s1.ok?'disabled':''}>${s1.edit?ic('check')+' Lưu':ic('pen')+' Sửa biên bản'}</button>
+ <button class="pri" data-a="ok" ${s1.ok||s1.edit?'disabled':''}>${ic('check')} ${s1.ok?'Đã xác nhận':'Xác nhận'}</button></div>
+ ${s1.ok?'<div class="ok">Bạn đã xác nhận biên bản này</div>':''}</div></div>`}
+function r1(){const m=s1.msgs.map(x=>x.note?`<div class="note">${esc(x.note)}</div>`:x.card?`<div class="m" style="max-width:100%"><div class="av" style="background:#6366f1">${ic('bell')}</div><div style="flex:1"><div style="color:#4f46e5;font-weight:600;font-size:13px;margin-bottom:4px">Trợ lý họp</div>${card()}<span style="font-size:11.5px;color:#6b7280">${x.tm}</span></div></div>`
+ :`<div class="m${x.me?' me':''}">${x.me?'':`<div class="av" style="background:${COL[x.w]}">${x.w[0]}</div>`}<div class="bub">${x.me?'':`<div class="nm" style="color:${COL[x.w]}">${x.w}</div>`}${esc(x.t)}<span class="tm">${x.tm}</span></div></div>`).join('');
+ v1.innerHTML=`<div class="phone scr"><div class="sb"><span>20:24</span><span>●●● ▮</span></div>
+ <div class="ph">${ic('back')}<div class="av" style="background:#c7d2fe;color:#3730a3">N</div><div style="flex:1"><b>Nhóm Hackathon</b><small>4 thành viên</small></div>${ic('cam')} ${ic('more')}</div>
+ <div class="msgs" id="msgs">${m}</div>
+ <form class="inp" id="f1">${ic('plus','color:#6b7280')}<input id="v1in" placeholder="Nhắn tin..." autocomplete="off"><button class="pri" style="border-radius:999px;padding:8px 12px" aria-label="Gửi">${ic('send')}</button></form></div>`;
+ const box=document.getElementById('msgs');box.scrollTop=box.scrollHeight}
+v1.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+ if(a==='edit'){if(s1.edit){s1.tasks=s1.tasks.map((r,i)=>r.map((c,j)=>document.getElementById('t'+i+j).value.trim()||c));toast('Đã lưu thay đổi biên bản')}s1.edit=!s1.edit;r1()}
+ if(a==='ok'){s1.ok=true;s1.msgs.push({note:'Bạn đã xác nhận biên bản · '+now()});r1()}});
+v1.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('v1in').value.trim();if(!v)return;s1.msgs.push({w:'An',me:1,t:v,tm:now()});r1();document.getElementById('v1in').focus()});
+
+/* ---------- V2 ---------- */
+let s2;
+const init2=()=>({rows:[{v:'Làm giao diện đăng nhập',p:'Minh',h:'Thứ Năm'},{v:'Kết nối API',p:'Lan',h:'',ed:'h',sug:'Thứ Sáu'},{v:'Kiểm thử',p:'',h:'',ed:'ph',sug:'Chủ nhật'},{v:'Viết slide demo',p:'Huy',h:'Chủ nhật'}],say:{},mic:true,cam:true,sent:false,ended:false,ask:false});
+const v2=document.getElementById('v2');
+const st2=r=>r.p&&r.h?['g','Đã chốt']:!r.p?['r','Chưa có người nhận']:['a','Thiếu hạn'];
+const sel=(i,k,list,val)=>`<select id="s${k}${i}" data-i="${i}" data-k="${k}"><option value="">— Chọn</option>${list.map(o=>`<option${o===val?' selected':''}>${o}</option>`).join('')}</select>`;
+function r2(){const left=s2.rows.filter(r=>!(r.p&&r.h)).length;
+ const tiles=PEOPLE.map(p=>`<div class="tile">${s2.say[p]?`<div class="say">${esc(s2.say[p])}</div>`:''}<div class="av" style="background:${COL[p]}">${p[0]}</div><span>${p}${p==='Anh'?' (bạn)':''}</span></div>`).join('');
+ const rows=s2.rows.map((r,i)=>{const [c,t]=st2(r);return `<tr><td>${r.v}</td><td>${r.ed?.includes('p')?sel(i,'p',PEOPLE,r.p):r.p}</td><td>${r.ed?.includes('h')?sel(i,'h',DAYS,r.h):r.h}</td><td><span class="chip ${c}">${t}</span></td><td>${c==='g'||s2.sent?'':`<button class="hoi" data-hoi="${i}" ${r.busy?'disabled':''}>${r.busy?'Đang hỏi…':'Hỏi nhóm'}</button>`}</td></tr>`}).join('');
+ const body=s2.sent?`<div class="ban g">Đã gửi ${s2.rows.length} việc vào nhóm chat “Nhóm Hackathon”</div><ul style="margin:0;padding-left:20px">${s2.rows.map(r=>`<li>${r.p} – ${r.v} – ${r.h}</li>`).join('')}</ul><p class="hint" style="margin:0">Mỗi người sẽ thấy phần việc của mình trong nhóm chat.</p>`
+ :`<div class="ban ${left?'r':'g'}">${left?`Còn ${left} việc chưa chốt`:'Tất cả việc đã có người nhận và hạn'}</div>
+ <div class="scroll" style="border:1px solid #e3e7ef;border-radius:10px"><table><tr><th>Việc</th><th>Người nhận</th><th>Hạn</th><th>Trạng thái</th><th></th></tr>${rows}</table></div>
+ <button class="pri send" data-a="send" ${left?'disabled':''}>${ic('send')} Gửi danh sách vào nhóm chat</button><div class="hint">${left?'Chốt đủ người và hạn để gửi.':'Sẵn sàng gửi cho cả nhóm.'}</div>`;
+ v2.innerHTML=`<div class="lap scr"><div class="lid"><div style="background:#1d2230;color:#e5e7eb" class="tb"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>&nbsp; Cuộc họp Nhóm Hackathon</div>
+ <div class="v2"><div class="call">${s2.ended?`<div class="ended"><div><b style="font-size:18px;color:#fff">Cuộc họp đã kết thúc</b><br>${s2.sent?'Danh sách việc đã được gửi.':`Kết thúc khi còn ${left} việc chưa chốt.`}</div></div>`:`<div class="tiles">${tiles}</div>
+ <div class="ctl"><button data-a="mic" class="${s2.mic?'':'off'}" aria-label="Micro">${ic('mic')}</button><button data-a="cam" class="${s2.cam?'':'off'}" aria-label="Camera">${ic('cam')}</button><button aria-label="Chia sẻ màn hình">${ic('scr')}</button><button aria-label="Thêm">${ic('more')}</button><button class="end" data-a="end" aria-label="Kết thúc">${ic('end')}</button></div>`}</div>
+ <div class="panel"><h3>Chốt việc trước khi kết thúc</h3>${body}
+ ${s2.ask?`<div class="ov"><div><b style="font-size:17px">Còn ${left} việc chưa chốt người nhận hoặc hạn.</b><span style="color:#6b7280">Kết thúc bây giờ thì các việc này chưa được gửi cho nhóm.</span><button class="pri" data-a="back">Quay lại chốt</button><button class="ghost" data-a="force">Vẫn kết thúc</button></div></div>`:''}</div></div></div><div class="base"></div></div>`}
+v2.addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT')return;s2.rows[t.dataset.i][t.dataset.k]=t.value;r2()});
+v2.addEventListener('click',e=>{const h=e.target.closest('[data-hoi]');if(h){const i=+h.dataset.hoi,r=s2.rows[i];r.busy=true;r2();toast(`Đã hỏi cả nhóm về “${r.v}”`);
+  later(()=>{r.busy=false;if(!r.p){s2.say.Huy='Để mình nhận '+r.v.toLowerCase();r.p='Huy'}else if(!r.h){s2.say[r.p]=r.sug+' nhé';r.h=r.sug}r2();later(()=>{s2.say={};r2()},2600)},1400);return}
+ const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+ if(a==='mic'||a==='cam'){s2[a]=!s2[a];toast(a==='mic'?(s2.mic?'Đã bật micro':'Đã tắt micro'):(s2.cam?'Đã bật camera':'Đã tắt camera'))}
+ if(a==='send'){s2.sent=true;toast('Đã gửi danh sách vào nhóm chat')}
+ if(a==='end'){if(s2.sent||!s2.rows.some(r=>!(r.p&&r.h)))s2.ended=true;else s2.ask=true}
+ if(a==='back')s2.ask=false;
+ if(a==='force'){s2.ask=false;s2.ended=true}
+ r2()});
+
+/* ---------- V3 ---------- */
+let s3;
+const init3=()=>({t:[{v:'Chọn đề tài',p:'Cả nhóm',h:'Thứ Hai',d:true},{v:'Làm giao diện đăng nhập',p:'Minh',h:'Thứ Năm',d:true},{v:'Kết nối API',p:'Lan',h:'Ngày mai',d:false,api:1},{v:'Viết slide demo',p:'Huy',h:'Chủ nhật',d:false,wait:1},{v:'Kiểm thử',p:'Minh',h:'Chủ nhật',d:true}],nav:0,rem:'',skip:false});
+const v3=document.getElementById('v3');
+function r3(){const api=s3.t[2],done=s3.t.filter(x=>x.d).length,late=api.d?0:1;
+ const chip=x=>x.d?`<span class="chip g">Xong</span>`:x.api?`<span class="chip a">${s3.rem?'Đã nhắc lúc '+s3.rem:'Chưa cập nhật 2 ngày'}</span><span class="flag">${ic('flag')} Đang chặn: Huy</span>`:x.wait&&!api.d?`<span class="chip n">${ic('clock')} Đang chờ API</span>`:`<span class="chip bl">Đang làm</span>`;
+ const rows=s3.t.map((x,i)=>`<tr><td><button class="cir${x.d?' dn':''}" data-d="${i}" aria-label="Đánh dấu xong">${x.d?ic('check','width:13px;height:13px'):''}</button></td><td style="font-weight:${x.d?400:600}">${x.v}</td><td>${x.p}</td><td>${x.h}</td><td>${chip(x)}</td></tr>`).join('');
+ const sug=api.d?'<div class="in" style="color:#6b7280">Không còn gợi ý nào hôm nay.</div>':s3.skip?'<div class="in" style="color:#6b7280">Đã bỏ qua gợi ý. <button class="ghost" data-a="undo" style="min-height:32px;padding:3px 10px;margin-top:6px">Hoàn tác</button></div>'
+ :s3.rem?`<div class="in"><b>Đã nhắc Lan</b> lúc ${s3.rem}. Lan sẽ nhận thông báo về việc “Kết nối API”.</div><button class="ghost" data-a="undo">Hoàn tác</button>`
+ :`<div class="in"><span style="color:#b91c1c">${ic('flag')}</span> <b>Lan</b> – Kết nối API – hạn ngày mai, đang chặn việc của Huy</div><div class="btns" style="margin:0"><button class="pri" data-a="rem">${ic('bell')} Nhắc</button><button class="ghost" data-a="skip">Bỏ qua</button></div>`;
+ v3.innerHTML=`<div class="lap scr"><div class="lid"><div class="tb" style="border-bottom:1px solid #e3e7ef"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i></div>
+ <div class="v3"><nav class="side"><b>Nhóm Hackathon</b>${['Việc của nhóm','Tiến độ','Thành viên','Cài đặt'].map((n,i)=>`<button data-nav="${i}" class="${i===s3.nav?'on':''}">${n}</button>`).join('')}</nav>
+ <div class="main"><h3>Theo dõi việc – Nhóm Hackathon</h3>
+ <div class="stats"><div class="stat g">${ic('check')} ${done}/5 việc đã xong</div><div class="stat ${late?'a':'n'}">${ic('clock')} ${late?'1 việc sắp trễ':'Không có việc sắp trễ'}</div></div>
+ <div class="grid3"><div class="tbox scroll"><table><tr><th></th><th>Việc</th><th>Người</th><th>Hạn</th><th>Trạng thái</th></tr>${rows}</table></div>
+ <aside class="sug"><b style="font-size:15.5px">${ic('bell')} Gợi ý nhắc hôm nay</b>${sug}</aside></div></div></div></div><div class="base"></div></div>`}
+v3.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),n=e.target.closest('[data-nav]');
+ if(d){const x=s3.t[+d.dataset.d];x.d=!x.d;toast(`${x.v}: ${x.d?'đã xong':'chưa xong'}`);return r3()}
+ if(n){if(+n.dataset.nav)toast('Màn này chưa có trong prototype');return}
+ const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+ if(a==='rem'){s3.rem=now();toast('Đã nhắc Lan')}if(a==='skip')s3.skip=true;if(a==='undo'){s3.rem='';s3.skip=false}r3()});
+
+/* ---------- tabs ---------- */
+const R={v1:()=>{s1=init1();r1()},v2:()=>{s2=init2();r2()},v3:()=>{s3=init3();r3()}};
+let cur='v1';
+function show(v){if(!R[v])v='v1';cur=v;document.querySelectorAll('.stage').forEach(s=>s.hidden=s.id!==v);document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){location.hash=b.dataset.v}});
+document.getElementById('reset').addEventListener('click',()=>{timers.forEach(clearTimeout);timers=[];R[cur]();toast('Đã đặt lại '+cur.toUpperCase())});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+Object.values(R).forEach(f=>f());show(location.hash.slice(1));
+}
+</script>
