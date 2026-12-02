@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phương án B – Prototype Nhóm DAA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<!-- Phương án B · phụ trách: Bùi Anh Dũng
+TODO (Dũng):
+   - Banner Expectation: "Bản nháp do AI soạn — người và hạn là đề xuất, cần bạn xác nhận"
+   - Nhãn "AI đoán – cần xác nhận" cho việc có status khác 'chot' (việc 2, 3, 5)
+   - Link "câu gốc" cho mỗi dòng; nút Hoàn tác; nút "Bỏ nháp, tự viết"
+   - Người đang xác nhận là leader (FIXTURE.leader)
+-->
+<div class="wrap">
+  <h1>Prototype Nhóm DAA</h1>
+  <p class="sub">Bấm thử trực tiếp trên màn hình; mọi tên và việc đều là dữ liệu mẫu.</p>
+  <nav class="tabs"><a href="option-a.html">Phương án A</a><a href="option-b.html" aria-current="page">Phương án B</a><a href="option-c.html">Phương án C</a><button class="reset" id="reset">Làm lại từ đầu</button></nav>
+  <section id="stage" class="stage"></section>
+  <p class="foot">Prototype thử nghiệm, chưa kết nối dữ liệu thật.</p>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="fixture.js"></script>
+<script src="common.js"></script>
+<script>
+/* ---------- Phương án B: AI soạn biên bản, leader duyệt (dựng từ V1 của An) ---------- */
+let s1;
+const init1=()=>({edit:false,ok:false,tasks:freshTasks().map(t=>[t.p||t.sugP||'',t.v,t.h||t.sugH||'']),
+ msgs:[{w:'Minh',t:'Cảm ơn mọi người đã họp hôm nay! Giờ mình thống nhất lại các việc nhé.',tm:'20:05'},{w:'Huy',t:'Đúng rồi, có biên bản để mọi người theo dõi cho rõ.',tm:'20:06'},{card:1,tm:'20:10'},{w:'Lan',t:'Ok, mình nhận phần API.',tm:'20:12'}]});
+const v1=document.getElementById('stage');
+function card(){const rows=s1.tasks.map((r,i)=>`<tr>${r.map((c,j)=>`<td>${s1.edit?`<input id="t${i}${j}" value="${esc(c)}">`:esc(c)}</td>`).join('')}</tr>`).join('');
+ return `<div class="card"><div class="ch">${esc(FIXTURE.meeting)}</div><div class="cb">
+ <h4>${ic('check','color:#2563eb')} Quyết định</h4><ul>${FIXTURE.decisions.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
+ <h4>Việc cần làm</h4><div class="scroll"><table><tr><th>Người</th><th>Việc</th><th>Hạn</th></tr>${rows}</table></div>
+ <div class="btns"><button class="ghost" data-a="edit" ${s1.ok?'disabled':''}>${s1.edit?ic('check')+' Lưu':ic('pen')+' Sửa biên bản'}</button>
+ <button class="pri" data-a="ok" ${s1.ok||s1.edit?'disabled':''}>${ic('check')} ${s1.ok?'Đã xác nhận':'Xác nhận'}</button></div>
+ ${s1.ok?'<div class="ok">Bạn đã xác nhận biên bản này</div>':''}</div></div>`}
+function r1(){const m=s1.msgs.map(x=>x.note?`<div class="note">${esc(x.note)}</div>`:x.card?`<div class="m" style="max-width:100%"><div class="av" style="background:#6366f1">${ic('bell')}</div><div style="flex:1"><div style="color:#4f46e5;font-weight:600;font-size:13px;margin-bottom:4px">Trợ lý họp</div>${card()}<span style="font-size:11.5px;color:#6b7280">${x.tm}</span></div></div>`
+ :`<div class="m${x.me?' me':''}">${x.me?'':`<div class="av" style="background:${COL[x.w]}">${x.w[0]}</div>`}<div class="bub">${x.me?'':`<div class="nm" style="color:${COL[x.w]}">${x.w}</div>`}${esc(x.t)}<span class="tm">${x.tm}</span></div></div>`).join('');
+ v1.innerHTML=`<div class="phone scr"><div class="sb"><span>20:24</span><span>●●● ▮</span></div>
+ <div class="ph">${ic('back')}<div class="av" style="background:#c7d2fe;color:#3730a3">N</div><div style="flex:1"><b>${TEAM}</b><small>4 thành viên</small></div>${ic('cam')} ${ic('more')}</div>
+ <div class="msgs" id="msgs">${m}</div>
+ <form class="inp" id="f1">${ic('plus','color:#6b7280')}<input id="v1in" placeholder="Nhắn tin..." autocomplete="off"><button class="pri" style="border-radius:999px;padding:8px 12px" aria-label="Gửi">${ic('send')}</button></form></div>`;
+ const box=document.getElementById('msgs');box.scrollTop=box.scrollHeight}
+v1.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+ if(a==='edit'){if(s1.edit){s1.tasks=s1.tasks.map((r,i)=>r.map((c,j)=>document.getElementById('t'+i+j).value.trim()||c));toast('Đã lưu thay đổi biên bản')}s1.edit=!s1.edit;r1()}
+ if(a==='ok'){s1.ok=true;s1.msgs.push({note:'Bạn đã xác nhận biên bản · '+now()});r1()}});
+v1.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('v1in').value.trim();if(!v)return;s1.msgs.push({w:FIXTURE.leader,me:1,t:v,tm:now()});r1();document.getElementById('v1in').focus()});
+setupPage(()=>{s1=init1();r1()});
+</script>
+</body>
+</html>

@@ -18,11 +18,11 @@ Xem [README mục 2](README.md#2-hypothesis-problem).
 
 | Thành phần | Quyết định chung |
 |---|---|
-| Target User | Leader dự án (tester đóng vai leader "Anh" của Nhóm Hackathon) |
+| Target User | Leader dự án (tester đóng vai leader "Anh" của Nhóm DAA) |
 | Situation | Cuộc họp dự án kéo dài, phát sinh nhiều đầu việc; nhiều việc mới chỉ được bàn, chưa chốt người và hạn |
 | Task | Từ cuộc họp này, có được danh sách việc ai–gì–hạn và để từng thành viên nắm phần mình |
 | Desired Outcome | Mỗi việc có đúng 1 người phụ trách + 1 hạn; từng người biết và nhận phần việc của mình |
-| Content / Data Fixture | Cùng 1 cuộc họp "Nhóm Hackathon" (Anh – leader, Minh, Lan, Huy), cùng 5 đầu việc — xem `prototypes/fixture-transcript.md` |
+| Content / Data Fixture | Cùng 1 cuộc họp "Nhóm DAA" (Anh – leader, Minh, Lan, Huy), cùng 5 đầu việc — xem `prototypes/fixture-transcript.md` |
 
 **5 đầu việc dùng chung:**
 
