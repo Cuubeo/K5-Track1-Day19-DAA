@@ -31,12 +31,15 @@ Thành viên: xem [TEAM.md](TEAM.md) · Repo ngày 17: `K5-Track1-Day17-DAA`
 
 ---
 
-## 2. Hypothesis Problem (nháp)
+## 2. Hypothesis Problem
 
-> **Khi** cuộc họp nhóm dự án dài 2–6 tiếng vừa kết thúc với nhiều đầu việc chỉ được bàn mà chưa chốt, **leader nhóm** gặp khó khi **biến các đầu việc đó thành phân công rõ ai làm gì, hạn khi nào, và để từng người nắm được**, **bởi vì** trong họp việc chỉ được thảo luận chứ chưa chốt người và hạn nên leader phải tự tổng hợp lại từ biên bản, **dẫn đến** leader mất thời gian chia và nhắc thủ công, thành viên hiểu lẫn việc, deadline bị kéo dài.
+> **Khi** cuộc họp dự án kéo dài và phát sinh nhiều đầu việc (Situation), **leader dự án** (User) gặp khó khi **biến các đầu việc đó thành phân công rõ ai làm gì, hạn khi nào, và để từng người nắm được** (Job), **bởi vì** trong họp nhiều việc chỉ được thảo luận chứ chưa chốt người và hạn, nên leader phải tự tổng hợp lại từ biên bản (Barrier), **dẫn đến** leader mất thời gian chia và nhắc việc thủ công, thành viên hiểu lẫn việc, deadline bị kéo dài (Consequence).
 
-- **Bằng chứng từ ngày 17:** P3 ("chưa thể chốt trong cuộc họp"), P2 ("không chia rõ trong meeting").
-- **Ẩn số cần buổi thử trả lời:** Khi AI đề xuất người phụ trách và hạn cho những việc chưa chốt, leader muốn tự chốt, sửa bản nháp của AI, hay để AI gửi thẳng từng thành viên xác nhận? Leader có kiểm tra nguồn trích dẫn trước khi tin không?
+- **Bằng chứng từ ngày 17:**
+  - Họp dài, nhiều đầu việc: P3 họp 3–5 tiếng, *"lúc bàn thì bọn mình bàn rất nhiều việc"*, *"có quá nhiều thông tin"*; P2 họp 5–6 tiếng để *"làm rõ tất cả các đầu việc"*.
+  - Việc chưa được chốt trong họp: P3 *"chỉ có những đầu việc mà chưa thể chốt trong cuộc họp"*; P2 *"có trường hợp là không chia rõ trong meeting"*.
+  - Hậu quả: P3 phải tự tổng hợp, chia việc lên sheet và *"phải nhớ để mình nhắc mọi người"*; P2 *"deadline bị trải dài ra và chậm tiến độ team"*.
+- **Ẩn số then chốt cần buổi thử trả lời:** Khi AI đề xuất người phụ trách và hạn cho những việc chưa chốt, leader muốn tự chốt, sửa bản nháp của AI, hay để AI gửi thẳng từng thành viên xác nhận? Leader có kiểm tra nguồn trích dẫn trước khi tin không?
 
 ---
 
@@ -44,8 +47,15 @@ Thành viên: xem [TEAM.md](TEAM.md) · Repo ngày 17: `K5-Track1-Day17-DAA`
 
 Chi tiết: [three-option-design-sheet.md](three-option-design-sheet.md) · Link: [prototype-link.md](prototype-link.md)
 
-| Option | Cơ chế (nháp) | Phụ trách | Link |
-|---|---|---|---|
+| Option | Cơ chế | Mức tự trị | Phụ trách | Link |
+|---|---|---|---|---|
+| A — Chốt ngay trong họp | Trong họp, AI liệt kê đầu việc phát sinh và đánh dấu việc thiếu người/hạn; nhóm tự chốt trước khi kết thúc | Thấp | Phan Bá An | … |
+| B — AI soạn biên bản, leader duyệt | Sau họp, AI gửi bản nháp biên bản + việc (có đề xuất người/hạn) vào nhóm chat; leader sửa và xác nhận | Trung bình | Bùi Anh Dũng | … |
+| C — AI tự giao, thành viên tự xác nhận | Sau họp, AI gán và gửi từng người Nhận/Từ chối, tự nhắc trước hạn; leader chỉ xử lý ngoại lệ | Cao | Bùi Phước Anh | … |
+
+Cả 3 dùng chung cuộc họp mẫu "Nhóm Hackathon" với 5 đầu việc (`prototypes/fixture-transcript.md`).
+
+---|---|---|---|
 | A — Leader tự chốt, AI gợi ý khi được hỏi | Leader điền mẫu "ai–gì–hạn" từ transcript; bấm "gợi ý" ở dòng nào thì AI mới điền dòng đó | Phan Bá An | … |
 | B — AI soạn nháp, leader sửa | AI đọc transcript tạo nháp danh sách việc, việc chưa chốt bị đánh dấu "cần quyết"; leader sửa rồi mới gửi | Bùi Anh Dũng | … |
 | C — AI tự giao, thành viên tự xác nhận | AI gán người và hạn, gửi từng người bấm Nhận / Từ chối; việc bị từ chối hoặc AI không chắc đẩy lại leader | Bùi Phước Anh | … |

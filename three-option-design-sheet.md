@@ -4,59 +4,73 @@
 
 ## Chặng 1 — Hypothesis Problem
 
-Xem [README mục 2](README.md#2-hypothesis-problem-nháp).
+Xem [README mục 2](README.md#2-hypothesis-problem).
 
-- [ ] **Gate 1 — Evidence Continuity:** đủ 5 thành tố, có ≥1 bằng chứng từ ngày 17, có 1 ẩn số.
+- [x] **Gate 1 — Evidence Continuity:** đủ 5 thành tố, có ≥1 bằng chứng từ ngày 17, có 1 ẩn số.
 
 ---
 
 ## Chặng 2 — Comparison Contract
 
-### 70% giữ nguyên cho cả A/B/C (nháp)
+> Kế thừa prototype 3 version của An (V1 nhóm chat, V2 trong họp, V3 theo dõi việc), sắp lại để cả 3 giải **cùng một task**.
+
+### 70% giữ nguyên cho cả A/B/C
 
 | Thành phần | Quyết định chung |
 |---|---|
-| Target User | Leader nhóm sinh viên làm dự án |
-| Situation | Vừa kết thúc buổi họp online, có nhiều đầu việc chưa chốt |
-| Task | Có danh sách việc ai–gì–hạn và gửi được cho nhóm |
-| Desired Outcome | Mỗi việc có đúng 1 người phụ trách + 1 hạn; thành viên biết phần mình |
-| Content / Data Fixture | Cùng một transcript cuộc họp mẫu (8–10 đầu việc, trong đó 3–4 việc nói kiểu "phần này chắc bạn X làm" chưa ai chốt) — xem `prototypes/fixture-transcript.md` |
+| Target User | Leader dự án (tester đóng vai leader "Anh" của Nhóm Hackathon) |
+| Situation | Cuộc họp dự án kéo dài, phát sinh nhiều đầu việc; nhiều việc mới chỉ được bàn, chưa chốt người và hạn |
+| Task | Từ cuộc họp này, có được danh sách việc ai–gì–hạn và để từng thành viên nắm phần mình |
+| Desired Outcome | Mỗi việc có đúng 1 người phụ trách + 1 hạn; từng người biết và nhận phần việc của mình |
+| Content / Data Fixture | Cùng 1 cuộc họp "Nhóm Hackathon" (Anh – leader, Minh, Lan, Huy), cùng 5 đầu việc — xem `prototypes/fixture-transcript.md` |
+
+**5 đầu việc dùng chung:**
+
+| # | Việc | Trạng thái trong họp | Câu gốc (rút gọn) |
+|---|---|---|---|
+| 1 | Làm giao diện đăng nhập | Đã chốt: Minh, Thứ Năm | Minh: "Để mình làm, xong trước thứ Năm." |
+| 2 | Kết nối API | Có người, **thiếu hạn** | Lan: "API thì mình nhận, còn hạn để tính sau." |
+| 3 | Kiểm thử | **Chưa ai nhận** | Huy: "Phải có người test nữa nhé." (không ai trả lời) |
+| 4 | Viết slide demo | Đã chốt: Huy, Chủ nhật | Huy: "Slide để mình, Chủ nhật có." |
+| 5 | Sửa lỗi upload ảnh (phát sinh trong họp) | **Mơ hồ** | Anh: "Lỗi upload chắc Minh xem được nhỉ?" (Minh không trả lời rõ) |
 
 ### 30% khác nhau
 
-| Tiêu chí | Option A | Option B | Option C |
+| Tiêu chí | Option A — Chốt ngay trong họp | Option B — AI soạn biên bản, leader duyệt | Option C — AI tự giao, thành viên tự xác nhận |
 |---|---|---|---|
-| Solution Mechanism | Leader tự điền mẫu ai–gì–hạn; AI gợi ý tại dòng khi được bấm | AI soạn nháp danh sách việc, đánh dấu việc chưa chốt; leader sửa rồi gửi | AI gán người và hạn, gửi từng người Nhận/Từ chối; ngoại lệ đẩy về leader |
-| User Action | Gần như toàn bộ | Duyệt và sửa | Chỉ xử lý ngoại lệ |
-| AI Action | Gợi ý tại chỗ | Trích xuất, soạn nháp | Trích xuất, gán, gửi, nhắc |
-| Trigger | Leader bấm | Hết họp, leader mở | Hết họp, AI tự chạy |
-| Primary Trade-off | Chắc chắn nhưng tốn công | Nhanh hơn nhưng vẫn phải "check lại" | Leader nhàn nhất nhưng ít kiểm soát, sai lan cả nhóm |
+| Solution Mechanism | Trong họp, AI liệt kê đầu việc phát sinh vào panel bên cạnh và đánh dấu việc thiếu người/hạn; nhóm phải tự chốt trước khi kết thúc họp | Sau họp, AI soạn biên bản + danh sách việc (có đề xuất người/hạn) vào nhóm chat; leader sửa và xác nhận thì danh sách mới chính thức | Sau họp, AI tự gán người và hạn, gửi từng thành viên thẻ Nhận / Từ chối, tự nhắc trước hạn; leader chỉ xử lý ngoại lệ |
+| User Action | Leader và nhóm tự chọn người, hạn cho từng việc ngay trong họp | Leader rà, sửa từng dòng, bấm Xác nhận | Leader xem bảng ngoại lệ (từ chối, chưa phản hồi, AI không chắc) và gán lại |
+| AI Action | Ghi nhận đầu việc + phát hiện việc còn thiếu; không đề xuất người/hạn | Trích xuất việc, đề xuất người/hạn, đánh dấu chỗ không chắc | Trích xuất, gán, gửi, theo dõi trạng thái, nhắc việc |
+| Trigger | Trong họp, AI tự cập nhật panel; khi leader bấm kết thúc họp thì kiểm tra | Họp kết thúc → AI gửi bản nháp vào chat | Họp kết thúc → AI tự chạy |
+| Primary Trade-off | Chốt chắc chắn, không phải làm lại sau họp, đổi lại họp kéo dài thêm và cả nhóm phải dừng để chốt | Nhanh, leader vẫn kiểm soát, đổi lại leader vẫn phải "check lại" (giống workaround của P2) | Leader nhàn nhất, đổi lại mất quyền duyệt trước; AI gán sai sẽ tới thẳng thành viên |
 
-### Distance Check (nháp)
-- **A khác B ở chỗ:** ai tạo bản đầu tiên — leader hay AI.
-- **B khác C ở chỗ:** việc chốt nằm ở leader hay chuyển sang chính người nhận việc.
-- **A khác C ở chỗ:** leader chốt toàn bộ hay chỉ xử lý việc bị từ chối hoặc AI không chắc.
+### Distance Check
+- **A khác B ở chỗ:** A chốt việc **trong họp do con người quyết**; B chốt **sau họp, AI đề xuất và leader duyệt**.
+- **B khác C ở chỗ:** B **leader duyệt toàn bộ trước khi gửi**; C **AI tự gửi, từng thành viên tự xác nhận phần mình**, leader chỉ xử lý ngoại lệ.
+- **A khác C ở chỗ:** A AI **chỉ ghi nhận, không phân công**; C AI **tự phân công và tự theo dõi tới hạn**.
 
-- [ ] **Gate 2 — Meaningful Options:** cùng user, task, đích đến; khác rõ về cơ chế / chia quyền.
+- [x] **Gate 2 — Meaningful Options:** cùng user, task, dữ liệu; 3 mức tự trị thấp → trung bình → cao.
 
 ---
 
-## Chặng 3 — Human–AI Decision Table (nháp)
+## Chặng 3 — Human–AI Decision Table
 
 | Trụ cột | Option A | Option B | Option C |
 |---|---|---|---|
-| 1. Expectation | Ghi chú "AI chỉ gợi ý khi bạn bấm, không tự giao việc" | Banner "Đây là bản nháp, AI có thể sai người hoặc hạn" | Màn đầu: "AI sẽ gửi từng người xác nhận, bạn chỉ xử lý việc bị đánh dấu" |
-| 2. Role & Agency (Act/Ask/Don't Act) | Ask: gợi ý, leader chấp nhận | Act khi trích đầu việc; Ask với người phụ trách và hạn | Act khi gán rõ ràng; Don't Act với việc "chưa chốt" → chuyển leader |
-| 3. Evidence & Uncertainty | Bấm dòng → highlight câu gốc trong transcript | Mỗi việc có link câu gốc; badge "chưa chốt" / "độ tin: thấp" | Thành viên nhận việc kèm câu gốc; leader thấy trạng thái Nhận / Từ chối / Chưa phản hồi |
-| 4. Control & Recovery | Sửa trực tiếp, xoá dòng | Sửa từng ô, bỏ việc, Undo, "Bỏ nháp, tự làm" | Thu hồi việc đã gửi, gán lại, tắt nhắc tự động |
+| 1. Expectation | Dòng ghi chú trên panel: "AI chỉ ghi lại việc được nhắc trong họp, không tự giao việc" | Đầu biên bản: "Bản nháp do AI soạn — người và hạn là đề xuất, cần bạn xác nhận" | Màn đầu: "AI sẽ giao việc và gửi từng người xác nhận. Bạn chỉ cần xử lý các việc bị đánh dấu" |
+| 2. Role & Agency | **Act** khi ghi nhận đầu việc (rủi ro thấp); **Don't Act** với chọn người/hạn — để nhóm quyết | **Act** khi trích việc; **Ask** với người/hạn: chỉ thành chính thức khi leader Xác nhận | **Act** khi việc đã được nói rõ (việc 1, 4); **Ask** từng thành viên qua thẻ Nhận/Từ chối; **Don't Act** với việc mơ hồ (việc 5) và chưa ai nhận (việc 3) → chuyển leader |
+| 3. Evidence & Uncertainty | Bấm vào việc → hiện câu gốc trong transcript; nhãn "Chưa có người nhận" / "Thiếu hạn" | Mỗi dòng có "câu gốc"; đề xuất đoán thì gắn nhãn "AI đoán – cần xác nhận" (việc 2, 3, 5) | Thẻ gửi thành viên kèm câu gốc; bảng của leader có trạng thái Nhận / Từ chối / Chưa phản hồi / AI không chắc |
+| 4. Control & Recovery | Chọn người/hạn bằng dropdown, xoá việc; cảnh báo khi kết thúc họp còn việc chưa chốt ("Quay lại chốt" / "Vẫn kết thúc") | Sửa từng ô, xoá dòng, Hoàn tác, nút "Bỏ nháp, tự viết" | Thu hồi việc đã gửi, gán lại người, Hoàn tác lời nhắc, tắt nhắc tự động |
 
-**Cost of failure:** gán sai người hoặc sai hạn → deadline bị kéo (đúng hậu quả P2 kể). Lỗi có dễ nhìn ra không: …
+**Cost of failure:**
+- A: nếu AI bỏ sót một đầu việc → nhóm không thấy để chốt. Dễ phát hiện nếu ai đó nhớ ra, khó nếu là việc phát sinh lan man.
+- B: đề xuất sai người/hạn → leader có thể bấm Xác nhận mà không đọc kỹ (rủi ro giống workaround của P2).
+- C: gán sai → thông báo tới thẳng thành viên trước khi leader thấy; thành viên có thể Nhận mà không đọc kỹ (giống P2: "người ta không check kỹ và bị mix thông tin").
 
-### Feedback & Data Check (nếu có)
-- Phản hồi Like/Dislike tác động khi nào: …
-- Dữ liệu cá nhân đưa vào mô hình / quyền rút lại: …
+### Feedback & Data Check
+- Không có tính năng học từ phản hồi trong prototype. Dữ liệu ghi âm/transcript chỉ là dữ liệu mẫu.
 
-- [ ] **Gate 3 — Human Control:** rõ ranh giới người–AI, tự trị tương xứng rủi ro, luôn có đường sửa/quay lại.
+- [x] **Gate 3 — Human Control:** cả 3 option rõ người–AI, tự trị tăng theo mức rủi ro có kiểm soát, luôn có đường sửa/quay lại.
 
 ---
 
