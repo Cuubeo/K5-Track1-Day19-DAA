@@ -1,4 +1,4 @@
-<title>Prototype Nhóm Hackathon</title>
+<title>Prototype Nhóm DAA</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -104,7 +104,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--l);white-space:nowrap}
 </style>
 
 <div class="wrap">
-  <h1>Prototype Nhóm Hackathon</h1>
+  <h1>Prototype Nhóm DAA</h1>
   <p class="sub">Ba phương án cho Case 6. Bấm thử trực tiếp trên màn hình; mọi tên và việc đều là dữ liệu mẫu.</p>
   <div class="tabs" role="tablist">
     <button role="tab" data-v="v1">V1 · Nhóm chat</button>
@@ -147,7 +147,7 @@ function card(){const rows=s1.tasks.map((r,i)=>`<tr>${r.map((c,j)=>`<td>${s1.edi
 function r1(){const m=s1.msgs.map(x=>x.note?`<div class="note">${esc(x.note)}</div>`:x.card?`<div class="m" style="max-width:100%"><div class="av" style="background:#6366f1">${ic('bell')}</div><div style="flex:1"><div style="color:#4f46e5;font-weight:600;font-size:13px;margin-bottom:4px">Trợ lý họp</div>${card()}<span style="font-size:11.5px;color:#6b7280">${x.tm}</span></div></div>`
  :`<div class="m${x.me?' me':''}">${x.me?'':`<div class="av" style="background:${COL[x.w]}">${x.w[0]}</div>`}<div class="bub">${x.me?'':`<div class="nm" style="color:${COL[x.w]}">${x.w}</div>`}${esc(x.t)}<span class="tm">${x.tm}</span></div></div>`).join('');
  v1.innerHTML=`<div class="phone scr"><div class="sb"><span>20:24</span><span>●●● ▮</span></div>
- <div class="ph">${ic('back')}<div class="av" style="background:#c7d2fe;color:#3730a3">N</div><div style="flex:1"><b>Nhóm Hackathon</b><small>4 thành viên</small></div>${ic('cam')} ${ic('more')}</div>
+ <div class="ph">${ic('back')}<div class="av" style="background:#c7d2fe;color:#3730a3">N</div><div style="flex:1"><b>Nhóm DAA</b><small>4 thành viên</small></div>${ic('cam')} ${ic('more')}</div>
  <div class="msgs" id="msgs">${m}</div>
  <form class="inp" id="f1">${ic('plus','color:#6b7280')}<input id="v1in" placeholder="Nhắn tin..." autocomplete="off"><button class="pri" style="border-radius:999px;padding:8px 12px" aria-label="Gửi">${ic('send')}</button></form></div>`;
  const box=document.getElementById('msgs');box.scrollTop=box.scrollHeight}
@@ -165,11 +165,11 @@ const sel=(i,k,list,val)=>`<select id="s${k}${i}" data-i="${i}" data-k="${k}"><o
 function r2(){const left=s2.rows.filter(r=>!(r.p&&r.h)).length;
  const tiles=PEOPLE.map(p=>`<div class="tile">${s2.say[p]?`<div class="say">${esc(s2.say[p])}</div>`:''}<div class="av" style="background:${COL[p]}">${p[0]}</div><span>${p}${p==='Anh'?' (bạn)':''}</span></div>`).join('');
  const rows=s2.rows.map((r,i)=>{const [c,t]=st2(r);return `<tr><td>${r.v}</td><td>${r.ed?.includes('p')?sel(i,'p',PEOPLE,r.p):r.p}</td><td>${r.ed?.includes('h')?sel(i,'h',DAYS,r.h):r.h}</td><td><span class="chip ${c}">${t}</span></td><td>${c==='g'||s2.sent?'':`<button class="hoi" data-hoi="${i}" ${r.busy?'disabled':''}>${r.busy?'Đang hỏi…':'Hỏi nhóm'}</button>`}</td></tr>`}).join('');
- const body=s2.sent?`<div class="ban g">Đã gửi ${s2.rows.length} việc vào nhóm chat “Nhóm Hackathon”</div><ul style="margin:0;padding-left:20px">${s2.rows.map(r=>`<li>${r.p} – ${r.v} – ${r.h}</li>`).join('')}</ul><p class="hint" style="margin:0">Mỗi người sẽ thấy phần việc của mình trong nhóm chat.</p>`
+ const body=s2.sent?`<div class="ban g">Đã gửi ${s2.rows.length} việc vào nhóm chat “Nhóm DAA”</div><ul style="margin:0;padding-left:20px">${s2.rows.map(r=>`<li>${r.p} – ${r.v} – ${r.h}</li>`).join('')}</ul><p class="hint" style="margin:0">Mỗi người sẽ thấy phần việc của mình trong nhóm chat.</p>`
  :`<div class="ban ${left?'r':'g'}">${left?`Còn ${left} việc chưa chốt`:'Tất cả việc đã có người nhận và hạn'}</div>
  <div class="scroll" style="border:1px solid #e3e7ef;border-radius:10px"><table><tr><th>Việc</th><th>Người nhận</th><th>Hạn</th><th>Trạng thái</th><th></th></tr>${rows}</table></div>
  <button class="pri send" data-a="send" ${left?'disabled':''}>${ic('send')} Gửi danh sách vào nhóm chat</button><div class="hint">${left?'Chốt đủ người và hạn để gửi.':'Sẵn sàng gửi cho cả nhóm.'}</div>`;
- v2.innerHTML=`<div class="lap scr"><div class="lid"><div style="background:#1d2230;color:#e5e7eb" class="tb"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>&nbsp; Cuộc họp Nhóm Hackathon</div>
+ v2.innerHTML=`<div class="lap scr"><div class="lid"><div style="background:#1d2230;color:#e5e7eb" class="tb"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>&nbsp; Cuộc họp Nhóm DAA</div>
  <div class="v2"><div class="call">${s2.ended?`<div class="ended"><div><b style="font-size:18px;color:#fff">Cuộc họp đã kết thúc</b><br>${s2.sent?'Danh sách việc đã được gửi.':`Kết thúc khi còn ${left} việc chưa chốt.`}</div></div>`:`<div class="tiles">${tiles}</div>
  <div class="ctl"><button data-a="mic" class="${s2.mic?'':'off'}" aria-label="Micro">${ic('mic')}</button><button data-a="cam" class="${s2.cam?'':'off'}" aria-label="Camera">${ic('cam')}</button><button aria-label="Chia sẻ màn hình">${ic('scr')}</button><button aria-label="Thêm">${ic('more')}</button><button class="end" data-a="end" aria-label="Kết thúc">${ic('end')}</button></div>`}</div>
  <div class="panel"><h3>Chốt việc trước khi kết thúc</h3>${body}
@@ -196,8 +196,8 @@ function r3(){const api=s3.t[2],done=s3.t.filter(x=>x.d).length,late=api.d?0:1;
  :s3.rem?`<div class="in"><b>Đã nhắc Lan</b> lúc ${s3.rem}. Lan sẽ nhận thông báo về việc “Kết nối API”.</div><button class="ghost" data-a="undo">Hoàn tác</button>`
  :`<div class="in"><span style="color:#b91c1c">${ic('flag')}</span> <b>Lan</b> – Kết nối API – hạn ngày mai, đang chặn việc của Huy</div><div class="btns" style="margin:0"><button class="pri" data-a="rem">${ic('bell')} Nhắc</button><button class="ghost" data-a="skip">Bỏ qua</button></div>`;
  v3.innerHTML=`<div class="lap scr"><div class="lid"><div class="tb" style="border-bottom:1px solid #e3e7ef"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i></div>
- <div class="v3"><nav class="side"><b>Nhóm Hackathon</b>${['Việc của nhóm','Tiến độ','Thành viên','Cài đặt'].map((n,i)=>`<button data-nav="${i}" class="${i===s3.nav?'on':''}">${n}</button>`).join('')}</nav>
- <div class="main"><h3>Theo dõi việc – Nhóm Hackathon</h3>
+ <div class="v3"><nav class="side"><b>Nhóm DAA</b>${['Việc của nhóm','Tiến độ','Thành viên','Cài đặt'].map((n,i)=>`<button data-nav="${i}" class="${i===s3.nav?'on':''}">${n}</button>`).join('')}</nav>
+ <div class="main"><h3>Theo dõi việc – Nhóm DAA</h3>
  <div class="stats"><div class="stat g">${ic('check')} ${done}/5 việc đã xong</div><div class="stat ${late?'a':'n'}">${ic('clock')} ${late?'1 việc sắp trễ':'Không có việc sắp trễ'}</div></div>
  <div class="grid3"><div class="tbox scroll"><table><tr><th></th><th>Việc</th><th>Người</th><th>Hạn</th><th>Trạng thái</th></tr>${rows}</table></div>
  <aside class="sug"><b style="font-size:15.5px">${ic('bell')} Gợi ý nhắc hôm nay</b>${sug}</aside></div></div></div></div><div class="base"></div></div>`}
