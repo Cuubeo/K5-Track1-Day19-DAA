@@ -9,6 +9,7 @@ Mở `index.html` để chọn phương án. Mỗi trang có nút **Làm lại t
 | `common.js` | Icon, toast, nút reset | Phan Bá An |
 | `fixture-transcript.md` | Transcript cuộc họp mẫu + đáp án cho người điều phối | Cả nhóm |
 | `index.html` | Trang chọn phương án | — |
+| `ba-phuong-an.html` | **Gộp A/B/C thành 3 tab** (A = V1 nhóm chat của An); mỗi tab nhúng nguyên trang của từng người qua `embed.js` | Phan Bá An |
 | `option-a.html` | **A — Chốt ngay trong họp** (dựng từ V2 của An) | Phan Bá An |
 | `option-b.html` | **B — Phòng họp mô phỏng**, mở [trang quản lý biên bản](option-b-minutes.html) để leader rà và duyệt | Bùi Anh Dũng |
 | `option-c.html` | **C — AI tự giao, thành viên tự xác nhận** (hiện vẫn là V3 của An, cần dựng lại) | Bùi Phước Anh |

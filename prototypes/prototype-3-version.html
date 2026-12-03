@@ -26,6 +26,7 @@ h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0
 .tabs button[aria-selected=true]{background:#2563eb;border-color:#2563eb;color:#fff}
 .tabs .reset{margin-left:auto;font-weight:500;color:var(--mut)}
 .stage{display:flex;justify-content:center}
+.stage[hidden]{display:none}
 /* screens use a fixed light palette */
 .scr{--s:#f4f6fb;--c:#fff;--l:#e3e7ef;--m:#6b7280;--k:#111827;--b:#2563eb;color:var(--k);font-size:14px}
 button{font:inherit;cursor:pointer}
@@ -407,5 +408,6 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
 Object.values(R).forEach(f=>f());show(location.hash.slice(1));
 }
 </script>
+<script src="embed.js"></script>
 </body>
 </html>

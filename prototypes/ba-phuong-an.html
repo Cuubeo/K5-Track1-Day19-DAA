@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 phương án – Prototype Nhóm DAA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Trang gộp: mỗi tab nhúng nguyên trang của người phụ trách, không sửa code bên trong */
+  .wrap{padding-bottom:16px}
+  .tabs button[aria-selected=true]{background:#2563eb;border-color:#2563eb;color:#fff}
+  .frames iframe{display:block;width:100%;border:0;min-height:640px;height:80vh;background:transparent}
+  .frames iframe[hidden]{display:none}
+  .who{font-weight:400;opacity:.75;font-size:13px;margin-left:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Prototype Nhóm DAA</h1>
+  <p class="sub">Ba phương án cho cùng một cuộc họp. Hãy thử lần lượt theo thứ tự người điều phối đưa; mọi tên và việc đều là dữ liệu mẫu.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="a" aria-controls="fa">Phương án A <span class="who">· An</span></button>
+    <button role="tab" data-t="b" aria-controls="fb">Phương án B <span class="who">· Dũng</span></button>
+    <button role="tab" data-t="c" aria-controls="fc">Phương án C <span class="who">· Phước Anh</span></button>
+  </div>
+</div>
+<div class="frames">
+  <iframe id="fa" title="Phương án A" src="prototype-3-version.html#v1"></iframe>
+  <iframe id="fb" title="Phương án B" src="option-b.html" hidden></iframe>
+  <iframe id="fc" title="Phương án C" src="option-c.html" hidden></iframe>
+</div>
+<div class="wrap"><p class="foot">Prototype thử nghiệm, chưa kết nối dữ liệu thật.</p></div>
+<script>
+const frames={a:fa,b:fb,c:fc};
+function show(t){
+  if(!frames[t])t='a';
+  for(const k in frames)frames[k].hidden=k!==t;
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)location.hash=b.dataset.t});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+/* iframe tự giãn theo chiều cao nội dung (embed.js trong từng trang gửi lên) */
+addEventListener('message',e=>{
+  const h=e.data&&e.data.daaFrameHeight;if(!h)return;
+  for(const k in frames)if(frames[k].contentWindow===e.source){frames[k].style.height=h+'px';frames[k].style.minHeight='0'}
+});
+</script>
+</body>
+</html>

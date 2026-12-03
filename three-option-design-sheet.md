@@ -77,9 +77,9 @@ Xem [README mục 2](README.md#2-hypothesis-problem).
 ## Chặng 4 — Prototype annotation (ghi chú ẩn cho người điều phối)
 
 ### Option A
-- We expect the tester to: …
-- Watch for: …
-- Do not explain: …
+- **Kỳ vọng:** P2 đóng vai thành viên An, mở nhóm chat sau họp, đọc thẻ biên bản do Trợ lý họp gửi, nhận ra việc Kiểm thử chưa có người nhận rồi tự nhận hoặc giao, sau đó bấm Xác nhận. Khi Minh xin lùi hạn, P2 chọn Đồng ý hoặc Giữ nguyên.
+- **Quan sát:** P2 nhìn và bấm gì đầu tiên (thanh ghim, thẻ biên bản hay ô nhắn tin)? P2 có bấm vào dòng việc để xem câu gốc trước khi Xác nhận không, hay xác nhận luôn? Muốn đổi người hoặc hạn thì P2 dùng Sửa biên bản, ô chọn trong dòng việc hay gõ tin nhắn? P2 có tự gõ để hỏi Trợ lý họp không? Sau khi người điều phối bấm Tua tới, P2 phản ứng thế nào với lời nhắc trước hạn?
+- **Khi giao nhiệm vụ:** Chỉ nói "hãy chắc rằng mọi việc đã có người lo và phần của bạn là đúng". Không nói rằng dòng việc bấm vào được, không nói rằng bot hiểu tin nhắn, không chỉ nút Sửa biên bản. Bảng điều phối bên phải chỉ người điều phối dùng. Nếu P2 hỏi, ghi lại câu hỏi và sự hỗ trợ đã đưa.
 
 ### Option B
 - **Kỳ vọng:** P2 đóng vai leader Anh, rà lại bản nháp sau họp, sửa những phân công mình thấy cần rồi xác nhận danh sách.
