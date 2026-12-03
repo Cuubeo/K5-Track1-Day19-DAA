@@ -77,9 +77,9 @@ Xem [README mục 2](README.md#2-hypothesis-problem).
 ## Chặng 4 — Prototype annotation (ghi chú ẩn cho người điều phối)
 
 ### Option A
-- **Kỳ vọng:** P2 đóng vai thành viên An, mở nhóm chat sau họp, đọc thẻ biên bản do Trợ lý họp gửi, nhận ra việc Kiểm thử chưa có người nhận rồi tự nhận hoặc giao, sau đó bấm Xác nhận. Khi Minh xin lùi hạn, P2 chọn Đồng ý hoặc Giữ nguyên.
-- **Quan sát:** P2 nhìn và bấm gì đầu tiên (thanh ghim, thẻ biên bản hay ô nhắn tin)? P2 có bấm vào dòng việc để xem câu gốc trước khi Xác nhận không, hay xác nhận luôn? Muốn đổi người hoặc hạn thì P2 dùng Sửa biên bản, ô chọn trong dòng việc hay gõ tin nhắn? P2 có tự gõ để hỏi Trợ lý họp không? Sau khi người điều phối bấm Tua tới, P2 phản ứng thế nào với lời nhắc trước hạn?
-- **Khi giao nhiệm vụ:** Chỉ nói "hãy chắc rằng mọi việc đã có người lo và phần của bạn là đúng". Không nói rằng dòng việc bấm vào được, không nói rằng bot hiểu tin nhắn, không chỉ nút Sửa biên bản. Bảng điều phối bên phải chỉ người điều phối dùng. Nếu P2 hỏi, ghi lại câu hỏi và sự hỗ trợ đã đưa.
+- **Kỳ vọng:** P1 đóng vai leader Anh đang trong cuộc họp, nhìn panel "Chốt việc trước khi kết thúc", bổ sung người và hạn cho 3 việc còn thiếu (kết nối API, kiểm thử, sửa lỗi upload ảnh) bằng ô chọn hoặc nút Hỏi nhóm, rồi gửi danh sách vào nhóm chat.
+- **Quan sát:** P1 nhìn và bấm gì đầu tiên (panel hay khung cuộc họp)? P1 tự chọn người, hạn hay bấm Hỏi nhóm? P1 có kiểm tra lại câu trả lời được điền vào không? P1 có để ý 2 việc đã chốt sẵn không? Nếu P1 kết thúc họp khi còn việc chưa chốt, P1 chọn Quay lại chốt hay Vẫn kết thúc? Ghi lại mọi lúc P1 muốn xem câu gốc, sửa việc đã chốt hoặc xoá việc.
+- **Khi giao nhiệm vụ:** Chỉ nêu kết quả cần đạt và nói "Lần này cuộc họp đang diễn ra". Không chỉ ô chọn, nút Hỏi nhóm hay nút kết thúc họp; không giải thích rằng câu trả lời của thành viên là giả lập. Nếu P1 hỏi, ghi lại câu hỏi và sự hỗ trợ đã đưa.
 
 ### Option B
 - **Kỳ vọng:** P2 đóng vai leader Anh, rà lại bản nháp sau họp, sửa những phân công mình thấy cần rồi xác nhận danh sách.

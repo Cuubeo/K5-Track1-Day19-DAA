@@ -14,25 +14,24 @@ Mở [prototypes/ba-phuong-an.html](prototypes/ba-phuong-an.html), mỗi option 
 ## 1. Lời mở đầu (đọc nguyên văn)
 > "Mình đang thử vài ý tưởng giúp nhóm khỏi quên việc sau khi họp. Mình test sản phẩm, không test bạn — không có đúng sai.
 > Bạn cứ vừa làm vừa **nói to suy nghĩ**: đang nhìn gì, định bấm gì, thấy lạ chỗ nào.
-> Tình huống: nhóm bạn vừa họp xong lúc 20:00 Thứ Ba, chốt làm app chia việc nhóm, Chủ nhật demo với mentor. Trong họp nói tới mấy việc: giao diện đăng nhập, API, kiểm thử, slide, lỗi upload ảnh."
+> Tình huống: nhóm bạn họp lúc 20:00 Thứ Ba, chốt làm app chia việc nhóm, Chủ nhật demo với mentor. Trong họp nói tới mấy việc: giao diện đăng nhập, API, kiểm thử, slide, lỗi upload ảnh."
 
 ---
 
 ## 2. Nhiệm vụ cho từng option (đọc nhiệm vụ, rồi im lặng quan sát)
 
-### Option A – Nhóm chat (bạn là thành viên "An")
-**Nói với tester:** *"Bạn là An, đang cầm điện thoại, vừa mở nhóm chat sau buổi họp. Hãy làm sao để chắc rằng mọi việc đã có người lo, và phần của bạn là đúng."*
-Người điều phối dùng bảng bên phải: sau khi tester xác nhận xong, bấm **Tua tới** 2–3 lần.
+### Option A – Chốt ngay trong họp (bạn là leader "Anh")
+**Nói với tester:** *"Bạn là trưởng nhóm, lần này cuộc họp đang diễn ra và sắp kết thúc. Hãy làm sao để mọi việc đều có người nhận, có hạn và cả nhóm nắm được trước khi họp xong."*
 
 | Ô | Chỗ dễ xảy ra trong A |
 |---|---|
-| 1. Điểm chạm đầu | Nhìn thanh ghim, thẻ biên bản, hay ô nhắn tin trước? |
-| 2. Đứng hình | Dòng "Kiểm thử – Chưa có người nhận": không biết bấm vào dòng được |
-| 3. Có kiểm chứng | Bấm vào dòng việc để xem **câu nói gốc** / bấm "Xem đầy đủ" |
-| 4. Tin luôn | Bấm **Xác nhận** ngay, không đọc bảng việc |
-| 5. Hiểu sai | Tưởng "Xác nhận" là xác nhận việc của mình, thực ra là duyệt cả biên bản; tưởng gõ chat là chỉ nhắn cho người, không biết bot hiểu |
-| 6. Cầu cứu | "Gõ vào đây được không?", "Xác nhận xong là xong chưa?" |
-| 7. Không vừa ý | Khi Minh xin lùi hạn / muốn đổi người: tìm **Sửa biên bản**, dropdown trong dòng, hay gõ "đổi hạn…" |
+| 1. Điểm chạm đầu | Nhìn khung cuộc họp hay panel "Chốt việc trước khi kết thúc" trước? |
+| 2. Đứng hình | Dòng "Chưa có người nhận" / "Thiếu hạn": không biết nên tự chọn hay bấm **Hỏi nhóm** |
+| 3. Có kiểm chứng | Đối chiếu câu trả lời hiện trên khung họp với người/hạn vừa được điền; tìm cách xem lại câu nói gốc (bản này chưa có) |
+| 4. Tin luôn | Bấm **Hỏi nhóm** rồi gửi ngay, không đọc lại bảng |
+| 5. Hiểu sai | Tưởng AI tự đoán người/hạn; tưởng bấm nút kết thúc cuộc họp là đã gửi danh sách |
+| 6. Cầu cứu | "Sao chưa gửi được?", "Hỏi nhóm là hỏi ai?" |
+| 7. Không vừa ý | Muốn đổi việc đã chốt sẵn hoặc xoá việc (bản này chưa làm được) |
 
 ### Option B – Phòng họp + kho biên bản (bạn là leader "Anh")
 **Nói với tester:** *"Bạn là trưởng nhóm. Cuộc họp đang diễn ra, AI ghi chép trực tiếp. Khi thấy đủ, hãy kết thúc họp và làm sao để biên bản được chốt, đúng người đúng hạn."*
@@ -86,4 +85,4 @@ Người điều phối dùng bảng bên phải: sau khi tester xác nhận xon
 - Đếm ô nào **nhiều tester cùng tick** nhất ở mỗi option → đó là điểm cần sửa.
 - Ghi lại tester chọn option nào (ô 9) + lý do đánh đổi (ô 8) cho phần tổng hợp.
 
-> Lưu ý: A dùng dữ liệu riêng (4 việc, tester là thành viên "An"); B và C dùng cùng 5 việc trong `fixture-transcript.md` (tester là leader "Anh"). Khi so sánh ô 3/4, nhớ việc **Upload ảnh** chỉ có ở B và C.
+> Lưu ý: cả A, B, C dùng cùng 5 việc trong `fixture-transcript.md`, tester đều là leader "Anh". A diễn ra trong họp, B và C sau họp.
