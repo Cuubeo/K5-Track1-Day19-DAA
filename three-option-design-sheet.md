@@ -87,9 +87,10 @@ Xem [README mục 2](README.md#2-hypothesis-problem).
 - **Khi giao nhiệm vụ:** Chỉ nêu kết quả cần đạt. Để P2 tự tìm các nút và tự phát hiện chỗ AI đoán. Nếu P2 hỏi, ghi lại câu hỏi và sự hỗ trợ đã đưa.
 
 ### Option C
-- We expect the tester to: …
-- Watch for: …
-- Do not explain: …
+- **Kỳ vọng:** P3 đóng vai leader Anh, mở bảng việc, để thành viên tự phản hồi, rồi chỉ xử lý ngoại lệ (việc 3 chưa ai nhận, việc 5 mơ hồ, Lan chưa phản hồi) trước khi gửi tóm tắt vào nhóm chat.
+- **Quan sát:** P3 làm gì đầu tiên? P3 có kiểm tra 3 việc AI đã tự gửi không, hay chỉ nhìn mục "Cần bạn quyết"? P3 có để ý hạn "AI đoán" của việc kết nối API không? Khi Lan chưa phản hồi hoặc Minh từ chối việc 5, P3 xử lý thế nào? Ghi lại việc P3 mở hoặc bỏ qua câu gốc, thu hồi, hoàn tác, tắt nhắc tự động, và có chuyển sang đóng vai thành viên không.
+- **Khi giao nhiệm vụ:** Chỉ nêu kết quả cần đạt. Không giải thích nhãn "AI đoán", các nút Câu gốc / Thu hồi / Nhắc, hay việc thành viên được giả lập. Nếu P3 hỏi, ghi lại câu hỏi và sự hỗ trợ đã đưa.
+- **Lưu ý cho người điều phối:** phản hồi tự động của một thành viên tạm chờ khi P3 đang đóng vai người đó hoặc đang mở "Xem tin gửi" của họ.
 
 - [ ] **Gate 4 — Test-ready:** người lạ tự mở link, làm xong cùng nhiệm vụ qua A/B/C và quay về đầu mà không cần ai giải thích.
 
