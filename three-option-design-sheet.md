@@ -98,7 +98,8 @@ Xem [README mục 2](README.md#2-hypothesis-problem).
 
 ## Chặng 5 — Test Prompt & Observation Focus
 
-- **Relevant Context Question:** "Gần đây bạn có từng gặp khó khăn khi … không?"
-- **Outcome Task:** "Trong tình huống này, bạn hãy thử dùng từng phương án để …"
+- **Relevant Context Question:** "Hãy nhớ lại cuộc họp dự án gần nhất của nhóm bạn mà có nhiều đầu việc phát sinh. Sau đó, việc ai làm gì, hạn khi nào được chốt ra sao?"
+- **Outcome Task:** "Bạn là Anh, leader của nhóm gồm Minh, Lan và Huy. Nhóm vừa họp tiến độ khá lâu, bàn nhiều việc, trong đó có việc chưa chốt rõ. Bạn hãy dùng phương án này để chốt ai làm việc gì, hạn khi nào, sao cho từng người biết phần việc của mình."
+- **Khi chuyển sang Option A:** nói thêm "Lần này cuộc họp đang diễn ra." (A diễn ra trong họp, B và C sau họp.)
 - **Thứ tự luân phiên:** Tester P1: A→B→C · P2: B→C→A · P3: C→A→B
 - **7 hành vi quan sát:** First Action · Hesitation · Evidence read/ignored · Misunderstanding · Help Needed · Correction/Recovery · Selected Option & Trade-off
