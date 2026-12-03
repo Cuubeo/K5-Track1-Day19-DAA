@@ -94,6 +94,7 @@
   </div>
 </div>
 
+<script src="bingo-data.js"></script>
 <script>
 const TESTERS = {
   P1: { name: 'Phan Bá An', id: '2A202603375', order: 'ABC' },
@@ -115,6 +116,15 @@ const HINTS = {
 const KEY = 'daa.bingo.v1';
 let db = {};
 try { db = JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) {}
+/* điền sẵn kết quả buổi test (bingo-data.js) vào ô còn trống, không đè ô đã gõ trên máy này */
+for (const [k, seed] of Object.entries(window.BINGO_SEED || {})) {
+  const d = db[k] || (db[k] = {});
+  for (const [f, v] of Object.entries(seed)) {
+    const cur = d[f];
+    if (typeof v === 'object') { if (!cur || (!cur.hit && !String(cur.note || '').trim())) d[f] = { ...v } }
+    else if (!String(cur || '').trim()) d[f] = v;
+  }
+}
 let p = TESTERS[db.last] ? db.last : 'P1', opt = TESTERS[p].order[0];
 let sec = 0, tick = null;
 const $ = id => document.getElementById(id);
