@@ -49,11 +49,11 @@ Chi tiết: [three-option-design-sheet.md](three-option-design-sheet.md) · Link
 
 | Option | Cơ chế | Mức tự trị | Phụ trách | Link |
 |---|---|---|---|---|
-| A — Chốt ngay trong họp | Trong họp, AI liệt kê đầu việc phát sinh và đánh dấu việc thiếu người/hạn; nhóm tự chốt trước khi kết thúc | Thấp | Phan Bá An | … |
-| B — AI soạn biên bản, leader duyệt | AI ghi lời thoại trong phòng họp mô phỏng. Sau họp, leader mở kho biên bản theo ngày giờ để sửa và duyệt phân công | Trung bình | Bùi Anh Dũng | … |
-| C — AI tự giao, thành viên tự xác nhận | Sau họp, AI gán và gửi từng người Nhận/Từ chối, tự nhắc trước hạn; leader chỉ xử lý ngoại lệ | Cao | Bùi Phước Anh | … |
+| A — Chốt ngay trong họp | Trong họp, AI liệt kê đầu việc phát sinh và đánh dấu việc thiếu người/hạn; nhóm tự chốt trước khi kết thúc | Thấp | Phan Bá An | [Mở phương án A](https://cuubeo.github.io/K5-Track1-Day19-DAA/prototypes/option-a.html) |
+| B — AI soạn biên bản, leader duyệt | AI ghi lời thoại trong phòng họp mô phỏng. Sau họp, leader mở kho biên bản theo ngày giờ để sửa và duyệt phân công | Trung bình | Bùi Anh Dũng | [Mở phương án B](https://cuubeo.github.io/K5-Track1-Day19-DAA/prototypes/option-b.html) |
+| C — AI tự giao, thành viên tự xác nhận | Sau họp, AI gán và gửi từng người Nhận/Từ chối, tự nhắc trước hạn; leader chỉ xử lý ngoại lệ | Cao | Bùi Phước Anh | [Mở phương án C](https://cuubeo.github.io/K5-Track1-Day19-DAA/prototypes/option-c.html) |
 
-Cả 3 dùng chung cuộc họp mẫu "Nhóm Hackathon" với 5 đầu việc (`prototypes/fixture-transcript.md`).
+Cả 3 dùng chung cuộc họp mẫu "Nhóm DAA" với 5 đầu việc (`prototypes/fixture-transcript.md`).
 
 ---
 
