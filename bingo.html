@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẻ Bingo – Người điều phối · Nhóm DAA</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:#eef1f6;color:#111827}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+  h1{font-size:22px;margin:0 0 10px}
+  h2{font-size:17px;margin:0 0 8px}
+  .box{background:#fff;border:1px solid #dbe1ea;border-radius:12px;padding:14px;margin-bottom:12px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  button{font:inherit;font-weight:600;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer}
+  button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+  button.danger{color:#b91c1c}
+  textarea,input[type=text]{font:inherit;width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px}
+  textarea{resize:vertical;min-height:64px}
+  label.f{display:block;font-weight:600;font-size:13.5px;margin:8px 0 4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+  .cell{border:1px solid #dbe1ea;border-radius:10px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:6px}
+  .cell.hit{border-color:#16a34a;background:#f0fdf4}
+  .cell .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .cell .top label{font-weight:700;cursor:pointer}
+  .cell input[type=checkbox]{width:18px;height:18px;vertical-align:-3px}
+  .hint{color:#64748b;font-size:13px;margin:0}
+  .mini{font-size:12px;padding:2px 8px}
+  .say{background:#eef2ff;border-left:4px solid #2563eb;border-radius:8px;padding:8px 12px;margin:8px 0}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px}
+  pre{white-space:pre-wrap;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px;font-size:12.5px;max-height:320px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Thẻ Bingo – dành cho người điều phối (không đưa tester xem)</h1>
+
+  <div class="box">
+    <div class="bar" id="testers"></div>
+    <p class="hint" id="who"></p>
+    <label class="f" for="ctx">Bối cảnh tester</label>
+    <input type="text" id="ctx" data-k="ctx">
+    <details>
+      <summary>Lời mở đầu (đọc nguyên văn)</summary>
+      <div class="say">"Mình đang thử vài ý tưởng giúp nhóm khỏi quên việc sau khi họp. Mình test sản phẩm, không test bạn — không có đúng sai. Bạn cứ vừa làm vừa nói to suy nghĩ: đang nhìn gì, định bấm gì, thấy lạ chỗ nào."</div>
+      <div class="say">"Trước khi bắt đầu: hãy nhớ lại cuộc họp dự án gần nhất của nhóm bạn mà có nhiều đầu việc phát sinh. Sau đó, việc ai làm gì, hạn khi nào được chốt ra sao?"</div>
+      <p class="hint">Chờ tester trả lời, ghi vào ô dưới, rồi đọc tiếp.</p>
+      <div class="say">"Bây giờ bạn là Anh, leader của nhóm gồm Minh, Lan và Huy. Nhóm họp tiến độ lúc 20:00 Thứ Ba, chốt làm app chia việc nhóm, Chủ nhật demo với mentor. Buổi họp khá lâu, bàn nhiều việc, trong đó có việc chưa chốt rõ."</div>
+    </details>
+    <label class="f" for="ans">Câu trả lời cho câu hỏi bối cảnh (nguyên văn)</label>
+    <textarea id="ans" data-k="ans"></textarea>
+  </div>
+
+  <div class="box">
+    <div class="bar">
+      <span id="opts" class="bar"></span>
+      <span class="timer" id="timer">0:00</span>
+      <button id="tgo">Bắt đầu giờ</button>
+      <button id="tzero">Về 0</button>
+      <a href="prototypes/ba-phuong-an.html" target="daa-proto">Mở prototype</a>
+    </div>
+    <div class="say" id="task"></div>
+    <div class="grid" id="cells"></div>
+    <label class="f">Sau phương án này hỏi: "Bạn có chắc mọi việc giờ đã đúng người, đúng hạn không? Vì sao?" · "Có chỗ nào bạn muốn sửa mà không biết sửa ở đâu?"</label>
+    <textarea id="after"></textarea>
+  </div>
+
+  <div class="box">
+    <h2>Câu hỏi cuối (sau cả 3 phương án)</h2>
+    <div class="bar"><b>Tester chọn:</b><span id="pick" class="bar"></span></div>
+    <label class="f">1. Chọn A, B hay C? Vì sao?</label><textarea data-k="q1"></textarea>
+    <label class="f">Đánh đổi: chấp nhận hy sinh gì để được gì?</label><textarea data-k="trade"></textarea>
+    <label class="f">2. Muốn tự làm khâu nào, giao AI khâu nào?</label><textarea data-k="q2"></textarea>
+    <label class="f">3. Điểm nào còn lấn cấn? Có lúc nào không tin AI ghi đúng?</label><textarea data-k="q3"></textarea>
+    <label class="f">Counter-evidence (điều đi ngược kỳ vọng của nhóm)</label><textarea data-k="counter"></textarea>
+  </div>
+
+  <div class="box">
+    <h2>4 tầng tư duy (điền sau buổi test)</h2>
+    <label class="f">OBSERVED (nguyên văn / thao tác thật)</label><textarea data-k="obs"></textarea>
+    <label class="f">INTERPRETED (suy đoán vì sao)</label><textarea data-k="interp"></textarea>
+    <label class="f">DECIDED — Next Change</label><textarea data-k="next"></textarea>
+    <label class="f">STILL UNPROVEN</label><textarea data-k="unproven"></textarea>
+  </div>
+
+  <div class="box">
+    <div class="bar">
+      <button class="on" id="dl">Tải file .md</button>
+      <button id="cp">Sao chép Markdown</button>
+      <button class="danger" id="clear">Xoá phiếu tester này</button>
+      <span class="hint" id="msg">Tự lưu trên trình duyệt này.</span>
+    </div>
+    <details id="pv"><summary>Xem trước Markdown</summary><pre id="out"></pre></details>
+  </div>
+</div>
+
+<script>
+const TESTERS = {
+  P1: { name: 'Phan Bá An', id: '2A202603375', order: 'ABC' },
+  P2: { name: 'Bùi Anh Dũng', id: '2A202603687', order: 'BCA' },
+  P3: { name: 'Bùi Phước Anh', id: '2A202604102', order: 'CAB' }
+};
+const TASKS = {
+  A: 'Bạn là trưởng nhóm, lần này cuộc họp đang diễn ra và sắp kết thúc. Hãy làm sao để mọi việc đều có người nhận, có hạn và cả nhóm nắm được trước khi họp xong.',
+  B: 'Bạn là trưởng nhóm. Cuộc họp đang diễn ra, AI ghi chép trực tiếp. Khi thấy đủ, hãy kết thúc họp và làm sao để biên bản được chốt, đúng người đúng hạn.',
+  C: 'Bạn là trưởng nhóm, cuộc họp vừa kết thúc. Hãy làm sao để mọi việc đều có người nhận và cả nhóm nắm được.'
+};
+const CELLS = ['Điểm chạm đầu', 'Đứng hình', 'Có kiểm chứng', 'Tin luôn', 'Hiểu sai', 'Cầu cứu', 'Không vừa ý'];
+const HINTS = {
+  A: ['Nhìn khung cuộc họp hay panel "Chốt việc" trước?', '"Chưa có người nhận" / "Thiếu hạn": tự chọn hay bấm Hỏi nhóm?', 'Đối chiếu câu trả lời trên khung họp; tìm câu nói gốc (chưa có)', 'Bấm Hỏi nhóm rồi gửi ngay, không đọc lại', 'Tưởng AI tự đoán; tưởng kết thúc họp là đã gửi', '"Sao chưa gửi được?", "Hỏi nhóm là hỏi ai?"', 'Muốn đổi việc đã chốt sẵn hoặc xoá việc'],
+  B: ['Đọc phụ đề, nhìn ô người nói, hay bấm "Kết thúc họp"?', 'Chữ gạch chân vàng là gì?', 'Mở "Câu gốc" đối chiếu phần AI đoán', 'Duyệt ngay, không sửa người/hạn AI đoán', 'Tưởng duyệt là đã gửi cả nhóm; tưởng gạch vàng là lỗi', '"Biên bản ở đâu?", "Duyệt rồi mọi người thấy chưa?"', 'Tìm Sửa biên bản / Bỏ nháp / Mở lại để sửa'],
+  C: ['Đọc dòng tiến trình hay bấm ngay "Mở bảng việc"?', '"Cần bạn quyết", chip "AI đoán", Lan "Chưa phản hồi"', 'Bấm "Câu gốc", xem lý do AI không tự giao', 'Để AI giao hết, không xem hạn AI đoán', 'Tưởng AI đã chốt hết; tưởng "Gửi tóm tắt" là giao việc', '"Lan chưa nhận thì sao?", "Gửi được chưa?"', 'Bị từ chối: thu hồi / giao người khác / tự nhận']
+};
+
+const KEY = 'daa.bingo.v1';
+let db = {};
+try { db = JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) {}
+let p = TESTERS[db.last] ? db.last : 'P1', opt = TESTERS[p].order[0];
+let sec = 0, tick = null;
+const $ = id => document.getElementById(id);
+const data = () => db[p] || (db[p] = {});
+const cell = (o, i) => data()[o + i] || (data()[o + i] = { hit: false, note: '' });
+function save() {
+  db.last = p;
+  try { localStorage.setItem(KEY, JSON.stringify(db)) } catch (e) { $('msg').textContent = 'Không lưu được, hãy tải file ngay.' }
+  $('out').textContent = markdown();
+}
+const clock = () => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+
+function el(tag, props, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids);
+  return n;
+}
+function buttons(box, items, active, onPick) {
+  box.replaceChildren(...items.map(([v, text]) => el('button', { type: 'button', textContent: text, className: v === active ? 'on' : '', onclick: () => onPick(v) })));
+}
+function stopTimer() { clearInterval(tick); tick = null; $('tgo').textContent = 'Bắt đầu giờ' }
+function resetTimer() { stopTimer(); sec = 0; $('timer').textContent = clock() }
+
+function render() {
+  const t = TESTERS[p];
+  buttons($('testers'), Object.keys(TESTERS).map(k => [k, 'Tester ' + k]), p, v => { p = v; opt = TESTERS[v].order[0]; resetTimer(); render(); save() });
+  $('who').textContent = `Người điều phối: ${t.name} (${t.id}) · Thứ tự thử: ${[...t.order].join(' → ')}`;
+  buttons($('opts'), [...t.order].map(o => [o, 'Option ' + o]), opt, v => { opt = v; resetTimer(); render() });
+  $('task').textContent = `Nói với tester: "${TASKS[opt]}"`;
+  $('cells').replaceChildren(...CELLS.map((title, i) => {
+    const c = cell(opt, i);
+    const box = el('div', { className: 'cell' + (c.hit ? ' hit' : '') });
+    const check = el('input', { type: 'checkbox', checked: c.hit, onchange: () => { c.hit = check.checked; box.classList.toggle('hit', c.hit); save() } });
+    const note = el('textarea', { value: c.note, placeholder: 'Nguyên văn / thao tác thật', oninput: () => { c.note = note.value; save() } });
+    note.setAttribute('aria-label', title);
+    const stamp = el('button', { type: 'button', className: 'mini', textContent: '+ giờ', onclick: () => { note.value += (note.value ? '\n' : '') + clock() + ' – '; c.note = note.value; c.hit = check.checked = true; box.classList.add('hit'); note.focus(); save() } });
+    box.append(el('div', { className: 'top' }, el('label', {}, check, ` ${i + 1}. ${title}`), stamp), el('p', { className: 'hint', textContent: HINTS[opt][i] }), note);
+    return box;
+  }));
+  $('after').value = data()['after' + opt] || '';
+  buttons($('pick'), ['A', 'B', 'C'].map(o => [o, o]), data().pick, v => { data().pick = v; render(); save() });
+  document.querySelectorAll('[data-k]').forEach(n => n.value = data()[n.dataset.k] || '');
+}
+
+/* xuất đúng cấu trúc prototype-feedback-<MSSV>.md để giữ nguyên các anchor */
+function markdown() {
+  const t = TESTERS[p], d = data();
+  const line = s => (s || '').trim().replace(/\r?\n/g, ' · ') || '…';
+  const tab = s => line(s).replace(/\|/g, '\\|');
+  const pickCells = (o, ids) => tab(ids.map(i => {
+    const c = d[o + i];
+    if (!c || (!c.hit && !c.note.trim())) return '';
+    return `${CELLS[i]}: ${c.note.trim() || 'có'}`;
+  }).filter(Boolean).join('\n'));
+  const row = (title, ids) => `| ${title} | ${['A', 'B', 'C'].map(o => pickCells(o, ids)).join(' | ')} |`;
+  const after = ['A', 'B', 'C'].filter(o => (d['after' + o] || '').trim()).map(o => `- Option ${o}: ${line(d['after' + o])}`);
+  return [
+    `# Prototype Feedback Note — ${t.name} (${t.id})`, '',
+    `- **Người điều phối:** ${t.name} — ${t.id}`,
+    `- **Tester:** ${p} (người đã phỏng vấn ở ngày 17)`,
+    `- **Bối cảnh tester:** ${line(d.ctx)}`,
+    `- **Thứ tự thử:** ${[...t.order].join(' → ')}`,
+    `- **Câu hỏi bối cảnh & câu trả lời:** ${line(d.ans)}`, '',
+    '## Ghi nhận hành vi (Fact-First)', '',
+    '| Tiêu điểm | Option A | Option B | Option C |',
+    '|---|---|---|---|',
+    row('First Action', [0]),
+    row('Hesitation / hiểu sai', [1, 4]),
+    row('Evidence đọc hay bỏ qua', [2, 3]),
+    row('Help Needed (số lần hỏi)', [5]),
+    row('Control & Recovery', [6]), '',
+    `- **Selected Option:** Option ${d.pick || '…'}`,
+    `- **Trade-offs (lý do chọn, chấp nhận hy sinh gì):** ${line(d.trade)}`,
+    `- **Counter-evidence (điều đi ngược kỳ vọng của nhóm):** ${line(d.counter)}`, '',
+    '## Câu trả lời hỏi so sánh',
+    `1. Chọn A, B hay C? Vì sao? — ${line(d.q1)}`,
+    `2. Muốn tự làm khâu nào, giao AI khâu nào? — ${line(d.q2)}`,
+    `3. Điểm nào còn lấn cấn? — ${line(d.q3)}`,
+    ...(after.length ? ['', 'Hỏi nhanh sau từng phương án:', ...after] : []), '',
+    '## 4 tầng tư duy',
+    `1. **OBSERVED** (nguyên văn / thao tác thật): ${line(d.obs)}`,
+    `2. **INTERPRETED** (nhóm suy đoán vì sao): ${line(d.interp)}`,
+    `3. **DECIDED — Next Change** (đề xuất từ phiên này): ${line(d.next)}`,
+    `4. **STILL UNPROVEN:** ${line(d.unproven)}`, ''
+  ].join('\n');
+}
+
+$('after').oninput = e => { data()['after' + opt] = e.target.value; save() };
+document.querySelectorAll('[data-k]').forEach(n => n.oninput = () => { data()[n.dataset.k] = n.value; save() });
+$('tgo').onclick = () => {
+  if (tick) return stopTimer();
+  $('tgo').textContent = 'Dừng giờ';
+  tick = setInterval(() => { sec++; $('timer').textContent = clock() }, 1000);
+};
+$('tzero').onclick = resetTimer;
+$('dl').onclick = () => {
+  const a = el('a', { href: URL.createObjectURL(new Blob([markdown()], { type: 'text/markdown' })), download: `prototype-feedback-${TESTERS[p].id}.md` });
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+$('cp').onclick = () => navigator.clipboard.writeText(markdown())
+  .then(() => $('msg').textContent = 'Đã sao chép.')
+  .catch(() => { $('pv').open = true; $('msg').textContent = 'Không sao chép được, hãy bôi đen phần xem trước.' });
+$('clear').onclick = () => { if (confirm(`Xoá toàn bộ ghi chép của tester ${p}?`)) { delete db[p]; resetTimer(); render(); save() } };
+
+render();
+$('out').textContent = markdown();
+</script>
+</body>
+</html>

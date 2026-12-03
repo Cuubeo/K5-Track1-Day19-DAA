@@ -14,7 +14,11 @@ Mở [prototypes/ba-phuong-an.html](prototypes/ba-phuong-an.html), mỗi option 
 ## 1. Lời mở đầu (đọc nguyên văn)
 > "Mình đang thử vài ý tưởng giúp nhóm khỏi quên việc sau khi họp. Mình test sản phẩm, không test bạn — không có đúng sai.
 > Bạn cứ vừa làm vừa **nói to suy nghĩ**: đang nhìn gì, định bấm gì, thấy lạ chỗ nào.
-> Tình huống: nhóm bạn họp lúc 20:00 Thứ Ba, chốt làm app chia việc nhóm, Chủ nhật demo với mentor. Trong họp nói tới mấy việc: giao diện đăng nhập, API, kiểm thử, slide, lỗi upload ảnh."
+> Trước khi bắt đầu: hãy nhớ lại cuộc họp dự án gần nhất của nhóm bạn mà có nhiều đầu việc phát sinh. Sau đó, việc ai làm gì, hạn khi nào được chốt ra sao?"
+
+*(Chờ tester trả lời, ghi nguyên văn, rồi đọc tiếp.)*
+
+> "Bây giờ bạn là Anh, leader của nhóm gồm Minh, Lan và Huy. Nhóm họp tiến độ lúc 20:00 Thứ Ba, chốt làm app chia việc nhóm, Chủ nhật demo với mentor. Buổi họp khá lâu, bàn nhiều việc, trong đó có việc chưa chốt rõ."
 
 ---
 
