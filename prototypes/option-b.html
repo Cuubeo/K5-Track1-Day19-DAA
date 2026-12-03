@@ -15,22 +15,123 @@
 <section class="stage-room" aria-label="Cuộc họp mô phỏng"><div class="stage-bar"><h2>Họp tiến độ dự án</h2><time id="clock">20:00</time></div><div id="people"></div>
 <div class="stage-actions"><button class="ghost" id="pause">Tạm dừng</button><button class="pri" id="finish">Kết thúc họp &amp; xem biên bản</button></div></section>
 <section class="captions"><h2>AI ghi chép trực tiếp</h2><p id="status" role="status"></p><div id="feed" tabindex="0" aria-label="Lời thoại mô phỏng"></div>
+<div id="suggest" aria-label="Yêu cầu sửa gợi ý"></div>
 <form id="chat"><input required aria-label="Tin nhắn trong họp" placeholder="Nhắn vào cuộc họp…"><button class="ghost">Gửi</button></form></section></div></main>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="fixture.js"></script><script src="common.js"></script><script src="option-b/records.js"></script>
+<script src="fixture.js"></script><script src="common.js"></script><script src="option-b/records.js"></script><script src="option-b/cases.js"></script>
 <script>
 const people=document.querySelector('#people'), feed=document.querySelector('#feed');
 people.innerHTML=FIXTURE.people.map(name=>`<div class="person" data-name="${name}"><span class="avatar" style="--color:${COL[name]}">${name[0]}</span><strong>${name}</strong><small>${name===FIXTURE.leader?'Chủ trì':'Thành viên'}</small></div>`).join('');
 const statusLine=document.querySelector('#status'), pause=document.querySelector('#pause');
-let line=0, characters=0, paused=false, paragraph;
-function addLine(who,at){
-  const bubble=document.createElement('div');bubble.className='utterance';
+let line=0, characters=0, paused=false, paragraph, fixing=false;
+const suggest=document.querySelector('#suggest'), clock=document.querySelector('#clock');
+const draft=initialRecord(currentId).tasks, notes=new Map();
+for(const task of draft){
+  const saved=readRecord(currentId)?.tasks.find(item=>item.id===task.id);
+  if(saved)Object.assign(task,saved);
+}
+const currentRecord=()=>readRecord(currentId)||initialRecord(currentId);
+const heardText=text=>casesOf(currentRecord()).term==='fix'?text:text.replaceAll(misheard.right,misheard.wrong);
+const cards=new Map();
+function paintCard(kind){
+  const box=cards.get(kind), record=currentRecord(), text=CASES[kind].when(record);
+  if(text)box.innerHTML=`${esc(text)}<span class="choices">${caseButtons(kind,record)}</span>`;
+  else if(box.querySelector('button'))box.textContent='Đã xử lý.';
+  box.parentElement.classList.toggle('fixed',!text);
+}
+function addCase(kind){
+  if(cards.has(kind)||!CASES[kind].when(currentRecord()))return;
+  cards.set(kind,addLine('⚠ '+CASES[kind].title,clock.textContent,'ai-warn'));paintCard(kind);
+}
+// Đồng bộ dòng "AI ghi việc" và các thẻ cảnh báo theo biên bản đang lưu.
+function syncRoom(){
+  const record=currentRecord();
+  for(const task of draft){
+    Object.assign(task,taskOf(record,task.id));
+    const note=notes.get(task.id);
+    if(note)note.textContent=noteText(task);
+  }
+  for(const kind of cards.keys())paintCard(kind);
+}
+feed.addEventListener('click',e=>{
+  const button=e.target.closest('[data-case]');
+  if(!button||fixing)return;
+  const kind=button.dataset.case, record=currentRecord(), message=CASES[kind].apply(record,button.dataset.value);
+  record.ok=false;writeRecord(currentId,record);
+  const box=cards.get(kind);box.textContent=message;
+  syncRoom();
+  if(kind==='term')for(const p of feed.querySelectorAll('.utterance:not([class*=ai-]) p'))
+    if(button.dataset.value==='fix')p.textContent=p.textContent.replaceAll(misheard.wrong,misheard.right);
+  toast(message);
+});
+function addLine(who,at,kind=''){
+  const bubble=document.createElement('div');bubble.className='utterance '+kind;
   bubble.innerHTML=`<time>${esc(at)}</time><strong>${esc(who)}</strong><p></p>`;
   feed.append(bubble);return bubble.lastElementChild;
 }
+const scrollDown=()=>feed.scrollTop=feed.scrollHeight;
+function noteText(task){
+  const guess=(key,sug)=>sug&&task[key]===sug?' (AI đoán)':'';
+  return `${task.v} · ${task.p}${guess('p',task.sugP)} · hạn ${task.h}${guess('h',task.sugH)}${isUnclear(task)?' (nghe chưa rõ)':''}`;
+}
+// AI ghi lại việc vừa nghe được; việc nào có kịch bản sửa thì hiện câu gợi ý.
+function addNote(task){
+  const note=addLine('AI ghi việc',clock.textContent,'ai-note');
+  note.textContent=noteText(task);notes.set(task.id,note);
+  if(isUnclear(task))addWarning();
+  const fix=feedbackFixes[task.id];
+  if(!fix)return;
+  if(readFeedback().includes(task.id)&&isFixed(task,task.id)){
+    // Phản hồi đã gửi ở lần trước: dựng lại đoạn trao đổi.
+    markFixed(note);
+    addLine(FIXTURE.leader+' · Chat',clock.textContent).textContent=fix.ask;
+    addLine('AI trả lời',clock.textContent,'ai-reply').textContent=fix.reply;
+    return;
+  }
+  const chip=document.createElement('button');
+  chip.type='button';chip.className='chip-fix';chip.dataset.id=task.id;chip.textContent=fix.ask;
+  suggest.append(chip);
+}
+function addWarning(){
+  const box=addLine('⚠ AI cảnh báo',clock.textContent,'ai-warn');
+  box.innerHTML=`Mình nghe chưa rõ đoạn “${unclear.word}”. Bạn xác nhận giúp hạn của việc này nhé?<span class="choices">${unclearButtons()}</span>`;
+  statusLine.textContent='Có một đoạn AI nghe chưa rõ.';
+}
+feed.addEventListener('click',e=>{
+  const button=e.target.closest('[data-heard]');
+  if(!button)return;
+  const value=button.dataset.heard, task=draft.find(item=>item.id===unclear.taskId);
+  saveHeard(value);Object.assign(task,{h:value,heard:value});
+  syncRoom();markFixed(notes.get(task.id));
+  const box=button.closest('p');
+  box.textContent=`Đã ghi hạn “${value}” theo xác nhận của bạn.`;box.parentElement.classList.add('fixed');
+});
+function markFixed(note){
+  note.parentElement.classList.add('fixed');
+  note.previousElementSibling.textContent='AI ghi việc · đã sửa';
+}
+function applyFix(id,chip){
+  const fix=feedbackFixes[id], task=draft.find(item=>item.id===id);
+  fixing=true;chip.remove();
+  addLine(FIXTURE.leader+' · Chat',clock.textContent).textContent=fix.ask;
+  const reply=addLine('AI trả lời',clock.textContent,'ai-reply');
+  reply.textContent='Đang sửa…';statusLine.textContent='AI đang sửa theo phản hồi…';scrollDown();
+  let shown=0;
+  setTimeout(function type(){
+    shown+=3;reply.textContent=fix.reply.slice(0,shown);scrollDown();
+    if(shown<fix.reply.length)return setTimeout(type,35);
+    saveFeedback(id);syncRoom();markFixed(notes.get(id));
+    fixing=false;
+    statusLine.textContent=paused?'Đã sửa. Mô phỏng đang tạm dừng.':'Đã sửa theo phản hồi của bạn.';
+  },700);
+}
+suggest.onclick=e=>{
+  const chip=e.target.closest('[data-id]');
+  if(chip&&!fixing)applyFix(Number(chip.dataset.id),chip);
+};
 function tick(){
-  if(paused || line>=transcript.length)return;
-  const {who,t,at}=transcript[line];
+  if(paused || fixing || line>=transcript.length)return;
+  const {who,at}=transcript[line], t=heardText(transcript[line].t);
   if(characters===0){
     paragraph=addLine(who,at);
     for(const tile of people.children)tile.classList.toggle('speaking',tile.dataset.name===who);
@@ -42,12 +143,22 @@ function tick(){
   if(follow)feed.scrollTop=feed.scrollHeight;
   if(characters>=t.length){
     characters=0;line++;
+    const task=draft.find(item=>item.quote.at===at);
+    if(task?.id===unclear.taskId)paragraph.innerHTML=markUnclear(t);
+    if(task)addNote(task);
+    if(transcript[line-1].t.includes(misheard.right))addCase('term');
+    if(task?.id===2)addCase('due');
+    if(task?.id===3)addCase('order');
+    if(task?.id===5)addCase('nudge');
+    if(transcript[line-1]===changeLine)addCase('change');
+    if(follow)scrollDown();
     if(line===transcript.length){
       statusLine.textContent='Đã ghi xong cuộc họp mẫu.';pause.disabled=true;
       people.querySelector('.speaking')?.classList.remove('speaking');
     }
   }
 }
+addCase('carry');
 const timer=setInterval(tick,95);tick();
 pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Tiếp tục':'Tạm dừng';statusLine.textContent=paused?'Đã tạm dừng mô phỏng.':transcript[line].who+' đang nói · AI đang gõ…'};
 document.querySelector('#finish').onclick=()=>{

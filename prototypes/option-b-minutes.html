@@ -14,12 +14,14 @@
 <div class="b-grid b-archive"><aside class="archive-list"><h2>Các cuộc họp</h2><p>Mới nhất ở trên</p><div id="records"></div></aside>
 <article id="stage" aria-label="Chi tiết biên bản"></article></div></main>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="fixture.js"></script><script src="common.js"></script><script src="option-b/records.js"></script>
+<script src="fixture.js"></script><script src="common.js"></script><script src="option-b/records.js"></script><script src="option-b/cases.js"></script>
 <script>
 const v1=document.getElementById('stage'), list=document.getElementById('records');
 const emptyTask=()=>({v:'',p:'',h:''});
 const states=new Map();
-const ids=Object.keys(meetings).filter(id=>id!==currentId || readRecord(id)).sort().reverse();
+let ids;
+const loadIds=()=>ids=Object.keys(meetings).filter(id=>id!==currentId || readRecord(id)).sort().reverse();
+loadIds();
 let selected=new URLSearchParams(location.search).get('id');
 if(!ids.includes(selected))selected=ids[0];
 let s1;
@@ -28,8 +30,8 @@ function stateFor(id){
   return states.get(id);
 }
 function persist(){
-  const {tasks,decisions,manual,ok}=s1;
-  writeRecord(selected,{tasks,decisions,manual,ok});
+  const {tasks,decisions,manual,ok,cases}=s1;
+  writeRecord(selected,{tasks,decisions,manual,ok,cases});
 }
 function render(){
   s1=stateFor(selected);
@@ -39,22 +41,59 @@ function render(){
 }
 list.onclick=e=>{
   const button=e.target.closest('[data-id]');
-  if(button){selected=button.dataset.id;history.replaceState(null,'','?id='+selected);render();v1.firstElementChild.classList.add('enter')}
+  if(button && !typing){selected=button.dataset.id;history.replaceState(null,'','?id='+selected);render();v1.firstElementChild.classList.add('enter')}
 };
 const fields = {v:'Việc', p:'Người', h:'Hạn'};
 function remember(){
-  const {tasks, decisions, manual, edit} = s1;
-  s1.history.push({tasks:tasks.map(task=>({...task})), decisions, manual, edit});
+  const {tasks, decisions, manual, edit, cases} = s1;
+  s1.history.push({tasks:tasks.map(task=>({...task})), decisions, manual, edit, cases:{...cases}});
 }
 function taskRow(task, index){
-  const mark=(key,sug)=>!s1.ok && sug && task[key]===sug ? `<mark class="guess" title="AI đoán, cần xác nhận">${esc(task[key])}</mark>` : esc(task[key]);
+  const confirmed={p:task.accepted||task.ack,h:task.due||task.order||task.ack};
+  const live=selected===currentId && !s1.ok && !s1.edit && !s1.manual;
+  const mark=(key,sug)=>!s1.ok && sug && task[key]===sug && !confirmed[key] ? `<mark class="guess" title="AI đoán, cần xác nhận">${esc(task[key])}</mark>` : esc(task[key]);
   const values = s1.edit
     ? Object.entries(fields).map(([key,label])=>`<label>${label}<input data-row="${index}" data-field="${key}" value="${esc(task[key])}" required></label>`).join('')
     : `<b>${esc(task.v)}</b><span>${mark('p',task.sugP)}</span><span>${mark('h',task.sugH)}</span>`;
   const quote = task.quote;
+  const fixed=selected===currentId && !s1.edit && feedbackFixes[task.id] && readFeedback().includes(task.id) && isFixed(task,task.id);
+  const doubt=selected===currentId && !s1.ok && !s1.edit && isUnclear(task);
   return `<div class="task-row">${values}
-    ${quote && !s1.edit ? `<details><summary>Câu gốc</summary><p>${esc(quote.who)} nói lúc ${esc(quote.at)}: “${esc(quote.t)}”</p></details>` : ''}
+    ${task.moved?`<p class="fix-mark">Đổi người: Lan (${esc(task.quote.at)}) → Huy (${changeLine.at}).</p>`:''}
+    ${task.rejected&&task.p==='Chưa phân công'?`<p class="warn">⚠ ${esc(task.rejected)} phản hồi: “Không phải việc của mình”. Cần giao lại.</p>`:''}
+    ${live?taskCases(task,s1):''}
+    ${doubt?`<div class="warn" role="note">⚠ AI nghe chưa rõ đoạn “${unclear.word}” trong câu của ${esc(task.quote.who)}.<div class="choices">${unclearButtons()}</div></div>`:''}
+    ${task.heard!==undefined && task.h===task.heard?`<p class="fix-mark">Bạn đã xác nhận đoạn nghe chưa rõ: hạn “${esc(task.heard)}”.</p>`:''}
+    ${fixed?`<p class="fix-mark">Đã sửa theo phản hồi: “${esc(feedbackFixes[task.id].ask)}”</p>`:''}
+    ${quote && !s1.edit ? `<details><summary>Câu gốc</summary><p>${esc(quote.who)} nói lúc ${esc(quote.at)}: “${selected===currentId&&task.id===unclear.taskId?markUnclear(quote.t):esc(quote.t)}”</p>${task.id===2&&selected===currentId?`<p>${changeLine.who} nói lúc ${changeLine.at}: “${esc(changeLine.t)}”</p>`:''}</details>` : ''}
     ${s1.edit ? `<button type="button" class="ghost" data-a="delete" data-row="${index}">Xoá dòng</button>` : ''}</div>`;
+}
+// Các câu yêu cầu sửa còn dùng được cho biên bản đang mở.
+function feedbackBox(){
+  if(selected!==currentId || s1.ok || s1.edit || s1.manual)return '';
+  const open=s1.tasks.filter(task=>feedbackFixes[task.id] && !isFixed(task,task.id));
+  if(!open.length)return '';
+  return `<section class="feedback"><h3>Nhắn AI sửa biên bản</h3>
+    <div id="suggest">${open.map(task=>`<button type="button" class="chip-fix" data-fix="${task.id}">${esc(feedbackFixes[task.id].ask)}</button>`).join('')}</div>
+    <p id="reply" role="status"></p></section>`;
+}
+let typing;
+function sendFeedback(fixId){
+  if(typing)return;
+  const id=selected, state=s1, fix=feedbackFixes[fixId], reply=document.getElementById('reply');
+  v1.querySelectorAll('button').forEach(button=>button.disabled=true);
+  reply.textContent='AI đang sửa…';
+  let shown=0;
+  typing=setTimeout(function type(){
+    shown+=3;reply.textContent=fix.reply.slice(0,shown);
+    if(shown<fix.reply.length){typing=setTimeout(type,35);return}
+    typing=setTimeout(()=>{
+      typing=0;
+      selected=id;s1=state;remember();
+      applyChange(state,fixId);logFeedback(fixId);persist();render();
+      toast('AI đã sửa biên bản theo phản hồi');
+    },500);
+  },600);
 }
 function card(){
   const leader = esc(FIXTURE.leader);
@@ -63,14 +102,20 @@ function card(){
     : `AI soạn bản nháp. Người và hạn là đề xuất, cần leader ${leader} xác nhận.`;
   const decisions = s1.edit ? `<textarea id="decisions" aria-label="Quyết định, mỗi dòng một ý">${esc(s1.decisions)}</textarea>`
     : `<ul>${s1.decisions.split('\n').filter(Boolean).map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`;
-  const hasGuess = !s1.ok && !s1.edit && s1.tasks.some(t=>(t.sugP&&t.p===t.sugP)||(t.sugH&&t.h===t.sugH));
+  const hasGuess = !s1.ok && !s1.edit && s1.tasks.some(t=>(t.sugP&&t.p===t.sugP&&!t.accepted&&!t.ack)||(t.sugH&&t.h===t.sugH&&!t.due&&!t.order&&!t.ack));
+  const current = selected===currentId, live = current && !s1.ok && !s1.edit && !s1.manual;
+  const open = current && !s1.ok && !s1.edit ? openItems(s1) : [];
   return `<div class="paper"><h2>${esc(meetings[selected].title)}</h2>
     <p class="state ${s1.ok?'done':''}">${status}</p>
     <dl class="facts"><dt>Thời gian</dt><dd>${meetings[selected].date}, ${meetings[selected].hours}</dd>
     <dt>Tham dự</dt><dd>${meetings[selected].people.join(', ')}</dd><dt>Chủ trì</dt><dd>${leader}</dd></dl>
-    <h3>Nội dung cuộc họp</h3><p>${selected===currentId?'Nhóm bàn về đề tài, lịch demo, phần đăng nhập, API, kiểm thử, slide và lỗi tải ảnh.':'Nhóm xác định mục tiêu khảo sát và phân công chuẩn bị câu hỏi.'}</p><h3>Quyết định</h3>${decisions}
+    <h3>Nội dung cuộc họp</h3><p>${selected===currentId?'Nhóm bàn về đề tài, lịch demo, phần đăng nhập, API, kiểm thử, slide và lỗi tải ảnh.':'Nhóm xác định mục tiêu khảo sát và phân công chuẩn bị câu hỏi.'}</p>${live?caseBox('carry',s1):''}<h3>Quyết định</h3>${decisions}${live?caseBox('term',s1):''}
     <h3>Việc cần làm</h3>${hasGuess?'<p class="legend">Chữ gạch chân vàng là phần AI đoán. Mở “Câu gốc” để đối chiếu trước khi duyệt.</p>':''}
     ${s1.edit?'':'<div class="ledger-head"><span>Việc</span><span>Người</span><span>Hạn</span></div>'}${s1.tasks.map(taskRow).join('')}
+    ${feedbackBox()}
+    ${s1.ok && current?deliveryBox(s1):''}
+    ${open.length?`<div class="warn${s1.asking?' ask':''}"><b>⚠ Còn ${open.length} điểm chưa rõ trước khi duyệt.</b>${s1.asking
+      ?`<ul>${open.map(item=>`<li>${esc(item)}</li>`).join('')}</ul><div class="choices"><button type="button" class="pri" data-a="force">Vẫn duyệt</button><button type="button" class="ghost" data-a="back">Quay lại rà</button></div>`:''}</div>`:''}
     ${s1.ok ? '<button class="ghost" data-a="reopen">Mở lại để sửa</button>' : `<div class="btns">
       ${s1.edit ? '<button class="ghost" data-a="add">Thêm việc</button>' : ''}
       <button class="ghost" data-a="edit">${s1.edit?'Lưu bản nháp':'Sửa biên bản'}</button>
@@ -82,11 +127,27 @@ function card(){
 
 v1.addEventListener('input',e=>{
   if(e.target.id==='decisions') s1.decisions=e.target.value;
-  if(e.target.dataset.field) s1.tasks[Number(e.target.dataset.row)][e.target.dataset.field]=e.target.value;
+  if(e.target.dataset.field){const task=s1.tasks[Number(e.target.dataset.row)];task[e.target.dataset.field]=e.target.value;delete task.ack}
 });
 v1.addEventListener('click',e=>{
+  const action=e.target.closest('[data-case],[data-reply]');
+  if(action){
+    if(typing)return;
+    remember();s1.asking=false;
+    if(action.dataset.case)toast(CASES[action.dataset.case].apply(s1,action.dataset.value));
+    else{applyReply(s1,Number(action.dataset.row),action.dataset.reply);toast(action.dataset.reply==='ack'?'Đã ghi nhận việc':'Biên bản quay lại chờ duyệt')}
+    persist();render();return;
+  }
+  const chip=e.target.closest('[data-fix]');
+  if(chip){sendFeedback(Number(chip.dataset.fix));return}
+  const heard=e.target.closest('[data-heard]');
+  if(heard){
+    if(typing)return;
+    remember();applyHeard(s1,heard.dataset.heard);persist();render();toast('Đã ghi theo xác nhận của bạn');return;
+  }
   const button=e.target.closest('[data-a]');
-  if(!button || (s1.ok && button.dataset.a!=='reopen')) return;
+  if(!button || typing || (s1.ok && button.dataset.a!=='reopen')) return;
+  const asked=s1.asking;s1.asking=false;
   switch(button.dataset.a){
     case 'reopen':
       s1.ok=false;persist();remember();s1.edit=true;break;
@@ -111,15 +172,29 @@ v1.addEventListener('click',e=>{
       Object.assign(s1,s1.history.pop());break;
     case 'ok':
       if(s1.edit || !s1.tasks.length)return;
+      if(selected===currentId && !asked && openItems(s1).length){s1.asking=true;break}
       s1.ok=true;s1.history=[];break;
+    case 'force':
+      s1.ok=true;s1.history=[];break;
+    case 'back':
+      break;
   }
   if(!s1.edit)persist();
   render();
+  if(s1.asking) v1.querySelector('.warn.ask')?.scrollIntoView({block:'nearest'});
   if(button.dataset.a==='manual') document.getElementById('decisions').focus();
   if(button.dataset.a==='add') Array.from(v1.querySelectorAll('[data-field="v"]')).at(-1)?.focus();
 });
 
 document.querySelector('#reset').onclick=()=>{resetRecords();location.href='option-b.html'};
+// Phản hồi gửi từ tab phòng họp thì biên bản đang mở cập nhật theo.
+addEventListener('storage',()=>{
+  if(typing || s1.edit)return;
+  states.clear();loadIds();
+  if(!ids.includes(selected))selected=ids[0];
+  render();
+});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 render();
 </script><script src="embed.js"></script>
 </body></html>

@@ -49,6 +49,39 @@ a{color:var(--blue)}
 #chat{display:flex;gap:8px;margin-top:12px}
 #chat input{flex:1;font:inherit;padding:9px 12px;border:1px solid #aabaca;border-radius:10px;background:#fff;color:var(--ink)}
 
+/* AI ghi việc, trả lời phản hồi và các câu yêu cầu sửa viết sẵn */
+.ai-note p{padding:6px 10px;border-radius:8px;background:var(--guess-bg);color:#7c3f06}
+.ai-note.fixed p{background:var(--done-bg);color:#0f5a2c}
+.ai-reply strong{color:var(--blue)}
+#suggest{display:grid;gap:6px;margin-top:12px}
+#suggest:empty{display:none}
+.chip-fix{text-align:left;font:inherit;font-size:.9rem;color:var(--blue);background:#eef3ff;border:1px dashed var(--blue);border-radius:10px;padding:8px 12px}
+.chip-fix:hover{background:#dbe6ff}
+
+.task-row .fix-mark{grid-column:1/-1;margin:2px 0;font-size:.85rem;color:var(--done)}
+.feedback #suggest{margin-top:0}
+.feedback #reply{margin:8px 0 0;color:var(--blue)}
+.feedback #reply:empty{display:none}
+
+/* đoạn AI nghe chưa rõ */
+.unheard{text-decoration:underline wavy #dc2626;text-underline-offset:4px;background:#fee2e2;border-radius:3px}
+.ai-warn strong{color:#b91c1c}
+.ai-warn p{padding:8px 10px;border-radius:8px;background:#fef2f2;color:#7f1d1d}
+.ai-warn.fixed p{background:var(--done-bg);color:#0f5a2c}
+.ai-warn.fixed strong{color:var(--done)}
+.warn{grid-column:1/-1;margin:6px 0;padding:8px 12px;border-radius:10px;background:#fef2f2;color:#7f1d1d;font-size:.9rem}
+.choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* các tình huống demo */
+.warn ul{margin:8px 0 0}
+.warn .pri,.warn .ghost{padding:7px 14px}
+.warn .choices .chip-fix{background:#fff}
+.delivery ul{list-style:none;padding:0}
+.delivery li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.delivery .choices{margin:0}
+.delivery .ack{color:var(--done);font-weight:600}
+.delivery .muted{color:var(--mut)}
+
 /* ===== Quản lý biên bản ===== */
 .archive-list{background:transparent}
 .archive-list h2{font-size:1.05rem;margin:0 0 4px}
