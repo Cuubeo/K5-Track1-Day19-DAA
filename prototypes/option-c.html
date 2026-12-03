@@ -40,6 +40,27 @@
       align-items: start
     }
 
+    /* cho chữ xuống dòng để cột nút không bị cắt; màn hẹp thì cuộn ngang */
+    .c-grid .tbox {
+      overflow-x: auto
+    }
+
+    .c-grid th,
+    .c-grid td {
+      white-space: normal;
+      padding: 8px 7px
+    }
+
+    .c-grid td .chip,
+    .c-grid td .mini,
+    .c-grid td .qbtn {
+      white-space: nowrap
+    }
+
+    .c-grid td .mini {
+      margin: 2px 0
+    }
+
     .c-row-off td {
       color: #9ca3af;
       text-decoration: line-through
