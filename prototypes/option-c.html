@@ -411,7 +411,9 @@
    Act: việc 1, 4 (đã chốt trong họp). Ask thành viên: việc 2 (AI đoán hạn).
    Don't Act: việc 3 (chưa ai nhận), việc 5 (mơ hồ) → chuyển leader ở mục "Cần bạn quyết".
    Phản hồi của thành viên là giả lập (Wizard of Oz bằng code):
-     - Minh, Huy tự Nhận sau vài giây; Lan chưa phản hồi cho tới khi leader bấm Nhắc.
+     - Minh, Huy tự Nhận sau vài giây; Lan chưa phản hồi cho tới khi leader bấm Nhắc (hoặc nhắn @Lan).
+     - Tester có thể đóng vai thành viên để tự trả lời: đang đóng vai ai / đang mở tin của ai
+       thì phản hồi tự động của người đó tạm chờ.
      - Giao việc 5 cho Minh → Minh từ chối (để test đường phục hồi).
    3 màn: (1) họp vừa kết thúc → (2) bảng việc của leader → (3) đã gửi tóm tắt vào nhóm chat.
 -->
@@ -440,7 +442,7 @@
         return {
           ...t,
           who: clear || guessH ? t.p : '', when: clear ? t.h : guessH ? t.sugH : '',
-          guessH, state: clear || guessH ? 'sent' : 'exc', note: '', reminded: false, tk: 0
+          guessH, state: clear || guessH ? 'sent' : 'exc', note: '', reminded: false, tk: ++tok
         };
       });
       const initMsgs = [
@@ -463,20 +465,57 @@
     }
     function showTyping(who, fn) {
       s.typing = who + ' đang nhập...';
-      render();
+      refresh();
       later(() => {
         s.typing = null;
         fn();
-        render();
+        refresh();
       }, 700);
     }
     const snap = () => hist.push(JSON.stringify(s));
-    function undo() { if (!hist.length) return; s = JSON.parse(hist.pop()); toast('Đã hoàn tác'); render() }
+    function undo() { if (!hist.length) return; s = JSON.parse(hist.pop()); s.typing = null; s.t.forEach(arm); toast('Đã hoàn tác'); render() }
 
     /* gửi việc cho thành viên — giữ trạng thái chờ để người dùng tự tương tác */
     function send(x) {
-      x.state = 'sent'; x.tk = ++tok;
+      x.state = 'sent'; x.tk = ++tok; x.reminded = false;
       if (x.who === FIXTURE.leader) { x.state = 'ok'; return }
+      arm(x);
+    }
+
+    /* phản hồi tự động của thành viên; người dùng đóng vai thì được ưu tiên */
+    const silent = x => x.id === 2 && x.who === 'Lan' && !x.reminded;
+    function arm(x) {
+      if (x.state !== 'sent' || silent(x)) return;
+      const id = x.id, tk = x.tk;
+      const fire = () => {
+        const t = s.t.find(v => v.id === id);
+        if (!t || t.tk !== tk || t.state !== 'sent' || silent(t)) return; /* đã trả lời, thu hồi hoặc giao lại */
+        if (s.as === t.who || s.preview === id) return later(fire, 3000);
+        autoReply(t);
+      };
+      later(fire, { Minh: 5000, Huy: 8000 }[x.who] || 4000);
+    }
+    function autoReply(x) {
+      const who = x.who;
+      x.tk = ++tok;
+      if (x.id === 5 && who === 'Minh') {
+        x.state = 'exc'; x.note = `${who} từ chối: đang kẹt phần đăng nhập.`; x.who = ''; x.when = '';
+        addMsg('mem', who, `Mình xin từ chối việc “${x.v}” nhé, mình đang kẹt phần đăng nhập.`);
+        toast(who + ' đã từ chối "' + x.v + '"');
+      } else {
+        x.state = 'ok';
+        addMsg('mem', who, `Mình nhận việc “${x.v}” (hạn ${x.when}) nhé!`);
+        toast(who + ' đã nhận "' + x.v + '"');
+      }
+      refresh();
+    }
+    /* vẽ lại mà không làm mất chữ đang gõ và lựa chọn đang chọn dở */
+    function refresh() {
+      const keep = [...stage.querySelectorAll('select[id], input[id]')].map(el => [el.id, el.value]);
+      const focus = document.activeElement && document.activeElement.id;
+      render();
+      keep.forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v });
+      if (focus) { const el = document.getElementById(focus); if (el) el.focus() }
     }
 
     /* giả lập phản hồi khi người dùng nhắn tin trong nhóm chat */
@@ -495,8 +534,8 @@
           addMsg('mem', FIXTURE.leader + ' (Leader)', `Ok ${s.as}, mình đã nắm thông tin nhé!`);
         } else if (q.includes('lan')) {
           const lanTask = s.t.find(x => x.id === 2);
-          if (lanTask && lanTask.state === 'sent') {
-            lanTask.reminded = true;
+          if (lanTask && lanTask.state === 'sent' && lanTask.who === 'Lan') {
+            if (!lanTask.reminded) { lanTask.reminded = true; arm(lanTask) }
             addMsg('mem', 'Lan', 'Ơi mình đây! Để mình vào thẻ việc bấm xác nhận ngay nhé.');
           } else {
             addMsg('mem', 'Lan', 'Mình nắm được rồi nha, cảm ơn bạn!');
@@ -519,7 +558,7 @@
 
     function chip(x) {
       if (x.state === 'ok') return `<span class="chip g">${ic('check')} ${esc(x.who)} đã nhận</span>`;
-      if (x.state === 'sent') return `<span class="chip bl">Chờ ${esc(x.who)} xác nhận</span>` + (x.reminded && x.id === 2 ? '' : x.id === 2 ? `<span class="flag">Chưa phản hồi</span>` : '');
+      if (x.state === 'sent') return `<span class="chip bl">Chờ ${esc(x.who)} xác nhận</span>` + (silent(x) ? `<span class="flag">Chưa phản hồi</span>` : '');
       if (x.state === 'off') return `<span class="chip n">Đã bỏ</span>`;
       return `<span class="chip a">Cần bạn quyết</span>`;
     }
@@ -527,7 +566,7 @@
       if (x.state === 'off') return '';
       if (x.state === 'exc') return '<span class="hint" style="color:#9a3412;font-size:12.5px">→ xem bên phải</span>';
       let b = `<button class="mini" data-a="pv" data-i="${x.id}">Xem tin gửi</button> <button class="mini" data-a="recall" data-i="${x.id}">Thu hồi</button>`;
-      if (x.state === 'sent' && x.id === 2 && !x.reminded) b = `<button class="mini b" data-a="nudge" data-i="${x.id}">${ic('bell')} Nhắc</button> ` + b;
+      if (x.state === 'sent' && silent(x)) b = `<button class="mini b" data-a="nudge" data-i="${x.id}">${ic('bell')} Nhắc</button> ` + b;
       return b;
     }
     function table() {
@@ -672,7 +711,7 @@
         showTyping('Minh', () => addMsg('mem', 'Minh', 'Ok trợ lý, mình đang hoàn thiện nốt để kịp hạn!'));
         return;
       }
-      if (a === 'open') { s.screen = 2; return render() }
+      if (a === 'open') { s.screen = 2; s.t.forEach(arm); return render() }
       if (a === 'q') { s.open[x.id] = !s.open[x.id]; return render() }
       if (a === 'pv') { s.preview = x.id; return render() }
       if (a === 'close') { if (el.classList.contains('modal') && e.target !== el) return; s.preview = null; return render() }
@@ -704,7 +743,7 @@
         addMsg('me', who, `Mình xin từ chối việc “${x.v}” nhé, hiện chưa sắp xếp kịp.`);
         toast(who + ' đã từ chối "' + x.v + '"');
       }
-      if (a === 'nudge') { x.reminded = true; addMsg('bot', 'Trợ lý họp', `@${x.who} ơi, bạn xác nhận giúp mình việc “${x.v}” (hạn ${x.when}) nhé!`); toast('Đã nhắc ' + x.who) }
+      if (a === 'nudge') { x.reminded = true; arm(x); addMsg('bot', 'Trợ lý họp', `@${x.who} ơi, bạn xác nhận giúp mình việc “${x.v}” (hạn ${x.when}) nhé!`); toast('Đã nhắc ' + x.who) }
       if (a === 'recall') { x.tk = -1; addMsg('bot', 'Trợ lý họp', `Đã thu hồi việc “${x.v}” trước đó giao cho ${x.who}.`); x.note = 'Đã thu hồi việc giao cho ' + x.who + '.'; x.state = 'exc'; x.who = ''; x.when = ''; x.guessH = false; toast('Đã thu hồi, người nhận được báo huỷ') }
       if (a === 'drop') { x.state = 'off'; toast('Đã bỏ "' + x.v + '"') }
       if (a === 'assign') {
