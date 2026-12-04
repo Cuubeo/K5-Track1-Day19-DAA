@@ -6,4 +6,3 @@
 | Bùi Anh Dũng | 2A202603687 | B | P2 |
 | Bùi Phước Anh | 2A202604102 | C (kiêm repo) | P3 |
 
-> Phân vai option là gợi ý theo vai ngày 17. Nhóm chốt lại ở đầu buổi lab.

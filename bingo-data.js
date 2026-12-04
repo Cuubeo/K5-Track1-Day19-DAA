@@ -3,17 +3,16 @@
    Người A → P1, người B → P2, người C → P3. */
 window.BINGO_SEED = {
   "P1": {
+    "ctx": "Người đã phỏng vấn ở ngày 17; khi thử đóng vai leader \"Anh\" của nhóm gồm Minh, Lan, Huy (họp 20:00 Thứ Ba, làm app chia việc nhóm, Chủ nhật demo với mentor, còn việc chưa chốt rõ)",
+    "ans": "Hỏi: \"Hãy nhớ lại cuộc họp dự án gần nhất của nhóm bạn mà có nhiều đầu việc phát sinh. Sau đó, việc ai làm gì, hạn khi nào được chốt ra sao?\" · Trả lời: không ghi nhận",
+    "q2": "Muốn AI ghi biên bản họp, gợi ý phân việc và nhắc trước ngày deadline.",
     "A0": {
       "hit": true,
       "note": "Vào mục phương án trước, xem giao diện và các chức năng đang có của A"
     },
-    "A4": {
-      "hit": true,
-      "note": "Tưởng A chốt việc sau họp: \"Thì nếu vậy thì là chốt sau cuộc họp mà phải không?\""
-    },
     "A5": {
       "hit": true,
-      "note": "3 lần hỏi: \"Kết nối API muốn đổi người nhận thì đổi như thế nào?\" · \"Thời hạn sẽ cố định hay thời hạn cuối luôn cố định như vậy?\" · \"Chốt sau cuộc họp phải không?\" (người điều phối có giải thích)"
+      "note": "3 lần hỏi: \"Kết nối API muốn đổi người nhận thì đổi như thế nào?\" · \"Thời hạn sẽ cố định hay thời hạn cuối luôn cố định như vậy?\" · \"Chốt sau cuộc họp phải không?\" (hỏi để xác nhận: chốt sau khi bàn xong, trước khi bấm kết thúc họp) (người điều phối có giải thích)"
     },
     "A6": {
       "hit": true,
@@ -43,13 +42,16 @@ window.BINGO_SEED = {
     "q1": "Thích tính năng của C nhất; phần giao diện thích B nhất; cảm giác A \"làm tay hơi nhiều\".",
     "trade": "Chọn C vì AI làm nhiều việc hơn, chấp nhận phần Trạng thái của C khó nhìn; không chọn A vì phải làm tay nhiều.",
     "q3": "Trạng thái ở C khó nhìn, chưa hiểu ngay nghĩa là gì.",
-    "counter": "Tester hiểu A là chốt sau họp, trong khi cơ chế của A là chốt ngay trong họp. Người thích giao diện B nhưng chọn C vì tính năng.",
+    "counter": "Người thích giao diện B nhưng chọn C vì tính năng.",
     "obs": "A: hỏi \"Kết nối API muốn đổi người nhận thì đổi như thế nào?\", \"chốt sau cuộc họp phải không?\" · C: click \"Cần bạn quyết\" đầu tiên, hỏi \"Trạng thái này là như thế nào\", \"hơi khó nhìn\" · Kết luận: thích tính năng C, giao diện B, A làm tay nhiều.",
-    "interp": "Panel chốt việc của A chưa cho thấy rõ là phải chốt trong lúc họp và cách đổi người nhận. Ở C, cột Trạng thái dùng nhãn chưa tự giải thích được.",
-    "next": "A: ghi rõ \"chốt trước khi kết thúc họp\" trên panel và làm ô người nhận trông như sửa được. C: đổi nhãn Trạng thái cho dễ hiểu hơn.",
+    "interp": "Panel chốt việc của A chưa cho thấy rõ cách đổi người nhận. Ở C, cột Trạng thái dùng nhãn chưa tự giải thích được.",
+    "next": "A: làm ô người nhận trông như sửa được. C: đổi nhãn Trạng thái cho dễ hiểu hơn.",
     "unproven": "Tester chọn C vì cơ chế AI tự giao hay chỉ vì A tốn công? Phiên có giải thích hộ nên chưa rõ A có tự hiểu được không."
   },
   "P2": {
+    "ctx": "Người đã phỏng vấn ở ngày 17; khi thử đóng vai leader \"Anh\" của nhóm gồm Minh, Lan, Huy (họp 20:00 Thứ Ba, làm app chia việc nhóm, Chủ nhật demo với mentor, còn việc chưa chốt rõ)",
+    "ans": "Hỏi: \"Hãy nhớ lại cuộc họp dự án gần nhất của nhóm bạn mà có nhiều đầu việc phát sinh. Sau đó, việc ai làm gì, hạn khi nào được chốt ra sao?\" · Trả lời: không ghi nhận",
+    "q2": "Muốn AI giao việc để chốt luôn ngay trước khi kết thúc họp.",
     "B0": {
       "hit": true,
       "note": "Click phương án B đầu tiên, xem các tính năng với gương mặt hào hứng, cười: \"À là nó sẽ tự phân việc cho mình luôn đúng không, à rồi, ok\""
@@ -81,6 +83,9 @@ window.BINGO_SEED = {
     "unproven": "\"Vắn tắt\" là do thiếu thông tin hay do cách trình bày? C được test quá nhanh nên chưa đủ dữ liệu về C."
   },
   "P3": {
+    "ctx": "Người đã phỏng vấn ở ngày 17; khi thử đóng vai leader \"Anh\" của nhóm gồm Minh, Lan, Huy (họp 20:00 Thứ Ba, làm app chia việc nhóm, Chủ nhật demo với mentor, còn việc chưa chốt rõ)",
+    "ans": "Hỏi: \"Hãy nhớ lại cuộc họp dự án gần nhất của nhóm bạn mà có nhiều đầu việc phát sinh. Sau đó, việc ai làm gì, hạn khi nào được chốt ra sao?\" · Trả lời: không ghi nhận",
+    "q2": "Muốn AI ghi biên bản họp và gợi ý phân việc, sau đó tự kiểm tra lại.",
     "A0": {
       "hit": true,
       "note": "Click phương án A đầu tiên, check bảng chốt việc trước khi lưu, xem chức năng cuộn ngang"

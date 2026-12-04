@@ -1,7 +1,5 @@
 # Three Option Design Sheet — Nhóm DAA
 
-> Các đoạn ghi **(nháp)** là gợi ý, nhóm chốt ở Chặng 2–3.
-
 ## Chặng 1 — Hypothesis Problem
 
 Xem [README mục 2](README.md#2-hypothesis-problem).
@@ -62,6 +60,8 @@ Xem [README mục 2](README.md#2-hypothesis-problem).
 | 3. Evidence & Uncertainty | Bấm vào việc → hiện câu gốc trong transcript; nhãn "Chưa có người nhận" / "Thiếu hạn" | Mỗi dòng có "câu gốc"; đề xuất đoán thì gắn nhãn "AI đoán – cần xác nhận" (việc 2, 3, 5) | Thẻ gửi thành viên kèm câu gốc; bảng của leader có trạng thái Nhận / Từ chối / Chưa phản hồi / AI không chắc |
 | 4. Control & Recovery | Chọn người/hạn bằng dropdown, xoá việc; cảnh báo khi kết thúc họp còn việc chưa chốt ("Quay lại chốt" / "Vẫn kết thúc") | Sửa từng ô, xoá dòng, Hoàn tác, nút "Bỏ nháp, tự viết" | Thu hồi việc đã gửi, gán lại người, Hoàn tác lời nhắc, tắt nhắc tự động |
 
+> **Bản đã đem test:** Option A chưa có dòng Expectation, chưa bấm xem được câu gốc và chưa xoá được việc. Ba mục này trong bảng trên là thiết kế dự kiến.
+
 **Cost of failure:**
 - A: nếu AI bỏ sót một đầu việc → nhóm không thấy để chốt. Dễ phát hiện nếu ai đó nhớ ra, khó nếu là việc phát sinh lan man.
 - B: đề xuất sai người/hạn → leader có thể bấm Xác nhận mà không đọc kỹ (rủi ro giống workaround của P2).
@@ -93,6 +93,8 @@ Xem [README mục 2](README.md#2-hypothesis-problem).
 - **Lưu ý cho người điều phối:** phản hồi tự động của một thành viên tạm chờ khi P3 đang đóng vai người đó hoặc đang mở "Xem tin gửi" của họ.
 
 - [ ] **Gate 4 — Test-ready:** người lạ tự mở link, làm xong cùng nhiệm vụ qua A/B/C và quay về đầu mà không cần ai giải thích.
+
+> **Chưa đạt trọn Gate 4:** ở buổi test, người điều phối có giải thích bối cảnh và giới thiệu sơ bộ từng prototype, không cầm tay chỉ việc. Vì vậy chưa kiểm chứng được người lạ có tự hiểu mà không cần giới thiệu hay không.
 
 ---
 

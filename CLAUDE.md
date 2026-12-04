@@ -57,6 +57,9 @@ These files are graded work products. They cross-link heavily, so update links a
 
 ### Phần việc đang mở
 
-- Repo còn các thay đổi chưa commit ở thời điểm bàn giao, gồm cả trang quản lý và các file CSS/JS mới của B. Dùng `git status --short` để xem trạng thái mới nhất.
-- Bổ sung URL bản chạy cho P2 và kiểm tra quyền xem. Sau đó điều phối P2 theo thứ tự **B → C → A**, ghi thao tác, lựa chọn và đánh đổi vào phiếu cá nhân. [Danh sách link](prototype-link.md) · [Phiếu P2](prototype-feedback-2A202603687.md)
-- Sau buổi thử, cập nhật phiên 2 trong README và cột Feedback 2. Cả nhóm đối chiếu ba phiên để chọn một thay đổi tiếp theo và ghi điều còn chưa được kiểm chứng. [README nhóm](README.md) · [Bản tổng hợp](group-feedback-synthesis.md)
+Cập nhật 04/12/2026:
+
+- Link GitHub Pages của A, B, C đã chạy. Ba phiên thử đã ghi vào phiếu cá nhân, README và bản tổng hợp; Next Change và Still Unproven đã chốt. [Danh sách link](prototype-link.md) · [Bản tổng hợp](group-feedback-synthesis.md)
+- Gate 4 để trống có chủ ý: người điều phối có giới thiệu prototype trước khi tester thao tác. [Design sheet](three-option-design-sheet.md)
+- Option A đem test chưa có dòng Expectation, xem câu gốc và xoá việc. Giữ ghi chú này nếu bổ sung sau.
+- Dùng `git status --short` để xem thay đổi chưa commit.

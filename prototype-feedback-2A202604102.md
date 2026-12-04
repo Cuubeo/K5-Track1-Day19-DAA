@@ -2,19 +2,19 @@
 
 - **Người điều phối:** Bùi Phước Anh — 2A202604102
 - **Tester:** P3 (người đã phỏng vấn ở ngày 17)
-- **Bối cảnh tester:** …
+- **Bối cảnh tester:** Người đã phỏng vấn ở ngày 17; khi thử đóng vai leader "Anh" của nhóm gồm Minh, Lan, Huy (họp 20:00 Thứ Ba, làm app chia việc nhóm, Chủ nhật demo với mentor, còn việc chưa chốt rõ)
 - **Thứ tự thử:** C → A → B
-- **Câu hỏi bối cảnh & câu trả lời:** …
+- **Câu hỏi bối cảnh & câu trả lời:** Hỏi: "Hãy nhớ lại cuộc họp dự án gần nhất của nhóm bạn mà có nhiều đầu việc phát sinh. Sau đó, việc ai làm gì, hạn khi nào được chốt ra sao?" · Trả lời: không ghi nhận
 
 ## Ghi nhận hành vi (Fact-First)
 
 | Tiêu điểm | Option A | Option B | Option C |
 |---|---|---|---|
 | First Action | Điểm chạm đầu: Click phương án A đầu tiên, check bảng chốt việc trước khi lưu, xem chức năng cuộn ngang | Điểm chạm đầu: Chuyển sang B, nhìn và bật cười | Điểm chạm đầu: Click "Trạng thái" đầu tiên, sau đó là mục "Cần bạn quyết" |
-| Hesitation / hiểu sai | … | Đứng hình: Xem bảng "Họp tiến độ dự án" rất lâu, gõ thử các chức năng trong đó | Đứng hình: Nhận xét giao diện không thân thiện, lỗi giao diện; cười "không phải vì tính năng tốt, vì nó không có tính năng" |
-| Evidence đọc hay bỏ qua | … | … | … |
-| Help Needed (số lần hỏi) | … | Cầu cứu: Cần người điều phối giới thiệu và chỉ các chức năng rồi mới thao tác | … |
-| Control & Recovery | … | Không vừa ý: Nhận xét "UI xấu chưa có tối ưu", "giao diện không thân thiện, nhìn rất là khó", B "thao tác tay hơi nhiều" | … |
+| Hesitation / hiểu sai | không ghi nhận | Đứng hình: Xem bảng "Họp tiến độ dự án" rất lâu, gõ thử các chức năng trong đó | Đứng hình: Nhận xét giao diện không thân thiện, lỗi giao diện; cười "không phải vì tính năng tốt, vì nó không có tính năng" |
+| Evidence đọc hay bỏ qua | không ghi nhận | không ghi nhận | không ghi nhận |
+| Help Needed (số lần hỏi) | không ghi nhận | Cầu cứu: Cần người điều phối giới thiệu và chỉ các chức năng rồi mới thao tác | không ghi nhận |
+| Control & Recovery | không ghi nhận | Không vừa ý: Nhận xét "UI xấu chưa có tối ưu", "giao diện không thân thiện, nhìn rất là khó", B "thao tác tay hơi nhiều" | không ghi nhận |
 
 - **Selected Option:** Option B
 - **Trade-offs (lý do chọn, chấp nhận hy sinh gì):** Chấp nhận B thao tác tay nhiều và giao diện khó nhìn để được xem kỹ biên bản; muốn thêm phần tự động của C.
@@ -22,7 +22,7 @@
 
 ## Câu trả lời hỏi so sánh
 1. Chọn A, B hay C? Vì sao? — Chọn phương án B, sau đó có thể ghép C vào. Xem lại A sơ qua, so sánh với B và C, thấy A "hơi vắn tắt".
-2. Muốn tự làm khâu nào, giao AI khâu nào? — …
+2. Muốn tự làm khâu nào, giao AI khâu nào? — Muốn AI ghi biên bản họp và gợi ý phân việc, sau đó tự kiểm tra lại.
 3. Điểm nào còn lấn cấn? — Giao diện B và C chưa thân thiện, khó nhìn.
 
 ## 4 tầng tư duy

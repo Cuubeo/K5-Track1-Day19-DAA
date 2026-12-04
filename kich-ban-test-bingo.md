@@ -7,7 +7,7 @@ Mở [prototypes/ba-phuong-an.html](prototypes/ba-phuong-an.html), mỗi option 
 ---
 
 ## 0. Chuẩn bị (trước khi tester ngồi vào)
-- [ ] Bấm **Làm lại từ đầu** ở cả 3 tab (B: bấm khi đang ở phòng họp để xoá biên bản cũ).
+- [x] Bấm **Làm lại từ đầu** ở cả 3 tab (B: bấm khi đang ở phòng họp để xoá biên bản cũ).
 - [ ] Ghi sẵn trên thẻ: Nhóm, Tên tester, khoanh Option.
 - [ ] Bên quan sát chỉ **xem + ghi**, không chỉ bài. Tester hỏi → đáp: *"Bạn nghĩ nên làm gì?"* (ghi vào ô 6).
 
